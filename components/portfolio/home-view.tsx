@@ -1,86 +1,49 @@
+import Link from "next/link";
 import { AskTerminal } from "@/components/portfolio/ask-terminal";
-import { CodexArchives } from "@/components/portfolio/codex-archives";
 import { HeroDecree } from "@/components/portfolio/hero-decree";
 import { PhoneScroll } from "@/components/portfolio/phone-scroll";
 import { isChatEnabled } from "@/lib/chat";
 import type { HomeContent } from "@/lib/portfolio/types";
 
-function indexLabel(index: number) {
-  return String(index + 1).padStart(2, "0");
-}
-
 export function HomeView({ content }: { content: HomeContent }) {
   return (
     <div className="flex flex-col gap-16 sm:gap-20">
-      <HeroDecree
-        name={content.name}
-        role={content.role}
-        location={content.location}
-        tagline={content.tagline}
-        hireKicker={content.hireKicker}
-        exploreLabel={content.exploreLabel}
-        proofs={content.proofs}
-        links={content.links}
-      />
+      <div className="grid items-start gap-y-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:grid-rows-[auto_1fr] md:gap-x-8 lg:gap-x-16">
+        <HeroDecree
+          name={content.name}
+          role={content.role}
+          hireKicker={content.hireKicker}
+          lead={content.lead}
+          links={content.links}
+        />
+        <PhoneScroll achievements={content.achievements} />
 
-      <PhoneScroll
-        aboutTitle={content.aboutTitle}
-        lead={content.lead}
-        name={content.name}
-      />
-
-      <section aria-labelledby="proof-heading">
-        <h2
-          id="proof-heading"
-          className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase"
-        >
-          {content.proofTitle}
-        </h2>
-        <ol className="mt-6 divide-y divide-border border-y border-border">
-          {content.proofs.map((proof, index) => (
-            <li
-              key={proof.id}
-              className="grid gap-3 py-6 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-8 sm:py-7"
-            >
-              <span className="font-heading text-4xl leading-none font-medium text-foreground/25">
-                {indexLabel(index)}
-              </span>
-              <div>
-                <p className="font-heading text-2xl leading-snug font-medium tracking-[0.03em] text-primary sm:text-3xl">
-                  {proof.figure}
-                </p>
-                <p className="mt-2 text-sm text-muted-foreground">{proof.caption}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <AskTerminal enabled={isChatEnabled()} />
-
-      <section aria-labelledby="work-heading" className="work-stage">
-        <div className="work-sticky">
+        <section id="proof-heading" aria-labelledby="work-heading" className="scroll-mt-8 md:col-start-1 md:row-start-2 md:mt-4">
           <h2
             id="work-heading"
-            className="font-heading text-4xl font-medium tracking-[0.035em] text-foreground sm:text-5xl"
+            className="scroll-mt-8 font-heading text-4xl font-medium tracking-[0.035em] text-foreground sm:text-5xl"
           >
             {content.workTitle}
           </h2>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-foreground/80">
-            {content.workLead}
-          </p>
-        </div>
-        <div className="mt-10 md:mt-0">
-          <CodexArchives
-            works={content.works}
-            workFilters={content.workFilters}
-            openLabel={content.openLabel}
-            impactLabel={content.impactLabel}
-            stackLabel={content.stackLabel}
-            classifiedLabel={content.classifiedLabel}
-          />
-        </div>
-      </section>
+          <ul className="mt-5 divide-y divide-border border-y border-border">
+            {content.works.map((work) => (
+              <li key={work.href} className="py-5 sm:py-6">
+                <p className="font-mono text-xs text-muted-foreground">{work.company}</p>
+                <h3 className="mt-2 font-heading text-2xl leading-tight font-medium text-foreground sm:text-3xl">
+                  <Link
+                    href={work.href}
+                    className="underline decoration-primary/40 underline-offset-4 hover:text-primary hover:decoration-primary"
+                  >
+                    {work.name}
+                  </Link>
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-foreground/85">{work.summary}</p>
+                <p className="mt-2 text-sm font-medium leading-relaxed text-primary">{work.impact}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       <section aria-labelledby="skills-heading">
         <h2
@@ -89,62 +52,29 @@ export function HomeView({ content }: { content: HomeContent }) {
         >
           {content.skillsLabel}
         </h2>
-        <ul className="mt-8 divide-y divide-border border-y border-border">
+        <dl className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
           {content.skills.map((skill) => (
-            <li
-              key={skill.id}
-              className="grid gap-3 py-5 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:items-center sm:gap-8"
-            >
-              <div>
-                <p className="text-sm font-medium tracking-[0.02em] text-foreground">
-                  {skill.label}
-                </p>
-                <p
-                  className="mt-1 font-mono text-[11px] tabular-nums tracking-[0.08em] text-primary"
-                  aria-label={`${skill.level} of 100`}
-                >
-                  {skill.level}
-                </p>
-              </div>
-              <div>
-                <div
-                  className="h-0.5 w-full overflow-hidden bg-border"
-                  role="meter"
-                  aria-valuenow={skill.level}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-label={skill.label}
-                >
-                  <div
-                    className="h-full bg-primary transition-[width] duration-700 ease-out"
-                    style={{ width: `${skill.level}%` }}
-                  />
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {skill.detail}
-                </p>
-              </div>
-            </li>
+            <div key={skill.id}>
+              <dt className="text-sm font-medium text-foreground">{skill.label}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{skill.detail}</dd>
+            </div>
           ))}
-        </ul>
-
-        <div className="mt-10">
-          <p className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-            {content.educationLabel}
-          </p>
-          <p className="mt-2 text-sm text-foreground">{content.education}</p>
-        </div>
-        <dl className="mt-6 grid gap-4">
+        </dl>
+        <dl className="mt-6 grid gap-x-10 gap-y-4 border-t border-border pt-5 sm:grid-cols-2">
+          <div>
+            <dt className="text-sm font-medium text-foreground">{content.educationLabel}</dt>
+            <dd className="mt-1 text-sm text-muted-foreground">{content.education}</dd>
+          </div>
           {content.credentials.map((item) => (
             <div key={item.label}>
-              <dt className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-                {item.label}
-              </dt>
-              <dd className="mt-1 text-sm text-foreground">{item.value}</dd>
+              <dt className="text-sm font-medium text-foreground">{item.label}</dt>
+              <dd className="mt-1 text-sm text-muted-foreground">{item.value}</dd>
             </div>
           ))}
         </dl>
       </section>
+
+      {isChatEnabled() && <AskTerminal />}
     </div>
   );
 }

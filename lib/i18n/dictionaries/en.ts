@@ -4,35 +4,30 @@ export const en = {
   meta: {
     title: "Richard Rinaldy | React & Next.js Engineer, Indonesia",
     description:
-      "Richard Rinaldy is a Full-Stack & Front-End engineer in Tangerang. React, Next.js, TypeScript, and measurable SEO across Singapore, Taiwan, and Indonesia.",
+      "Richard Rinaldy is a React and Next.js engineer in Tangerang, Indonesia. Explore case studies in property analytics, multilingual SEO, and high-volume transactions.",
   },
   apps: {
     github: "GitHub",
   },
-  hero: {
-    tagline:
-      `React & Next.js engineer in Tangerang — SEO and scale for Singapore, Taiwan, and Indonesia since ${siteConfig.careerStartYear}.`,
-  },
-  shell: {
-    proof: "Selected proof",
-    about: "About",
-    exploreCodex: "View projects",
-    classified: "Internal",
-  },
   about: {
     role: "Full-Stack & Front-End Software Engineer",
-    lead:
-      "I'm Richard Rinaldy, a Full-Stack Software Engineer in Tangerang. I ship React and Next.js products, scale high-volume systems, and turn SEO into traffic you can measure — work across Singapore, Taiwan, and Indonesia.",
+    lead: `I’m based in Tangerang and have worked with teams in Singapore, Taiwan, and Indonesia since ${siteConfig.careerStartYear}. I build React and Next.js products, scale high-volume systems, and use SEO to drive measurable growth in organic traffic.`,
     hireKicker: "Open to full-time roles",
+    achievements: [
+      "PropertyLimBrothers · 600k+ property records",
+      "Trainge · 1,400 → 3,500 indexed products",
+      "Shopee · 60 FPS campaign mini-game",
+    ],
     contactEmail: "Email",
     contactLinkedIn: "LinkedIn",
     skillsLabel: "Skills",
     educationLabel: "Education",
-    education: "B.S. Computer Science · Binus University · GPA 3.71",
+    education: "B.S. in Computer Science · Binus University",
     skills: {
       frontend: {
         label: "Front-End",
-        detail: "React · Next.js · TypeScript · Tailwind · Zustand · React Query",
+        detail:
+          "React · Next.js · TypeScript · Tailwind · Zustand · React Query",
       },
       seo: {
         label: "SEO & i18n",
@@ -94,43 +89,30 @@ export const en = {
       "Ask AI hit today's site-wide limit. Check back tomorrow, or email Richard directly.",
   },
   portfolio: {
-    title: "Portfolio",
+    title: "Selected projects and results",
     back: "Home",
-    lead: "Case studies in React, Next.js, SEO, and high-scale systems — shipped for teams in Singapore, Taiwan, and Indonesia.",
-    openProject: "Open project",
-    impactLabel: "Impact",
     stackLabel: "Stack",
     sections: {
       problem: "Problem",
       role: "Role",
       solution: "Solution",
       result: "Result",
+      additionalWork: "Other work at Shopee",
       proof: "Proof",
-    },
-    categories: {
-      all: "All",
-      frontend: "Front-End",
-      fullstack: "Full-Stack",
-      data: "Data & Analytics",
     },
     projects: [
       {
         name: "Market Capitalization View",
         company: "PropertyLimBrothers · Singapore",
-        tag: "React · Next.js · Analytics",
-        category: "data",
         description:
-          "Interactive data analytics interface for Singapore property market trends and pricing.",
+          "I built a React and Next.js dashboard for comparing Singapore property prices and trends across 600,000+ transaction records.",
         impact: "Cut user research time by up to 30%.",
         stack: "React.js, Next.js, Data Analytics",
-        href: "",
-        relatedSkills: ["frontend"],
         problem:
           "Analysts compared Singapore property prices across scattered views, so research took too long. The market view had to stay fast inside the existing React and Next.js product.",
-        role:
-          "Owned the interactive Market Capitalization View: filters, comparison states, and the analyst layout. Defined the metrics with the Singapore team.",
+        role: "Owned the interactive Market Capitalization View: filters, comparison states, and the analyst layout. Defined the metrics with the Singapore team.",
         solution:
-          "Built one analytics surface for trends and pricing, kept filters and comparisons in a single view, and shipped the interface in React and Next.js.",
+          "I combined dynamic charts, multi-criteria filters, and price comparisons in one view. I used virtualized rendering to limit how much data the interface draws at once.",
         result: "Cut user research time by up to 30%.",
         proof:
           "There is no public URL for this internal product. The figure above is the outcome that can be shared.",
@@ -138,19 +120,14 @@ export const en = {
       {
         name: "SEO & i18n Architecture",
         company: "Trainge · Taiwan",
-        tag: "Next.js · SEO · i18n",
-        category: "frontend",
         description:
-          "SEO architecture overhaul, Google Merchant Center integration, multi-language (i18n), and a dynamic calendar system.",
+          "I rebuilt multilingual SEO in Next.js with hreflang and JSON-LD, and connected the product feed to Google Merchant Center.",
         impact:
-          "Lighthouse SEO 60 → 90; Google Merchant indexed products 2.5× (1,400 → ~3,500).",
+          "Indexed products in Google Merchant Center rose from about 1,400 to 3,500.",
         stack: "Next.js, JSON-LD, i18n, Tailwind CSS",
-        href: "",
-        relatedSkills: ["seo", "frontend"],
         problem:
           "Search and product feeds were hard to discover across languages. Lighthouse SEO sat at 60, and Merchant Center indexed about 1,400 products.",
-        role:
-          "Owned the SEO architecture, JSON-LD, and i18n routing, and worked with the product team on a dynamic scheduling calendar.",
+        role: "Owned the SEO architecture, JSON-LD, and i18n routing, and worked with the product team on a dynamic scheduling calendar.",
         solution:
           "Rebuilt metadata and hreflang, added JSON-LD structured data, connected Google Merchant Center, and shipped the calendar in Next.js.",
         result:
@@ -160,20 +137,16 @@ export const en = {
       },
       {
         name: "High-Scale Transactions & SEO",
+        additionalWork: "I also built the Treasure Chest campaign mini-game in TypeScript and optimized rendering and asset loading to reach 60 FPS in the UI.",
         company: "Shopee · Indonesia",
-        tag: "Node.js · Storage · Search",
-        category: "fullstack",
         description:
-          "Built and scaled high-capacity transaction systems with organic search optimization.",
+          "I scaled transaction processing on Ceph distributed storage and improved organic search on the same product.",
         impact:
-          "~14,000 daily operations on Ceph Storage; SEO 45 → 92; +35% organic traffic in 3 months.",
+          "Handled about 14,000 daily operations. Organic traffic rose 35% in three months.",
         stack: "Node.js, Python, Ceph, PostgreSQL, Elasticsearch",
-        href: "",
-        relatedSkills: ["fullstack", "systems", "seo"],
         problem:
           "Daily transactions had to stay reliable at high volume, and organic search was weak. Lighthouse SEO started at 45.",
-        role:
-          "Owned scaling the transaction path and the SEO improvements on the same product surface, with the platform team on storage and search.",
+        role: "Owned scaling the transaction path and the SEO improvements on the same product surface, with the platform team on storage and search.",
         solution:
           "Scaled the transaction system on Ceph distributed storage, used PostgreSQL and Elasticsearch where the workload needed them, and applied the same SEO practice on the front end.",
         result:

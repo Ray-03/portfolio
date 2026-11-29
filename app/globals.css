@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "shadcn/tailwind.css";
 
+@source not "../public/models/**/*.glb";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -202,39 +204,6 @@ html.light {
   mix-blend-mode: soft-light;
 }
 
-.codex-entry {
-  background: color-mix(in srgb, var(--wine) 72%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bronze) 55%, transparent);
-}
-
-.codex-filigree path {
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 0.6;
-  vector-effect: non-scaling-stroke;
-  opacity: 0.4;
-  transition: opacity 180ms linear, filter 180ms linear;
-}
-
-.codex-entry:hover .codex-filigree path,
-.codex-entry[data-open="true"] .codex-filigree path {
-  opacity: 1;
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--gold) 70%, transparent));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .codex-filigree path {
-    transition: none;
-  }
-}
-
-.codex-stamp {
-  border: 1.5px dashed var(--gold);
-  padding: 0.7rem 0.85rem;
-  color: var(--gold);
-  transform: rotate(-1.5deg);
-}
-
 /* Ubuntu-style Ask AI terminal — charcoal shell, not site purple */
 .ask-terminal {
   --term-bg: #0c0c0c;
@@ -298,20 +267,6 @@ html.light {
   }
   to {
     background-position: 160px -80px;
-  }
-}
-
-@media (min-width: 768px) {
-  .work-stage {
-    display: grid;
-    grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
-    gap: 2.5rem;
-    align-items: start;
-  }
-
-  .work-sticky {
-    position: sticky;
-    top: 5.5rem;
   }
 }
 

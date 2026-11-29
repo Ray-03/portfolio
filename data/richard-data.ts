@@ -99,18 +99,6 @@ export const richardData = {
     ],
   },
 
-  /**
-   * RPG-style skill ratings, 0–100, grounded in shipped work
-   * (not self-grade inflation). Education stays here for detail questions only.
-   */
-  skillStats: [
-    { id: "frontend", level: 92 },
-    { id: "seo", level: 90 },
-    { id: "fullstack", level: 86 },
-    { id: "systems", level: 84 },
-    { id: "cloud", level: 72 },
-  ] as const,
-
   interests: {
     photography: {
       label: "Landscape Photography",

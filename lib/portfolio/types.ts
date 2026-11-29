@@ -1,16 +1,9 @@
 export type TextLink = {
+  icon: "email" | "linkedin" | "github";
   href: string;
   label: string;
   external?: boolean;
 };
-
-export type Proof = {
-  id: string;
-  figure: string;
-  caption: string;
-};
-
-export type WorkCategory = "frontend" | "fullstack" | "data";
 
 export type WorkSummary = {
   href: string;
@@ -18,13 +11,6 @@ export type WorkSummary = {
   company: string;
   summary: string;
   impact: string;
-  stack: string;
-  category: WorkCategory;
-};
-
-export type WorkFilter = {
-  id: "all" | WorkCategory;
-  label: string;
 };
 
 export type WorkSection = {
@@ -36,29 +22,17 @@ export type WorkSection = {
 export type HomeContent = {
   name: string;
   role: string;
-  location: string;
-  tagline: string;
   hireKicker: string;
-  exploreLabel: string;
   lead: string;
   links: TextLink[];
-  proofTitle: string;
-  proofs: Proof[];
+  achievements: string[];
   workTitle: string;
-  workLead: string;
   works: WorkSummary[];
-  workFilters: WorkFilter[];
-  openLabel: string;
-  impactLabel: string;
-  stackLabel: string;
-  classifiedLabel: string;
-  aboutTitle: string;
   skillsLabel: string;
   skills: {
     id: string;
     label: string;
     detail: string;
-    level: number;
   }[];
   educationLabel: string;
   education: string;
@@ -71,8 +45,6 @@ export type WorkContent = {
   name: string;
   company: string;
   description: string;
-  impactLabel: string;
-  impact: string;
   stackLabel: string;
   stack: string;
   sections: WorkSection[];

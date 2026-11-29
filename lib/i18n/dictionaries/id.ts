@@ -5,35 +5,30 @@ export const id: Dictionary = {
   meta: {
     title: "Richard Rinaldy | Engineer React & Next.js, Indonesia",
     description:
-      "Richard Rinaldy, Full-Stack & Front-End engineer di Tangerang. React, Next.js, TypeScript, dan SEO terukur untuk produk di Singapura, Taiwan, dan Indonesia.",
+      "Richard Rinaldy, engineer React dan Next.js di Tangerang. Lihat studi kasus analitik properti, SEO multibahasa, dan sistem transaksi volume tinggi.",
   },
   apps: {
     github: "GitHub",
   },
-  hero: {
-    tagline:
-      `Engineer React & Next.js di Tangerang — SEO dan skala untuk Singapura, Taiwan, dan Indonesia sejak ${siteConfig.careerStartYear}.`,
-  },
-  shell: {
-    proof: "Bukti terpilih",
-    about: "Tentang",
-    exploreCodex: "Lihat proyek",
-    classified: "Internal",
-  },
   about: {
     role: "Full-Stack & Front-End Software Engineer",
-    lead:
-      "Saya Richard Rinaldy, Full-Stack Software Engineer di Tangerang. Saya mengirim produk React dan Next.js, men-scale sistem volume tinggi, dan mengubah SEO jadi traffic yang terukur — kerja di Singapura, Taiwan, dan Indonesia.",
+    lead: `Saya berbasis di Tangerang dan sejak ${siteConfig.careerStartYear} bekerja dengan tim di Singapura, Taiwan, dan Indonesia. Saya membangun produk dengan React dan Next.js, meningkatkan kapasitas sistem untuk menangani volume tinggi, dan menggunakan SEO untuk meningkatkan trafik organik secara terukur.`,
     hireKicker: "Terbuka untuk peran full-time",
+    achievements: [
+      "PropertyLimBrothers · 600 ribu+ data properti",
+      "Trainge · 1.400 → 3.500 produk terindeks",
+      "Shopee · Mini-game kampanye 60 FPS",
+    ],
     contactEmail: "Email",
     contactLinkedIn: "LinkedIn",
     skillsLabel: "Skill",
     educationLabel: "Pendidikan",
-    education: "S1 Computer Science · Binus University · IPK 3.71",
+    education: "S1 Ilmu Komputer · Binus University",
     skills: {
       frontend: {
         label: "Front-End",
-        detail: "React · Next.js · TypeScript · Tailwind · Zustand · React Query",
+        detail:
+          "React · Next.js · TypeScript · Tailwind · Zustand · React Query",
       },
       seo: {
         label: "SEO & i18n",
@@ -95,44 +90,30 @@ export const id: Dictionary = {
       "Ask AI sudah mencapai batas harian situs. Coba lagi besok, atau email Richard langsung.",
   },
   portfolio: {
-    title: "Portofolio",
+    title: "Proyek dan hasil pilihan",
     back: "Beranda",
-    lead:
-      "Studi kasus React, Next.js, SEO, dan sistem skala tinggi — dikirim untuk tim di Singapura, Taiwan, dan Indonesia.",
-    openProject: "Buka proyek",
-    impactLabel: "Dampak",
     stackLabel: "Stack",
     sections: {
       problem: "Masalah",
       role: "Peran",
       solution: "Solusi",
       result: "Hasil",
+      additionalWork: "Proyek lain di Shopee",
       proof: "Bukti",
-    },
-    categories: {
-      all: "Semua",
-      frontend: "Front-End",
-      fullstack: "Full-Stack",
-      data: "Data & Analytics",
     },
     projects: [
       {
         name: "Market Capitalization View",
         company: "PropertyLimBrothers · Singapura",
-        tag: "React · Next.js · Analytics",
-        category: "data",
         description:
-          "Antarmuka analitik data interaktif untuk tren pasar dan harga properti Singapura.",
+          "Saya membangun dashboard React dan Next.js untuk membandingkan harga dan tren properti Singapura dari lebih dari 600.000 catatan transaksi.",
         impact: "Memangkas waktu riset pengguna hingga 30%.",
         stack: "React.js, Next.js, Data Analytics",
-        href: "",
-        relatedSkills: ["frontend"],
         problem:
           "Analis membandingkan harga properti Singapura di banyak tampilan, jadi riset memakan waktu. Tampilan pasar harus tetap cepat di produk React dan Next.js yang sudah ada.",
-        role:
-          "Memegang Market Capitalization View: filter, state perbandingan, dan layout analis. Definisi metrik dikerjakan bersama tim Singapura.",
+        role: "Memegang Market Capitalization View: filter, state perbandingan, dan layout analis. Definisi metrik dikerjakan bersama tim Singapura.",
         solution:
-          "Membangun satu permukaan analitik untuk tren dan harga, menahan filter serta perbandingan di satu tampilan, lalu mengirimnya dengan React dan Next.js.",
+          "Saya menggabungkan grafik dinamis, filter multikriteria, dan perbandingan harga dalam satu tampilan. Saya menggunakan virtualisasi agar antarmuka hanya merender data yang sedang terlihat.",
         result: "Waktu riset pengguna turun hingga 30%.",
         proof:
           "Produk internal ini tidak punya URL publik. Angka di atas adalah hasil yang boleh dibagikan.",
@@ -140,19 +121,14 @@ export const id: Dictionary = {
       {
         name: "Arsitektur SEO & i18n",
         company: "Trainge · Taiwan",
-        tag: "Next.js · SEO · i18n",
-        category: "frontend",
         description:
-          "Pembenahan arsitektur SEO, integrasi Google Merchant Center, multi-language (i18n), dan kalender dinamis.",
+          "Saya membangun ulang SEO multibahasa di Next.js dengan hreflang dan JSON-LD, lalu menghubungkan feed produk ke Google Merchant Center.",
         impact:
-          "Lighthouse SEO 60 → 90; produk terindeks Google Merchant naik 2.5× (1.400 → ~3.500).",
+          "Jumlah produk terindeks di Google Merchant Center naik dari sekitar 1.400 menjadi 3.500.",
         stack: "Next.js, JSON-LD, i18n, Tailwind CSS",
-        href: "",
-        relatedSkills: ["seo", "frontend"],
         problem:
           "Pencarian dan feed produk sulit ditemukan lintas bahasa. Lighthouse SEO berada di 60, dan Merchant Center mengindeks sekitar 1.400 produk.",
-        role:
-          "Memegang arsitektur SEO, JSON-LD, dan routing i18n, serta mengerjakan kalender penjadwalan dinamis bersama tim produk.",
+        role: "Memegang arsitektur SEO, JSON-LD, dan routing i18n, serta mengerjakan kalender penjadwalan dinamis bersama tim produk.",
         solution:
           "Membangun ulang metadata dan hreflang, menambahkan JSON-LD, menghubungkan Google Merchant Center, dan mengirim kalender di Next.js.",
         result:
@@ -162,20 +138,16 @@ export const id: Dictionary = {
       },
       {
         name: "Sistem Transaksi Skala Tinggi & SEO",
+        additionalWork: "Saya juga membuat mini-game kampanye Treasure Chest dengan TypeScript dan mengoptimalkan rendering serta pemuatan aset hingga antarmukanya mencapai 60 FPS.",
         company: "Shopee · Indonesia",
-        tag: "Node.js · Storage · Search",
-        category: "fullstack",
         description:
-          "Pengembangan dan penskalaan sistem transaksi berkapasitas tinggi serta optimasi pencarian organik.",
+          "Saya meningkatkan kapasitas pemrosesan transaksi dengan penyimpanan terdistribusi Ceph dan memperbaiki performa pencarian organik produk yang sama.",
         impact:
-          "~14.000 operasi harian di Ceph Storage; SEO 45 → 92; +35% organic traffic dalam 3 bulan.",
+          "Menangani sekitar 14.000 operasi per hari. Trafik organik naik 35% dalam tiga bulan.",
         stack: "Node.js, Python, Ceph, PostgreSQL, Elasticsearch",
-        href: "",
-        relatedSkills: ["fullstack", "systems", "seo"],
         problem:
           "Transaksi harian harus andal pada volume tinggi, sementara pencarian organik lemah. Lighthouse SEO mulai di 45.",
-        role:
-          "Memegang penskalaan jalur transaksi dan perbaikan SEO di permukaan produk yang sama, bersama tim platform untuk storage dan search.",
+        role: "Memegang penskalaan jalur transaksi dan perbaikan SEO di permukaan produk yang sama, bersama tim platform untuk storage dan search.",
         solution:
           "Menskalakan sistem transaksi di penyimpanan terdistribusi Ceph, memakai PostgreSQL dan Elasticsearch sesuai beban, lalu menerapkan praktik SEO yang sama di front end.",
         result:

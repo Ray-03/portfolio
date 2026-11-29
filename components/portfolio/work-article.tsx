@@ -19,12 +19,7 @@ export function WorkArticle({ content }: { content: WorkContent }) {
       <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground/85">
         {content.description}
       </p>
-      <p className="mt-8 max-w-xl font-heading text-2xl leading-snug font-medium text-primary">
-        {content.impact}
-      </p>
-      <p className="mt-3 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-        {content.impactLabel}
-        <span className="mx-2 text-border">/</span>
+      <p className="mt-6 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
         {content.stackLabel} {content.stack}
       </p>
 

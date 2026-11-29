@@ -10,33 +10,21 @@ const PhoneCanvas = dynamic(
   { ssr: false },
 );
 
-type PhoneScrollProps = {
-  aboutTitle: string;
-  lead: string;
-  name: string;
-};
-
 function PhonePlaceholder() {
   return (
     <div
       aria-hidden
-      className="h-[28rem] w-[20rem] rounded-[2rem] border border-[color:var(--gold)]/40 bg-[var(--espresso)] sm:h-[32rem] sm:w-[24rem]"
-      style={{ transform: "rotateZ(-22deg)" }}
+      className="aspect-[9/19] h-[42%] rotate-[-32deg] rounded-2xl border border-[color:var(--gold)]/40 bg-[var(--espresso)]"
     />
   );
 }
 
-/**
- * Reference reel: phone stays upright (top stays top), leaned on Z,
- * spins 360° on Y (back → side → front → side → back). Slight pitch on X.
- * 3D GLB loads lazily once the section nears the viewport.
- */
-export function PhoneScroll({ aboutTitle, lead, name }: PhoneScrollProps) {
-  const trackRef = useRef<HTMLElement>(null);
+export function PhoneScroll({ achievements }: { achievements: string[] }) {
+  const trackRef = useRef<HTMLDivElement>(null);
   const [mountCanvas, setMountCanvas] = useState(false);
   const { scrollYProgress } = useScroll({
     target: trackRef,
-    offset: ["start start", "end end"],
+    offset: ["start 96px", "end 32px"],
   });
 
   useEffect(() => {
@@ -58,38 +46,20 @@ export function PhoneScroll({ aboutTitle, lead, name }: PhoneScrollProps) {
   }, []);
 
   return (
-    <section
-      ref={trackRef}
-      className="relative h-[240vh]"
-      aria-labelledby="about-heading"
-    >
-      <div className="sticky top-16 flex min-h-[calc(100svh-5rem)] items-center">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14 lg:gap-20">
-          <div className="max-w-md">
-            <h2
-              id="about-heading"
-              className="font-heading text-4xl font-medium tracking-[0.035em] text-foreground sm:text-5xl"
-            >
-              {aboutTitle}
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-foreground/85">
-              {lead}
-            </p>
-          </div>
-
-          <div className="flex justify-center md:justify-end">
-            {mountCanvas ? (
-              <PhoneCanvas
-                progress={scrollYProgress}
-                portraitSrc="/portrait.png"
-                alt={name}
-              />
-            ) : (
-              <PhonePlaceholder />
-            )}
-          </div>
-        </div>
+    <div className="relative min-w-0 min-h-[calc(var(--phone-height)+clamp(16rem,62svh,34rem))] [--phone-height:min(20rem,calc(100svh-4rem))] sm:[--phone-height:min(32rem,calc(100svh-4rem))] md:col-start-2 md:row-span-2 md:row-start-1 md:self-stretch">
+      {/* Leave a short sticky hold after the scroll timeline ends for the reveal. */}
+      <div
+        ref={trackRef}
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 -top-[min(28svh,11rem)] bottom-[calc(var(--phone-height)+3rem)] md:top-0"
+      />
+      <div className="sticky top-[32px] flex h-[var(--phone-height)] items-center justify-center">
+        {mountCanvas ? (
+          <PhoneCanvas progress={scrollYProgress} achievements={achievements} />
+        ) : (
+          <PhonePlaceholder />
+        )}
       </div>
-    </section>
+    </div>
   );
 }
