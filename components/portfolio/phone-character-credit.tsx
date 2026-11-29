@@ -1,4 +1,4 @@
-export function PhoneCharacterCredit() {
+export function PhoneCharacterCredit({ showBullet = false }: { showBullet?: boolean }) {
   return (
     <>
       <a
@@ -19,6 +19,21 @@ export function PhoneCharacterCredit() {
         CC BY 4.0
       </a>
       {" · Adapted"}
+      {showBullet && (
+        <>
+          {" · "}
+          <a
+            className="underline"
+            href="https://sketchfab.com/3d-models/bullet-65x55mm-swedish-1505cd12782b4bd99bc7b0644997ebe2"
+          >
+            Bullet by Wieleb
+          </a>
+          {" · "}
+          <a className="underline" href="https://creativecommons.org/licenses/by-nc/4.0/">
+            CC BY-NC 4.0
+          </a>
+        </>
+      )}
     </>
   );
 }

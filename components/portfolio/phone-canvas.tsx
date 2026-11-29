@@ -2,10 +2,16 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
-import { type MotionValue, useMotionValue, useMotionValueEvent } from "framer-motion";
+import {
+  type MotionValue,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+} from "framer-motion";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { type Group, MathUtils, type Mesh, type Object3D, Vector3 } from "three";
+import { type Group, MathUtils, type Mesh, type Object3D } from "three";
 import { KTX2Loader } from "three-stdlib";
+import { PhoneBullet } from "./phone-bullet";
 import { PhoneCharacter } from "./phone-oob-character";
 import { PhoneProofTrail } from "./phone-proof-trail";
 
@@ -34,14 +40,12 @@ function usePhoneLoader() {
   });
 }
 
-type TrailValues = {
-  endReached: MotionValue<boolean>;
-  muzzleX: MotionValue<number>;
-  muzzleY: MotionValue<number>;
-};
-
 type PhoneRigProps =
-  | ({ progress: MotionValue<number> } & TrailValues)
+  | {
+      progress: MotionValue<number>;
+      reducedMotion: boolean;
+      revealAchievements: MotionValue<boolean>;
+    }
   | { yaw: number };
 
 export function PhoneRig(props: PhoneRigProps) {
@@ -52,7 +56,7 @@ export function PhoneRig(props: PhoneRigProps) {
   const progress = "progress" in props ? props.progress : undefined;
   const displayedTurn = useRef<number | null>(null);
   const muzzle = useRef<Object3D | null>(null);
-  const projectedTip = useMemo(() => new Vector3(), []);
+  const endReached = useMotionValue(false);
   const emergence = useRef(progress ? 0 : 1);
   const invalidate = useThree((state) => state.invalidate);
 
@@ -98,22 +102,16 @@ export function PhoneRig(props: PhoneRigProps) {
     root.scale.setScalar(0.85 + 0.18 * sweep - 0.02 * drift);
   }, -1); // Apply scroll transforms before rendering the character and glass.
 
-  useFrame(({ camera, size }) => {
-    if (!("progress" in props)) return;
-    const target = props.progress.get();
+  useFrame(() => {
+    if (!progress) return;
+    const target = progress.get();
     // Rearm only after a clear reverse scroll so a tiny bounce cannot fire again.
-    if (target < 0.96) props.endReached.set(false);
-    if (target < 0.96 || displayedTurn.current !== 1) return;
+    if (target < 0.96) endReached.set(false);
+    if (target < 1 || endReached.get() || displayedTurn.current !== 1) return;
 
-    muzzle.current ??= spin.current?.getObjectByName("PhoneMuzzle") ?? null;
-    if (!muzzle.current) return;
-    camera.updateMatrixWorld();
-    muzzle.current.getWorldPosition(projectedTip).project(camera);
-    // Match the horizontally mirrored canvas in the unmirrored HTML overlay.
-    props.muzzleX.set(((1 - projectedTip.x) * size.width) / 2);
-    props.muzzleY.set(((1 - projectedTip.y) * size.height) / 2);
-    if (target >= 1) props.endReached.set(true);
-  });
+    muzzle.current = spin.current?.getObjectByName("PhoneMuzzle") ?? null;
+    if (muzzle.current) endReached.set(true);
+  }, -0.25);
 
   return (
     <group rotation={[0, 0, 0]}>
@@ -135,6 +133,14 @@ export function PhoneRig(props: PhoneRigProps) {
           )}
         </group>
       </group>
+      {"progress" in props && (
+        <PhoneBullet
+          endReached={endReached}
+          muzzle={muzzle}
+          reducedMotion={props.reducedMotion}
+          revealAchievements={props.revealAchievements}
+        />
+      )}
     </group>
   );
 }
@@ -161,11 +167,10 @@ export function PhoneCanvas({
   progress: MotionValue<number>;
   achievements: string[];
 }) {
-  const endReached = useMotionValue(false);
+  const revealAchievements = useMotionValue(false);
   const [showAchievements, setShowAchievements] = useState(false);
-  const muzzleX = useMotionValue(0);
-  const muzzleY = useMotionValue(0);
-  useMotionValueEvent(endReached, "change", setShowAchievements);
+  const reducedMotion = useReducedMotion() ?? false;
+  useMotionValueEvent(revealAchievements, "change", setShowAchievements);
 
   return (
     <div
@@ -194,14 +199,13 @@ export function PhoneCanvas({
           <PhoneLights />
           <PhoneRig
             progress={progress}
-            endReached={endReached}
-            muzzleX={muzzleX}
-            muzzleY={muzzleY}
+            reducedMotion={reducedMotion}
+            revealAchievements={revealAchievements}
           />
         </Suspense>
       </Canvas>
       {showAchievements && (
-        <PhoneProofTrail achievements={achievements} muzzleX={muzzleX} muzzleY={muzzleY} />
+        <PhoneProofTrail achievements={achievements} reducedMotion={reducedMotion} />
       )}
     </div>
   );

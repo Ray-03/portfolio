@@ -84,7 +84,7 @@ export function HeroDecree({
             {lead}
           </motion.p>
           <motion.p variants={rise} className="mt-3 text-xs text-muted-foreground">
-            <PhoneCharacterCredit />
+            <PhoneCharacterCredit showBullet />
           </motion.p>
           <motion.div
             variants={rise}
