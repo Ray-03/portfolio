@@ -288,8 +288,6 @@ export function PhoneCanvas(props: PhoneSequenceProps) {
     <div
       ref={anchor}
       className="relative h-[28rem] max-h-full w-[20rem] max-w-full sm:h-[32rem] sm:w-[24rem]"
-      role="img"
-      aria-label="3D phone with a SAS agent emerging from its screen"
     >
       {viewport && (
         <div

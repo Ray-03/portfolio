@@ -9,6 +9,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { Component, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import type { HomeContent } from "@/lib/portfolio/types";
 import { HeroDecree, type HeroProfile } from "./hero-decree";
 import { PhoneProofTrail } from "./phone-proof-trail";
@@ -54,6 +55,7 @@ export function PhoneScroll({
   workTitle,
   works,
 }: Pick<HomeContent, "workTitle" | "works"> & { after?: ReactNode; children: ReactNode; intro: HeroProfile }) {
+  const { dict } = useI18n();
   const introRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const flightTrackRef = useRef<HTMLDivElement>(null);
@@ -162,6 +164,8 @@ export function PhoneScroll({
           <div className="pointer-events-none sticky top-8 z-20 h-[var(--phone-height)]">
             <motion.div
               data-phone-parallax="stage"
+              role="img"
+              aria-label={dict.a11y.phoneAnimation}
               style={{ y: reducedMotion ? 0 : phoneOffset }}
               className="flex h-full items-center justify-center"
             >

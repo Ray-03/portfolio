@@ -5,6 +5,8 @@ export function TerminalPrompt({
   placeholder,
   hint,
   sendLabel,
+  sendActionLabel,
+  stopActionLabel,
   value,
   inputId,
   disabled,
@@ -19,6 +21,8 @@ export function TerminalPrompt({
   placeholder: string;
   hint: string;
   sendLabel: string;
+  sendActionLabel: string;
+  stopActionLabel: string;
   value: string;
   inputId: string;
   disabled: boolean;
@@ -38,10 +42,11 @@ export function TerminalPrompt({
         <label htmlFor={inputId} className="sr-only">
           {placeholder}
         </label>
-        <span className="shrink-0 text-[color:var(--term-prompt)]">{prompt}</span>
+        <span aria-hidden className="shrink-0 text-[color:var(--term-prompt)]">{prompt}</span>
         <input
           ref={inputRef}
           id={inputId}
+          aria-describedby={`${inputId}-hint`}
           value={value}
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={onKeyDown}
@@ -54,6 +59,7 @@ export function TerminalPrompt({
         {busy ? (
           <button
             type="button"
+            aria-label={stopActionLabel}
             onClick={onStop}
             className="shrink-0 text-[11px] tracking-[0.08em] text-[color:var(--term-muted)] uppercase hover:text-[color:var(--term-fg)]"
           >
@@ -62,6 +68,7 @@ export function TerminalPrompt({
         ) : (
           <button
             type="submit"
+            aria-label={sendActionLabel}
             disabled={disabled || !value.trim()}
             className="shrink-0 text-[11px] tracking-[0.08em] text-[color:var(--term-accent)] uppercase disabled:opacity-40"
           >
@@ -69,7 +76,7 @@ export function TerminalPrompt({
           </button>
         )}
       </form>
-      <p className="mt-2 text-[11px] text-[color:var(--term-muted)]">{hint}</p>
+      <p id={`${inputId}-hint`} className="mt-2 text-[11px] text-[color:var(--term-muted)]">{hint}</p>
     </>
   );
 }

@@ -1,6 +1,9 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/site";
 
+const topics = ["React", "Next.js", "TypeScript", "SEO", "Indonesia"];
+
+export const alt = `${siteConfig.name}, ${siteConfig.title}. ${topics.join(", ")}.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -48,7 +51,7 @@ export default function OpenGraphImage() {
             maxWidth: 900,
           }}
         >
-          React · Next.js · TypeScript · SEO · Indonesia
+          {topics.join(" · ")}
         </div>
       </div>
     ),

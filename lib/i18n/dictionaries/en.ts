@@ -161,11 +161,23 @@ export const en = {
     home: "Home",
     pathLabel: "GET",
   },
+  phonePreview: {
+    title: "3D phone preview",
+    viewingAngle: "Viewing angle",
+    front: "Front",
+    side: "Side",
+    back: "Back",
+    description: "3D phone and Counter-Strike character viewed at {angle} degrees.",
+    loading: "Loading character…",
+  },
   a11y: {
     switchToLight: "Switch to light mode",
     switchToDark: "Switch to dark mode",
     language: "Language",
     skipToContent: "Skip to content",
+    phoneAnimation: "A rotating 3D phone. A Counter-Strike character emerges from the screen, then a projectile moves left.",
+    sendQuestion: "Send question (Enter)",
+    stopResponse: "Stop response (Esc)",
   },
 };
 

@@ -4,38 +4,38 @@ import { useProgress } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useState } from "react";
 import { MathUtils } from "three";
+import { useI18n } from "@/components/i18n/i18n-provider";
 import { PhoneLights, PhoneRig } from "./phone-canvas";
 import { PhoneCharacterCredit } from "./phone-character-credit";
 
-const views = [
-  { yaw: 0, label: "Front" },
-  { yaw: 15, label: "15°" },
-  { yaw: 30, label: "30°" },
-  { yaw: 45, label: "45°" },
-  { yaw: 60, label: "60°" },
-  { yaw: 90, label: "Side" },
-  { yaw: 180, label: "Back" },
-] as const;
+const angles = [0, 15, 30, 45, 60, 90, 180] as const;
 
 export function PhoneOobPreview() {
+  const { dict } = useI18n();
+  const copy = dict.phonePreview;
   const [yaw, setYaw] = useState<number>(0);
   const loading = useProgress((state) => state.active);
+  const directionLabels: Partial<Record<number, string>> = {
+    0: copy.front,
+    90: copy.side,
+    180: copy.back,
+  };
 
   return (
     <main className="mx-auto w-full max-w-4xl px-5 py-8 sm:px-8">
-      <h1 className="font-heading text-4xl font-medium">3D phone preview</h1>
+      <h1 className="font-heading text-4xl font-medium">{copy.title}</h1>
       <fieldset className="mt-5">
-        <legend className="mb-2 text-sm font-medium">Viewing angle</legend>
+        <legend className="mb-2 text-sm font-medium">{copy.viewingAngle}</legend>
         <div className="flex flex-wrap gap-2">
-          {views.map((view) => (
+          {angles.map((angle) => (
             <button
-              key={view.yaw}
+              key={angle}
               type="button"
-              aria-pressed={yaw === view.yaw}
-              onClick={() => setYaw(view.yaw)}
+              aria-pressed={yaw === angle}
+              onClick={() => setYaw(angle)}
               className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
             >
-              {view.label}
+              {directionLabels[angle] ?? `${angle}°`}
             </button>
           ))}
         </div>
@@ -43,7 +43,7 @@ export function PhoneOobPreview() {
       <div
         className="mt-4 h-[min(68svh,34rem,145vw)] min-h-48 overflow-hidden rounded-xl border border-border bg-muted/35"
         role="img"
-        aria-label={`Phone and character at ${yaw} degrees`}
+        aria-label={copy.description.replace("{angle}", String(yaw))}
         aria-busy={loading}
       >
         <Canvas
@@ -60,7 +60,7 @@ export function PhoneOobPreview() {
         </Canvas>
       </div>
       <p role="status" className="mt-3 text-sm text-muted-foreground">
-        {loading ? "Loading character…" : <PhoneCharacterCredit />}
+        {loading ? copy.loading : <PhoneCharacterCredit />}
       </p>
     </main>
   );

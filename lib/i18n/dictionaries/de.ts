@@ -162,10 +162,22 @@ export const de: Dictionary = {
     home: "Startseite",
     pathLabel: "GET",
   },
+  phonePreview: {
+    title: "3D-Smartphone-Vorschau",
+    viewingAngle: "Blickwinkel",
+    front: "Vorne",
+    side: "Seitlich",
+    back: "Hinten",
+    description: "3D-Smartphone und Counter-Strike-Figur aus einem Winkel von {angle} Grad.",
+    loading: "Figur wird geladen…",
+  },
   a11y: {
     switchToLight: "Zum hellen Modus wechseln",
     switchToDark: "Zum dunklen Modus wechseln",
     language: "Sprache",
     skipToContent: "Zum Inhalt springen",
+    phoneAnimation: "Ein 3D-Smartphone dreht sich. Eine Counter-Strike-Figur tritt aus dem Bildschirm hervor, danach bewegt sich ein Projektil nach links.",
+    sendQuestion: "Frage senden (Enter)",
+    stopResponse: "Antwort stoppen (Esc)",
   },
 };

@@ -162,10 +162,22 @@ export const id: Dictionary = {
     home: "Beranda",
     pathLabel: "GET",
   },
+  phonePreview: {
+    title: "Pratinjau ponsel 3D",
+    viewingAngle: "Sudut pandang",
+    front: "Depan",
+    side: "Samping",
+    back: "Belakang",
+    description: "Ponsel 3D dan karakter Counter-Strike dilihat dari sudut {angle} derajat.",
+    loading: "Memuat karakter…",
+  },
   a11y: {
     switchToLight: "Ganti ke mode terang",
     switchToDark: "Ganti ke mode gelap",
     language: "Bahasa",
     skipToContent: "Loncat ke konten",
+    phoneAnimation: "Ponsel 3D berputar. Karakter Counter-Strike muncul dari layar, lalu proyektil bergerak ke kiri.",
+    sendQuestion: "Kirim pertanyaan (Enter)",
+    stopResponse: "Hentikan respons (Esc)",
   },
 };

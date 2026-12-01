@@ -152,10 +152,22 @@ export const zh: Dictionary = {
     home: "主页",
     pathLabel: "GET",
   },
+  phonePreview: {
+    title: "3D 手机预览",
+    viewingAngle: "观察角度",
+    front: "正面",
+    side: "侧面",
+    back: "背面",
+    description: "从 {angle} 度角观察的 3D 手机和《反恐精英》角色。",
+    loading: "正在加载角色…",
+  },
   a11y: {
     switchToLight: "切换到浅色模式",
     switchToDark: "切换到深色模式",
     language: "语言",
     skipToContent: "跳到正文",
+    phoneAnimation: "一部 3D 手机正在旋转。《反恐精英》角色从屏幕中探出，随后一枚弹丸向左移动。",
+    sendQuestion: "发送问题（Enter）",
+    stopResponse: "停止回复（Esc）",
   },
 };

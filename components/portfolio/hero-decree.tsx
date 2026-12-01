@@ -92,14 +92,13 @@ export function HeroDecree({
             <a
               key={link.href}
               href={link.href}
-              aria-label={link.label}
-              title={link.label}
               {...(link.external
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
-              className="grid size-11 place-items-center rounded-full border border-border text-primary hover:border-primary hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
+              className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border border-border px-3 text-sm font-medium text-primary hover:border-primary hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
             >
               {contactIcons[link.icon]}
+              <span>{link.label}</span>
             </a>
           ))}
         </motion.div>

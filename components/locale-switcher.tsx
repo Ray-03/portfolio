@@ -1,9 +1,12 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useI18n } from "@/components/i18n/i18n-provider";
 import {
+  localeHtmlLang,
   localeLabels,
+  localeNames,
   locales,
   replaceLocalePath,
   type Locale,
@@ -20,7 +23,7 @@ export function SegmentedControl<T extends string>({
 }: {
   items: readonly T[];
   value: T;
-  getLabel: (item: T) => string;
+  getLabel: (item: T) => ReactNode;
   ariaLabel: string;
   onChange: (item: T) => void;
   className?: string;
@@ -64,7 +67,14 @@ export function LocaleSwitcher() {
     <SegmentedControl<Locale>
       items={locales}
       value={locale}
-      getLabel={(item) => localeLabels[item]}
+      getLabel={(item) => (
+        <span lang={localeHtmlLang[item]}>
+          {localeLabels[item]}
+          {localeLabels[item] !== localeNames[item] && (
+            <span className="sr-only normal-case"> {localeNames[item]}</span>
+          )}
+        </span>
+      )}
       ariaLabel={dict.a11y.language}
       onChange={(item) => {
         setLocale(item);

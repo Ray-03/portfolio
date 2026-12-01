@@ -20,6 +20,13 @@ export const localeLabels: Record<Locale, string> = {
   de: "DE",
 };
 
+export const localeNames: Record<Locale, string> = {
+  en: "English",
+  id: "Bahasa Indonesia",
+  zh: "中文",
+  de: "Deutsch",
+};
+
 export function hasLocale(locale: string): locale is Locale {
   return locales.includes(locale as Locale);
 }

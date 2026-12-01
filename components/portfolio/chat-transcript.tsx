@@ -48,7 +48,7 @@ export function ChatTranscript({
               onClick={() => onSuggest(suggestion)}
               disabled={!enabled || busy}
             >
-              <span className="text-[color:var(--term-muted)]">$ </span>
+              <span aria-hidden className="text-[color:var(--term-muted)]">$ </span>
               {suggestion}
             </button>
           ))}
