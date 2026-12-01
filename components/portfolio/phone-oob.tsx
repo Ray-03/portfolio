@@ -13,7 +13,6 @@ import {
   type Light,
   type Material,
   Matrix4,
-  MathUtils,
   type Mesh,
   MeshBasicMaterial,
   type Object3D,
@@ -27,6 +26,7 @@ import {
   Vector3,
 } from "three";
 import { SkeletonUtils } from "three-stdlib";
+import { loadPhoneScreenMap, MAP_SKY } from "./phone-screen-map";
 
 const SCREEN_LAYER = 1;
 const SCREEN_TEXTURE_WIDTH = 320;
@@ -74,6 +74,8 @@ export type PhoneOobFit = {
   torsoToScreenHeight: number;
   waistAtScreenHeight: number;
   waistDepthToScreenWidth: number;
+  footBones: readonly [string, string];
+  adjustPose: (character: Object3D) => void;
 };
 
 function attachProp(character: Object3D, source: Object3D) {
@@ -109,8 +111,8 @@ export function PhoneOob({
   pose,
   fit,
 }: PhoneDisplayProps & { subject: Object3D; prop: Object3D; pose: AnimationClip; fit: PhoneOobFit }) {
-  const modelRef = useRef<Group>(null);
-  const { model, retraction, screenToParent, screenBounds, screenSize, localPlane, worldPlane } = useMemo(() => {
+  const roomRef = useRef<Group>(null);
+  const { model, groundContacts, retraction, screenToParent, screenBounds, screenSize, localPlane, worldPlane } = useMemo(() => {
     // Measure the flat display in the coordinate system shared by both models.
     screen.updateWorldMatrix(true, false);
     const screenToParent = phone.matrixWorld.clone().invert();
@@ -133,6 +135,8 @@ export function PhoneOob({
     fitted.rotation.set(...fit.rotation);
     fitted.add(character);
     fitted.updateMatrixWorld(true);
+    fit.adjustPose(character);
+    fitted.updateMatrixWorld(true);
 
     const waist = character.getObjectByName(fit.waistBone);
     if (!waist) {
@@ -150,6 +154,15 @@ export function PhoneOob({
       -screenSize.x * fit.waistDepthToScreenWidth,
     );
     fitted.position.addScaledVector(anchor, -scale);
+    fitted.updateMatrixWorld(true);
+
+    const [leftFoot, rightFoot] = fit.footBones.map((name) => character.getObjectByName(name));
+    if (!leftFoot || !rightFoot) throw new Error("Character foot anchors are missing.");
+    const floorY = characterBounds.min.y * scale + fitted.position.y;
+    const groundContacts = [
+      leftFoot.getWorldPosition(new Vector3()).setY(floorY),
+      rightFoot.getWorldPosition(new Vector3()).setY(floorY),
+    ] as const;
 
     attachProp(character, prop);
     const model = new Group();
@@ -161,7 +174,7 @@ export function PhoneOob({
     // The physical screen faces +Z. Clipping at its surface and keeping depth
     // testing lets the opaque display and case hide the volume from behind.
     const localPlane = new Plane(new Vector3(0, 0, 1), -screenBounds.max.z);
-    return { model, retraction, screenToParent, screenBounds, screenSize, localPlane, worldPlane: localPlane.clone() };
+    return { model, groundContacts, retraction, screenToParent, screenBounds, screenSize, localPlane, worldPlane: localPlane.clone() };
   }, [fit, phone, pose, prop, screen, subject]);
 
   const screenTexture = useFBO(
@@ -169,6 +182,7 @@ export function PhoneOob({
     Math.round((SCREEN_TEXTURE_WIDTH * screenSize.y) / screenSize.x),
   );
   const screenCameraRef = useRef<PerspectiveCamera>(null);
+  const mapRef = useRef<Group>(null);
   const wallpaperRef = useRef<Texture>(null);
   const invalidate = useThree((state) => state.invalidate);
   const { localEye, parentPosition, parentScale } = useMemo(() => ({
@@ -192,6 +206,24 @@ export function PhoneOob({
       wallpaper.dispose();
     };
   }, [invalidate]);
+
+  useEffect(() => {
+    const room = roomRef.current;
+    if (!room) return;
+    let active = true;
+    void loadPhoneScreenMap(groundContacts, screenSize.x, SCREEN_LAYER).then((map) => {
+      if (!active || !map) return;
+      room.add(map);
+      mapRef.current = map;
+      invalidate();
+    });
+
+    return () => {
+      active = false;
+      mapRef.current?.removeFromParent();
+      mapRef.current = null;
+    };
+  }, [groundContacts, invalidate, screenSize.x]);
 
   useLayoutEffect(() => {
     const screenCamera = new PerspectiveCamera();
@@ -244,17 +276,13 @@ export function PhoneOob({
   }, [model, worldPlane]);
 
   useFrame(({ camera, gl, scene }) => {
-    const model = modelRef.current;
-    const parent = model?.parent;
+    const room = roomRef.current;
+    const parent = room?.parent;
     const screenCamera = screenCameraRef.current;
-    if (!model || !parent || !screenCamera) return;
+    if (!room || !parent || !screenCamera) return;
 
-    // Compress depth along the screen normal while the pose sits in the image.
-    // Expand and advance the same geometry through the glass during emergence.
-    const reveal = emergence.current;
-    const depth = MathUtils.lerp(0.15, 1, reveal);
-    model.scale.z = depth;
-    model.position.z = screenBounds.max.z - (1 - reveal) * retraction * depth;
+    // Move the courtyard and the posed character together through the glass.
+    room.position.z = screenBounds.max.z - (1 - emergence.current) * retraction;
 
     parent.updateWorldMatrix(true, false);
     worldPlane.copy(localPlane).applyMatrix4(parent.matrixWorld);
@@ -267,7 +295,7 @@ export function PhoneOob({
     const near = (localEye.z - screenBounds.max.z) * parentScale.z;
     if (near <= 0.0001) return;
     screenCamera.near = near;
-    screenCamera.far = near + 1;
+    screenCamera.far = near + 4;
     screenCamera.projectionMatrix.makePerspective(
       (screenBounds.min.x - localEye.x) * parentScale.x,
       (screenBounds.max.x - localEye.x) * parentScale.x,
@@ -289,7 +317,7 @@ export function PhoneOob({
     const target = gl.getRenderTarget();
     const background = scene.background;
     try {
-      scene.background = wallpaperRef.current ?? SCREEN_BACKGROUND;
+      scene.background = mapRef.current ? MAP_SKY : wallpaperRef.current ?? SCREEN_BACKGROUND;
       worldPlane.negate();
       gl.setRenderTarget(screenTexture);
       gl.render(scene, screenCamera);
@@ -301,5 +329,9 @@ export function PhoneOob({
     }
   }, -0.5);
 
-  return <primitive ref={modelRef} object={model} />;
+  return (
+    <group ref={roomRef} name="PhoneScreenRoom">
+      <primitive object={model} />
+    </group>
+  );
 }

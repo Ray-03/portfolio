@@ -15,6 +15,13 @@ export function PhoneCharacterCredit({ showBullet = false }: { showBullet?: bool
         AWP by 6lucius
       </a>
       {" · "}
+      <a
+        className="underline"
+        href="https://sketchfab.com/3d-models/de-dust2-cs-map-056008d59eb849a29c0ab6884c0c3d87"
+      >
+        de_dust2 by vrchris
+      </a>
+      {" · "}
       <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">
         CC BY 4.0
       </a>
