@@ -13,11 +13,6 @@ export const en = {
     role: "Full-Stack & Front-End Software Engineer",
     lead: `I’m based in Tangerang and have worked with teams in Singapore, Taiwan, and Indonesia since ${siteConfig.careerStartYear}. I build React and Next.js products, scale high-volume systems, and use SEO to drive measurable growth in organic traffic.`,
     hireKicker: "Open to full-time roles",
-    achievements: [
-      "PropertyLimBrothers · 600k+ property records",
-      "Trainge · 1,400 → 3,500 indexed products",
-      "Shopee · 60 FPS campaign mini-game",
-    ],
     contactEmail: "Email",
     contactLinkedIn: "LinkedIn",
     skillsLabel: "Skills",
@@ -89,7 +84,7 @@ export const en = {
       "Ask AI hit today's site-wide limit. Check back tomorrow, or email Richard directly.",
   },
   portfolio: {
-    title: "Selected projects and results",
+    title: "Achievements and proof of work",
     back: "Home",
     stackLabel: "Stack",
     sections: {
@@ -104,6 +99,7 @@ export const en = {
       {
         name: "Market Capitalization View",
         company: "PropertyLimBrothers · Singapore",
+        achievement: "600k+ property records",
         description:
           "I built a React and Next.js dashboard for comparing Singapore property prices and trends across 600,000+ transaction records.",
         impact: "Cut user research time by up to 30%.",
@@ -120,6 +116,7 @@ export const en = {
       {
         name: "SEO & i18n Architecture",
         company: "Trainge · Taiwan",
+        achievement: "1,400 → 3,500 indexed products",
         description:
           "I rebuilt multilingual SEO in Next.js with hreflang and JSON-LD, and connected the product feed to Google Merchant Center.",
         impact:
@@ -139,6 +136,7 @@ export const en = {
         name: "High-Scale Transactions & SEO",
         additionalWork: "I also built the Treasure Chest campaign mini-game in TypeScript and optimized rendering and asset loading to reach 60 FPS in the UI.",
         company: "Shopee · Indonesia",
+        achievement: "60 FPS campaign mini-game",
         description:
           "I scaled transaction processing on Ceph distributed storage and improved organic search on the same product.",
         impact:

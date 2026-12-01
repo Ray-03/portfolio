@@ -25,7 +25,6 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
     role: dict.about.role,
     hireKicker: dict.about.hireKicker,
     lead: dict.about.lead,
-    achievements: dict.about.achievements,
     links: [
       { icon: "email", href: `mailto:${siteConfig.email}`, label: dict.about.contactEmail },
       {
@@ -41,8 +40,7 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
       href: workPath(locale, workSlugs[index]),
       name: project.name,
       company: project.company,
-      summary: project.description,
-      impact: project.impact,
+      achievement: project.achievement,
     })),
     skillsLabel: dict.about.skillsLabel,
     skills: Object.entries(dict.about.skills).map(([id, copy]) => ({

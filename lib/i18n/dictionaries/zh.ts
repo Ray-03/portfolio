@@ -14,11 +14,6 @@ export const zh: Dictionary = {
     role: "全栈与前端软件工程师",
     lead: `我常驻丹格朗，自 ${siteConfig.careerStartYear} 年起与新加坡、台湾和印度尼西亚的团队合作。我用 React 和 Next.js 开发产品，扩展系统以应对高负载，并通过 SEO 实现可衡量的自然流量增长。`,
     hireKicker: "接受全职机会",
-    achievements: [
-      "PropertyLimBrothers · 60 多万条房产交易记录",
-      "Trainge · 1,400 → 3,500 件商品被收录",
-      "Shopee · 60 FPS 活动小游戏",
-    ],
     contactEmail: "邮件",
     contactLinkedIn: "LinkedIn",
     skillsLabel: "技能",
@@ -85,7 +80,7 @@ export const zh: Dictionary = {
     budget: "Ask AI 已达今日全站上限。请明天再试，或直接发邮件联系 Richard。",
   },
   portfolio: {
-    title: "精选项目与成果",
+    title: "成果与项目案例",
     back: "主屏幕",
     stackLabel: "技术栈",
     sections: {
@@ -100,6 +95,7 @@ export const zh: Dictionary = {
       {
         name: "Market Capitalization View",
         company: "PropertyLimBrothers · 新加坡",
+        achievement: "60 多万条房产交易记录",
         description:
           "我用 React 和 Next.js 搭建了房产分析仪表板，让分析师可以基于 60 多万条交易记录比较新加坡的房价和市场趋势。",
         impact: "将用户研究时间缩短约 30%。",
@@ -115,6 +111,7 @@ export const zh: Dictionary = {
       {
         name: "SEO 与 i18n 架构",
         company: "Trainge · 台湾",
+        achievement: "1,400 → 3,500 件商品被收录",
         description:
           "我用 hreflang 和 JSON-LD 重构了 Next.js 网站的多语言 SEO，并将商品数据源接入 Google Merchant Center。",
         impact: "Google Merchant Center 收录的商品从约 1,400 件增至 3,500 件。",
@@ -132,6 +129,7 @@ export const zh: Dictionary = {
         name: "高并发交易系统与 SEO",
         additionalWork: "我还用 TypeScript 开发了 Treasure Chest 活动小游戏，通过优化渲染和资源加载，让界面达到 60 FPS。",
         company: "Shopee · 印尼",
+        achievement: "60 FPS 活动小游戏",
         description:
           "我使用 Ceph 分布式存储提升了交易处理能力，并优化了同一产品的自然搜索表现。",
         impact: "日均处理约 14,000 次操作。自然流量在三个月内增长了 35%。",

@@ -1,6 +1,7 @@
+import type { ReactNode } from "react";
 import { siteConfig } from "@/lib/site";
 
-export function SiteFooter() {
+export function SiteFooter({ children }: { children?: ReactNode }) {
   return (
     <footer className="mt-20 flex flex-wrap items-baseline justify-between gap-3 border-t border-border py-6 text-sm text-muted-foreground">
       <p>{siteConfig.location}</p>
@@ -10,6 +11,7 @@ export function SiteFooter() {
       >
         {siteConfig.email}
       </a>
+      {children}
     </footer>
   );
 }

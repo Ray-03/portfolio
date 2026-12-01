@@ -39,6 +39,7 @@ export function PhoneCharacterCredit({ showBullet = false }: { showBullet?: bool
           <a className="underline" href="https://creativecommons.org/licenses/by-nc/4.0/">
             CC BY-NC 4.0
           </a>
+          {" · Appearance adapted"}
         </>
       )}
     </>

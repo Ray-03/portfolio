@@ -14,11 +14,6 @@ export const de: Dictionary = {
     role: "Full-Stack & Front-End Software Engineer",
     lead: `Von Tangerang aus arbeite ich seit ${siteConfig.careerStartYear} mit Teams in Singapur, Taiwan und Indonesien zusammen. Ich entwickle Produkte mit React und Next.js, skaliere Systeme für hohe Last und steigere den organischen Traffic messbar durch SEO.`,
     hireKicker: "Offen für Vollzeitrollen",
-    achievements: [
-      "PropertyLimBrothers · 600.000+ Immobiliendaten",
-      "Trainge · 1.400 → 3.500 indexierte Produkte",
-      "Shopee · Kampagnen-Minispiel mit 60 FPS",
-    ],
     contactEmail: "E-Mail",
     contactLinkedIn: "LinkedIn",
     skillsLabel: "Skills",
@@ -90,7 +85,7 @@ export const de: Dictionary = {
       "Ask AI hat das heutige Site-Limit erreicht. Schau morgen wieder vorbei oder schreib Richard per E-Mail.",
   },
   portfolio: {
-    title: "Ausgewählte Projekte und Ergebnisse",
+    title: "Erfolge und Projektbeispiele",
     back: "Home",
     stackLabel: "Stack",
     sections: {
@@ -105,6 +100,7 @@ export const de: Dictionary = {
       {
         name: "Market Capitalization View",
         company: "PropertyLimBrothers · Singapur",
+        achievement: "600.000+ Immobiliendaten",
         description:
           "Ich entwickelte ein Dashboard mit React und Next.js, um Immobilienpreise und Trends in Singapur anhand von mehr als 600.000 Transaktionen zu vergleichen.",
         impact: "Recherchezeit der Nutzer um bis zu 30% reduziert.",
@@ -121,6 +117,7 @@ export const de: Dictionary = {
       {
         name: "SEO- & i18n-Architektur",
         company: "Trainge · Taiwan",
+        achievement: "1.400 → 3.500 indexierte Produkte",
         description:
           "Ich überarbeitete die mehrsprachige SEO in Next.js mit hreflang und JSON-LD und band den Produktfeed an Google Merchant Center an.",
         impact:
@@ -140,6 +137,7 @@ export const de: Dictionary = {
         name: "High-Scale-Transaktionen & SEO",
         additionalWork: "Für eine Kampagne entwickelte ich das Minispiel Treasure Chest in TypeScript. Durch optimiertes Rendering und Laden der Assets erreichte die Oberfläche 60 FPS.",
         company: "Shopee · Indonesien",
+        achievement: "Kampagnen-Minispiel mit 60 FPS",
         description:
           "Ich skalierte die Transaktionsverarbeitung mit dem verteilten Speichersystem Ceph und verbesserte die organische Suche für dasselbe Produkt.",
         impact:

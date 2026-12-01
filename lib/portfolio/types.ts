@@ -9,8 +9,7 @@ export type WorkSummary = {
   href: string;
   name: string;
   company: string;
-  summary: string;
-  impact: string;
+  achievement: string;
 };
 
 export type WorkSection = {
@@ -25,7 +24,6 @@ export type HomeContent = {
   hireKicker: string;
   lead: string;
   links: TextLink[];
-  achievements: string[];
   workTitle: string;
   works: WorkSummary[];
   skillsLabel: string;

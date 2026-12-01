@@ -2,8 +2,7 @@
 
 import { useLayoutEffect } from "react";
 import { Mail } from "lucide-react";
-import { motion, useAnimation } from "framer-motion";
-import { PhoneCharacterCredit } from "@/components/portfolio/phone-character-credit";
+import { motion, type MotionValue, useAnimation } from "framer-motion";
 import type { HomeContent } from "@/lib/portfolio/types";
 
 const contactIcons = {
@@ -28,7 +27,7 @@ const decree = {
   },
 };
 
-type HeroDecreeProps = Pick<
+export type HeroProfile = Pick<
   HomeContent,
   | "name"
   | "role"
@@ -43,7 +42,8 @@ export function HeroDecree({
   hireKicker,
   lead,
   links,
-}: HeroDecreeProps) {
+  profileOpacity,
+}: HeroProfile & { profileOpacity: number | MotionValue<number> }) {
   const controls = useAnimation();
 
   useLayoutEffect(() => {
@@ -60,7 +60,7 @@ export function HeroDecree({
         animate={controls}
         className="relative z-10"
       >
-        <div>
+        <motion.div style={{ opacity: profileOpacity }}>
           <motion.p
             variants={rise}
             className="font-mono text-[11px] tracking-[0.18em] text-primary uppercase"
@@ -83,29 +83,26 @@ export function HeroDecree({
           >
             {lead}
           </motion.p>
-          <motion.p variants={rise} className="mt-3 text-xs text-muted-foreground">
-            <PhoneCharacterCredit showBullet />
-          </motion.p>
-          <motion.div
-            variants={rise}
-            className="mt-8 flex flex-wrap items-center gap-2"
-          >
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                aria-label={link.label}
-                title={link.label}
-                {...(link.external
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-                className="grid size-11 place-items-center rounded-full border border-border text-primary hover:border-primary hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                {contactIcons[link.icon]}
-              </a>
-            ))}
-          </motion.div>
-        </div>
+        </motion.div>
+        <motion.div
+          variants={rise}
+          className="mt-8 flex flex-wrap items-center gap-2"
+        >
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              aria-label={link.label}
+              title={link.label}
+              {...(link.external
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+              className="grid size-11 place-items-center rounded-full border border-border text-primary hover:border-primary hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              {contactIcons[link.icon]}
+            </a>
+          ))}
+        </motion.div>
       </motion.div>
     </header>
   );

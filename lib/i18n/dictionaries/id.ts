@@ -14,11 +14,6 @@ export const id: Dictionary = {
     role: "Full-Stack & Front-End Software Engineer",
     lead: `Saya berbasis di Tangerang dan sejak ${siteConfig.careerStartYear} bekerja dengan tim di Singapura, Taiwan, dan Indonesia. Saya membangun produk dengan React dan Next.js, meningkatkan kapasitas sistem untuk menangani volume tinggi, dan menggunakan SEO untuk meningkatkan trafik organik secara terukur.`,
     hireKicker: "Terbuka untuk peran full-time",
-    achievements: [
-      "PropertyLimBrothers · 600 ribu+ data properti",
-      "Trainge · 1.400 → 3.500 produk terindeks",
-      "Shopee · Mini-game kampanye 60 FPS",
-    ],
     contactEmail: "Email",
     contactLinkedIn: "LinkedIn",
     skillsLabel: "Skill",
@@ -90,7 +85,7 @@ export const id: Dictionary = {
       "Ask AI sudah mencapai batas harian situs. Coba lagi besok, atau email Richard langsung.",
   },
   portfolio: {
-    title: "Proyek dan hasil pilihan",
+    title: "Pencapaian dan bukti kerja",
     back: "Beranda",
     stackLabel: "Stack",
     sections: {
@@ -105,6 +100,7 @@ export const id: Dictionary = {
       {
         name: "Market Capitalization View",
         company: "PropertyLimBrothers · Singapura",
+        achievement: "600 ribu+ data properti",
         description:
           "Saya membangun dashboard React dan Next.js untuk membandingkan harga dan tren properti Singapura dari lebih dari 600.000 catatan transaksi.",
         impact: "Memangkas waktu riset pengguna hingga 30%.",
@@ -121,6 +117,7 @@ export const id: Dictionary = {
       {
         name: "Arsitektur SEO & i18n",
         company: "Trainge · Taiwan",
+        achievement: "1.400 → 3.500 produk terindeks",
         description:
           "Saya membangun ulang SEO multibahasa di Next.js dengan hreflang dan JSON-LD, lalu menghubungkan feed produk ke Google Merchant Center.",
         impact:
@@ -140,6 +137,7 @@ export const id: Dictionary = {
         name: "Sistem Transaksi Skala Tinggi & SEO",
         additionalWork: "Saya juga membuat mini-game kampanye Treasure Chest dengan TypeScript dan mengoptimalkan rendering serta pemuatan aset hingga antarmukanya mencapai 60 FPS.",
         company: "Shopee · Indonesia",
+        achievement: "Mini-game kampanye 60 FPS",
         description:
           "Saya meningkatkan kapasitas pemrosesan transaksi dengan penyimpanan terdistribusi Ceph dan memperbaiki performa pencarian organik produk yang sama.",
         impact:

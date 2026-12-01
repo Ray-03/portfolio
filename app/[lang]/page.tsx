@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { HomeView } from "@/components/portfolio/home-view";
+import { PhoneCharacterCredit } from "@/components/portfolio/phone-character-credit";
 import { SiteShell } from "@/components/portfolio/site-shell";
 import { hasLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -12,7 +13,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const dict = await getDictionary(lang);
 
   return (
-    <SiteShell>
+    <SiteShell
+      footerCredits={
+        <p id="asset-credits" className="basis-full text-xs leading-relaxed">
+          <PhoneCharacterCredit showBullet />
+        </p>
+      }
+    >
       <HomeView content={composeHome(dict, lang)} />
     </SiteShell>
   );
