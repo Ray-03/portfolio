@@ -1,4 +1,10 @@
-# Current status — 2026-11-30
+# Current status — 2026-12-03
+
+## CS2 character animation cleanup
+
+- The shared phone character loader selects the first `tools_preview_characters/models/ctm_sas/ctm_sas_variantf.vm.001` clip by exact name. The rig samples its only keyframe at 0 seconds before applying the existing boot corrections.
+- Trimmed `public/models/cs2_model.glb` from 394 clips to that one clip. The file dropped from 42,750,356 to 12,447,040 bytes. Verified that the retained keyframe, geometry, skin data and textures match the original byte for byte. The original is backed up locally under ignored coverage.
+- Chromium compared the before and after rigs at all seven preview angles. Joint transforms and triangle counts matched at every angle, and the front, 45-degree and back screenshots were identical. Chromium loaded the smaller GLB without runtime exceptions and returned to the same phone angle when scrolling back to the same homepage position. User visual review is pending. [45-degree preview](../coverage/cs2-animation-qa/after-45.png)
 
 ## Portfolio text alternatives and control labels
 
