@@ -1,8 +1,14 @@
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
-import type { HomeContent } from "@/lib/portfolio/types";
-import { workSlugs, type WorkSlug } from "@/lib/portfolio/work-slugs";
+import type { Certification, HomeContent } from "@/lib/portfolio/types";
+import { selectedWorkSlugs, workProductUrls, workSlugs, type WorkSlug } from "@/lib/portfolio/work-slugs";
 import { siteConfig } from "@/lib/site";
+
+const workLogos: Partial<Record<WorkSlug, string>> = {
+  "propertylimbrothers-market-view": "/work-logos/propertylimbrothers.jpg",
+  "trainge-seo-i18n": "/work-logos/trainge.jpg",
+  "shopee-scale-and-seo": "/work-logos/shopee.ico",
+};
 
 export function workPath(locale: Locale, slug: WorkSlug) {
   return `/${locale}/work/${slug}`;
@@ -23,25 +29,52 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
   return {
     name: siteConfig.name,
     role: dict.about.role,
-    hireKicker: dict.about.hireKicker,
     lead: dict.about.lead,
     links: [
-      { icon: "email", href: `mailto:${siteConfig.email}`, label: dict.about.contactEmail },
       {
+        key: "contact-email",
+        icon: "email",
+        href: `mailto:${siteConfig.email}`,
+        label: dict.about.contactEmail,
+      },
+      {
+        key: "contact-linkedin",
         href: siteConfig.linkedin,
         icon: "linkedin",
         label: dict.about.contactLinkedIn,
         external: true,
       },
-      { icon: "github", href: siteConfig.github, label: dict.apps.github, external: true },
+      {
+        key: "contact-github",
+        icon: "github",
+        href: siteConfig.github,
+        label: dict.apps.github,
+        external: true,
+      },
+      {
+        key: "contact-cv",
+        href: siteConfig.cv,
+        icon: "cv",
+        label: dict.about.downloadCv,
+        download: true,
+      },
     ],
-    workTitle: dict.portfolio.title,
-    works: items.map((project, index) => ({
-      href: workPath(locale, workSlugs[index]),
-      name: project.name,
-      company: project.company,
-      achievement: project.achievement,
-    })),
+    selectedWorkTitle: dict.portfolio.selectedWork,
+    openProjectLabel: dict.portfolio.openProject,
+    caseStudyLabel: dict.portfolio.caseStudy,
+    works: selectedWorkSlugs.map((slug) => {
+      const project = items[workSlugs.indexOf(slug)];
+      return {
+        href: workPath(locale, slug),
+        productHref: workProductUrls[slug],
+        name: project.name,
+        company: project.company,
+        logo: workLogos[slug],
+        result: project.featuredMetric,
+      };
+    }),
+    techStackLabel: dict.about.techStackLabel,
+    techStackGroups: dict.about.techStackGroups,
     skillsLabel: dict.about.skillsLabel,
     skills: Object.entries(dict.about.skills).map(([id, copy]) => ({
       id,
@@ -49,9 +82,29 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
     })),
     educationLabel: dict.about.educationLabel,
     education: dict.about.education,
+    educationGpa: dict.about.educationGpa,
+    educationActivities: dict.about.educationActivities,
     credentials: dict.about.credentials.map((item) => ({
       label: item.label,
       value: item.value,
+    })),
+    certifications: (dict.about.certifications as Certification[]).map((item) => ({
+      name: item.name,
+      issuer: item.issuer,
+      date: item.date,
+      credentialId: item.credentialId,
+      skills: item.skills,
+      url: item.url,
+      expires: item.expires,
+    })),
+    testimonials: {
+      ...dict.about.testimonials,
+      recommendations: dict.about.recommendations,
+    },
+    interests: dict.about.interests.map((item) => ({
+      label: item.label,
+      summary: item.summary,
+      icon: item.icon,
     })),
   };
 }

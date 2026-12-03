@@ -1,19 +1,28 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import Particles, { ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
-import type { ISourceOptions } from "@tsparticles/engine";
+import type { Container, ISourceOptions } from "@tsparticles/engine";
 
-function networkOptions(light: boolean): ISourceOptions {
+const compactNetwork = "(max-width: 767px)";
+const SCROLL_IDLE_MS = 220;
+
+function subscribeToWidth(notify: () => void) {
+  const query = window.matchMedia(compactNetwork);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+}
+
+function networkOptions(light: boolean, compact: boolean): ISourceOptions {
   const ink = light ? "#120F0D" : "#F4ECD8";
   const line = light ? "#8C7853" : "#D4AF37";
 
   return {
     fullScreen: { enable: false },
-    fpsLimit: 60,
-    detectRetina: true,
+    fpsLimit: 30,
+    detectRetina: false,
     pauseOnBlur: true,
     motion: {
       disable: false,
@@ -33,8 +42,7 @@ function networkOptions(light: boolean): ISourceOptions {
     },
     particles: {
       number: {
-        value: 140,
-        density: { enable: true, width: 900, height: 900 },
+        value: compact ? 50 : 150,
       },
       color: { value: ink },
       opacity: { value: light ? 0.16 : 0.12 },
@@ -59,20 +67,48 @@ function networkOptions(light: boolean): ISourceOptions {
 function ArchiveNetwork() {
   const { resolvedTheme } = useTheme();
   const light = resolvedTheme === "light";
-  const options = useMemo(() => networkOptions(light), [light]);
+  const compact = useSyncExternalStore(
+    subscribeToWidth,
+    () => window.matchMedia(compactNetwork).matches,
+    () => false,
+  );
+  const options = useMemo(() => networkOptions(light, compact), [light, compact]);
+  const [network, setNetwork] = useState<Container>();
+  const onNetworkLoaded = useCallback((container?: Container) => {
+    setNetwork(container);
+  }, []);
+
+  useEffect(() => {
+    if (!network) return;
+
+    let resumeTimer: number | undefined;
+    const onScroll = () => {
+      network.pause();
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        if (document.visibilityState === "visible") network.play();
+      }, SCROLL_IDLE_MS);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(resumeTimer);
+    };
+  }, [network]);
 
   return (
     <Particles
       id="archive-network"
-      className="absolute inset-0 h-full w-full"
+      className="fixed inset-0"
       options={options}
+      particlesLoaded={onNetworkLoaded}
     />
   );
 }
 
 export function AnimusBackdrop() {
   return (
-    <ParticlesProvider init={async (engine) => loadSlim(engine)}>
+    <ParticlesProvider init={loadSlim}>
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
         <div className="animus-vignette absolute inset-0" />
         <ArchiveNetwork />

@@ -1,0 +1,59 @@
+.viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.track,
+.cards,
+.duplicate {
+  display: flex;
+  width: max-content;
+}
+
+.cards,
+.duplicate {
+  flex: none;
+  gap: 1rem;
+}
+
+.cards > li {
+  scroll-snap-align: start;
+}
+
+.duplicate {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewport[data-loop="true"]:not(:focus-visible) {
+    overflow-x: clip;
+    mask-image: linear-gradient(to right, transparent, black 0.75rem, black calc(100% - 0.75rem), transparent);
+  }
+
+  .viewport[data-loop="true"]:not(:focus-visible) .track {
+    animation: move-cards var(--animation-duration) linear infinite var(--animation-direction) paused;
+  }
+
+  .viewport[data-loop="true"][data-playing="true"]:not(:focus-visible) .track {
+    animation-play-state: running;
+  }
+
+  .viewport[data-loop="true"]:not(:focus-visible) :is(.cards, .duplicate) {
+    display: flex;
+    padding-inline-end: 1rem;
+  }
+}
+
+@media (hover: hover) {
+  .viewport[data-loop="true"][data-pause-on-hover="true"]:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes move-cards {
+  to {
+    transform: translateX(-50%);
+  }
+}

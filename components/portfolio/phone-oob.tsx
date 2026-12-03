@@ -20,18 +20,17 @@ import {
   Plane,
   type SkinnedMesh,
   type Skeleton,
-  SRGBColorSpace,
   type Texture,
-  TextureLoader,
   Vector3,
 } from "three";
 import { SkeletonUtils } from "three-stdlib";
-import { loadPhoneScreenMap, MAP_SKY } from "./phone-screen-map";
+import { loadPhoneScreenMap, MAP_SCREEN_NEAR_MARGIN, MAP_SKY } from "./phone-screen-map";
 
+const MAIN_LAYER = 0;
 const SCREEN_LAYER = 1;
-const SCREEN_TEXTURE_WIDTH = 320;
+const SCREEN_TEXTURE_WIDTH = 256;
 const SCREEN_BACKGROUND = new Color("#272126");
-const SCREEN_WALLPAPER_URL = "/phone-corridor.webp";
+const PHONE_UP = new Vector3(0, 1, 0);
 
 function mountScreenTexture(
   screen: Mesh,
@@ -71,9 +70,11 @@ export type PhoneDisplayProps = {
 export type PhoneOobFit = {
   waistBone: string;
   rotation: [number, number, number];
+  yaw: number;
   torsoToScreenHeight: number;
   waistAtScreenHeight: number;
   waistDepthToScreenWidth: number;
+  retractedOffsetToScreenWidth: number;
   footBones: readonly [string, string];
   adjustPose: (character: Object3D) => void;
 };
@@ -136,6 +137,8 @@ export function PhoneOob({
     fitted.add(character);
     fitted.updateMatrixWorld(true);
     fit.adjustPose(character);
+    // Turn around the phone's up axis after applying the pose's boot corrections.
+    fitted.rotateOnWorldAxis(PHONE_UP, fit.yaw);
     fitted.updateMatrixWorld(true);
 
     const waist = character.getObjectByName(fit.waistBone);
@@ -182,30 +185,24 @@ export function PhoneOob({
     Math.round((SCREEN_TEXTURE_WIDTH * screenSize.y) / screenSize.x),
   );
   const screenCameraRef = useRef<PerspectiveCamera>(null);
+  const exteriorMeshes = useRef<Mesh[]>([]);
   const mapRef = useRef<Group>(null);
-  const wallpaperRef = useRef<Texture>(null);
   const invalidate = useThree((state) => state.invalidate);
   const { localEye, parentPosition, parentScale } = useMemo(() => ({
     localEye: new Vector3(),
     parentPosition: new Vector3(),
     parentScale: new Vector3(),
   }), []);
+  const screenFrame = useMemo(() => ({
+    transform: new Matrix4(),
+    eye: new Vector3(),
+    roomPosition: new Vector3(),
+    backdrop: null as Color | null,
+  }), []);
 
-  useEffect(() => {
-    let active = true;
-    const wallpaper = new TextureLoader().load(SCREEN_WALLPAPER_URL, (texture) => {
-      if (!active) return;
-      texture.colorSpace = SRGBColorSpace;
-      wallpaperRef.current = texture;
-      invalidate();
-    });
-
-    return () => {
-      active = false;
-      wallpaperRef.current = null;
-      wallpaper.dispose();
-    };
-  }, [invalidate]);
+  useLayoutEffect(() => {
+    screenFrame.backdrop = null;
+  });
 
   useEffect(() => {
     const room = roomRef.current;
@@ -242,6 +239,7 @@ export function PhoneOob({
     const originals = new Map<Mesh, Mesh["material"]>();
     const replacements = new Map<Material, Material>();
     const skeletons = new Set<Skeleton>();
+    const exterior: Mesh[] = [];
 
     function withClipping(source: Material) {
       const existing = replacements.get(source);
@@ -255,6 +253,7 @@ export function PhoneOob({
     model.traverse((object) => {
       const mesh = object as Mesh;
       if (!mesh.isMesh) return;
+      if (mesh.layers.isEnabled(MAIN_LAYER)) exterior.push(mesh);
       mesh.layers.enable(SCREEN_LAYER);
       const { material } = mesh;
       originals.set(mesh, material);
@@ -264,8 +263,11 @@ export function PhoneOob({
       const skinned = mesh as SkinnedMesh;
       if (skinned.isSkinnedMesh) skeletons.add(skinned.skeleton);
     });
+    exteriorMeshes.current = exterior;
 
     return () => {
+      for (const mesh of exterior) mesh.layers.enable(MAIN_LAYER);
+      exteriorMeshes.current = [];
       for (const [mesh, material] of originals) {
         mesh.layers.disable(SCREEN_LAYER);
         mesh.material = material;
@@ -281,8 +283,15 @@ export function PhoneOob({
     const screenCamera = screenCameraRef.current;
     if (!room || !parent || !screenCamera) return;
 
-    // Move the courtyard and the posed character together through the glass.
-    room.position.z = screenBounds.max.z - (1 - emergence.current) * retraction;
+    // Guide the posed character and courtyard together through the display opening.
+    const withdrawn = 1 - emergence.current;
+    room.position.x = withdrawn * screenSize.x * fit.retractedOffsetToScreenWidth;
+    room.position.z = screenBounds.max.z - withdrawn * retraction;
+    // A fully retracted subject can appear on the display without a second draw in the main view.
+    for (const mesh of exteriorMeshes.current) {
+      if (emergence.current > 0) mesh.layers.enable(MAIN_LAYER);
+      else mesh.layers.disable(MAIN_LAYER);
+    }
 
     parent.updateWorldMatrix(true, false);
     worldPlane.copy(localPlane).applyMatrix4(parent.matrixWorld);
@@ -291,17 +300,27 @@ export function PhoneOob({
     // an off-axis frustum so the 2D image meets the 3D geometry at the glass.
     camera.getWorldPosition(screenCamera.position);
     parent.worldToLocal(localEye.copy(screenCamera.position));
+    const backdrop = mapRef.current ? MAP_SKY : SCREEN_BACKGROUND;
+    if (
+      screenFrame.backdrop === backdrop && screenFrame.roomPosition.equals(room.position) &&
+      screenFrame.eye.equals(localEye) && screenFrame.transform.equals(parent.matrixWorld)
+    ) return;
+
     parent.matrixWorld.decompose(parentPosition, screenCamera.quaternion, parentScale);
     const near = (localEye.z - screenBounds.max.z) * parentScale.z;
     if (near <= 0.0001) return;
-    screenCamera.near = near;
+    // Keep the courtyard floor visible at the lower edge during tilt. The
+    // character and its prop still clip at the physical glass plane.
+    const nearMargin = mapRef.current ? MAP_SCREEN_NEAR_MARGIN * parentScale.z : 0;
+    screenCamera.near = Math.max(near / 2, near - nearMargin);
     screenCamera.far = near + 4;
+    const apertureScale = screenCamera.near / near;
     screenCamera.projectionMatrix.makePerspective(
-      (screenBounds.min.x - localEye.x) * parentScale.x,
-      (screenBounds.max.x - localEye.x) * parentScale.x,
-      (screenBounds.max.y - localEye.y) * parentScale.y,
-      (screenBounds.min.y - localEye.y) * parentScale.y,
-      near,
+      (screenBounds.min.x - localEye.x) * parentScale.x * apertureScale,
+      (screenBounds.max.x - localEye.x) * parentScale.x * apertureScale,
+      (screenBounds.max.y - localEye.y) * parentScale.y * apertureScale,
+      (screenBounds.min.y - localEye.y) * parentScale.y * apertureScale,
+      screenCamera.near,
       screenCamera.far,
     );
     screenCamera.projectionMatrixInverse.copy(screenCamera.projectionMatrix).invert();
@@ -317,10 +336,14 @@ export function PhoneOob({
     const target = gl.getRenderTarget();
     const background = scene.background;
     try {
-      scene.background = mapRef.current ? MAP_SKY : wallpaperRef.current ?? SCREEN_BACKGROUND;
+      scene.background = backdrop;
       worldPlane.negate();
       gl.setRenderTarget(screenTexture);
       gl.render(scene, screenCamera);
+      screenFrame.transform.copy(parent.matrixWorld);
+      screenFrame.eye.copy(localEye);
+      screenFrame.roomPosition.copy(room.position);
+      screenFrame.backdrop = backdrop;
     } finally {
       gl.setRenderTarget(target);
       worldPlane.negate();

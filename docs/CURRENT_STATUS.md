@@ -6,6 +6,283 @@
 - Trimmed `public/models/cs2_model.glb` from 394 clips to that one clip. The file dropped from 42,750,356 to 12,447,040 bytes. Verified that the retained keyframe, geometry, skin data and textures match the original byte for byte. The original is backed up locally under ignored coverage.
 - Chromium compared the before and after rigs at all seven preview angles. Joint transforms and triangle counts matched at every angle, and the front, 45-degree and back screenshots were identical. Chromium loaded the smaller GLB without runtime exceptions and returned to the same phone angle when scrolling back to the same homepage position. User visual review is pending. [45-degree preview](../coverage/cs2-animation-qa/after-45.png)
 
+- Removed the redundant hero View Work button. Selected Work follows the contact row in normal document flow. Chromium verified the contact links and Selected Work heading at 1440 × 900 and 390 × 844. TypeScript, targeted ESLint and `git diff --check` passed. [Mobile hero](../coverage/hero-work-qa/id-390.png)
+
+## One Selected Work list
+
+- Removed the animated proof heading, repeated employer metrics and their cartridge connector component. Selected Work is the homepage's sole project list and retains the direct project and case-study URLs. Removed the per-frame connector projections and updated the localized animation description.
+- Chromium verified the four project destinations and the standalone cartridge approach, exit and reverse at 1440 × 900 and 390 × 844 with Reduced Motion. The repeated heading and overlay are absent in both viewports. TypeScript, targeted ESLint and `git diff --check` passed. [Browser measurements](../coverage/work-dedup-qa/verification.json)
+
+## Direct project links
+
+- The primary Trainge, PropertyLimBrothers and Wedding RSVP cards open the exact project URLs Richard supplied. A separate Case study link opens the corresponding localized article. The Shopee card opens its case study.
+- Removed the Live Demos section and the synthetic property comparison from the homepage and case study. The Trainge article now links directly to the marketplace, the PLB article to Nucleus, and the Wedding RSVP article to the invitation landing.
+- Chromium verified all card links and 16 localized case-study pages at 320–1440 CSS px, including direct navigation from the Wedding RSVP card. TypeScript, targeted ESLint and `git diff --check` passed. Earlier endpoint checks returned HTTP 403 for Trainge and a DNS failure for Nucleus in this environment. [Mobile layout](../coverage/direct-project-links-qa/id-390.png), [link checks](../coverage/direct-project-links-qa/verification.json)
+
+## Front-end positioning and project order
+
+- Richard's project notes and LinkedIn screenshots place Trainge first for impact and give Shopee the longest tenure. The hero now describes Richard as a Front-End Engineer. Selected Work shows Trainge, Shopee, PropertyLimBrothers and Wedding RSVP in that order. Existing case-study URLs remain stable. The 3D scene shows callouts for the three employers.
+- Trainge explains the four booking calendar views, overlap detection in the interface, Bitbucket pipeline checks, internationalization and technical SEO. Lighthouse SEO 60 → 90 is the headline result. The original Merchant Center report remains unavailable for public review. The direct-site request returned HTTP 403 in this environment. The verified product link points to its public App Store listing. [Trainge App Store listing](https://apps.apple.com/us/app/trainge-sweat-coach-venue/id1464895421)
+- Shopee describes 3 years 7 months and the progression from Junior Engineer to Game Engineer and Full Stack Engineer, with frontend ownership on lending admin tools and limited backend work. The reported lending system throughput and Treasure Chest UI performance are attributed to their respective projects. PLB describes a five-month engagement focused on charts, filters, shareable query parameters and REST integration. The supplied Nucleus URL did not resolve in this environment, so the existing synthetic PLB demo is still available.
+- Wedding RSVP is a fourth, personal case study. The supplied deployment returned HTTP 200 and showed the invitation landing. The verified review covered the public landing. The case study describes the personalized guest workflow without exposing guest records or presenting a public RSVP demo. The Ask AI data reflects the same role and project scope.
+- Chromium verified the four card destinations and all 16 localized case-study views at 320–1440 CSS px. It also verified the three animated callouts in the new order. The sitemap returns 20 entries, including four Wedding RSVP URLs. TypeScript, targeted ESLint and `git diff --check` passed. Visual review is pending. [Selected Work on mobile](../coverage/portfolio-priority-qa/id-390-work.png), [Trainge case study](../coverage/portfolio-priority-qa/en-1440-trainge.png), [measurements](../coverage/portfolio-priority-qa/verification.json)
+
+## Portfolio review P0–P1 — direct work access and case evidence
+
+- P0 adds a localized View Work CTA and one canonical Selected Work list immediately after the homepage intro, before Tech Stack. Each case-study link is available in normal document flow during loading and throughout the scroll sequence. The 3D sequence continues to display compact, decorative metric callouts. The hero and footer now download the supplied PDF. The certifications list no longer renders a zero for an empty skill list or claims verification without links.
+- The former Vue demo was removed from the featured slot after the public Firebase-backed deployment denied list access. It is maintained outside this repository. The featured slot now opens the working property comparison demo on the PropertyLimBrothers case-study page. The demo uses synthetic transactions, local budget and floor-area filters, median price per square foot by area, and an empty-state message. Its WebP preview is a browser capture of the demo. The original property dataset, the production table behavior, and the reported research-time result are described separately. The measurement period, baseline and sample size are still unavailable for public review.
+- Trainge now labels 1,400 → 3,500 as the reported Merchant Center product count. The original report and exact product status are unverified. Shopee's case-study card now leads with approximately 14,000 daily operations. The campaign mini-game remains in the case study as other work.
+- The phone screen uses its local background color while the map loads or is unavailable. The obsolete `/phone-corridor.webp` request is gone. Chromium verified the turn completes and all three visual callouts connect at the showcase checkpoint.
+- Chromium checked the hero jump, the three early case-study links, both PDF links, the demo preview and navigation, and the live filter, median, table and empty states in English, Indonesian, German and Chinese at 320–1440 CSS px. The PDF returned HTTP 200 with a valid PDF header. TypeScript, targeted ESLint and `git diff --check` passed. User review is pending. [Selected Work](../coverage/portfolio-p0-p1-qa/selected-work-en-1440.png), [mobile demo](../coverage/portfolio-p0-p1-qa/property-demo-id-390.png), [3D callouts](../coverage/portfolio-p0-p1-qa/phone-visual.png), [measurements](../coverage/portfolio-p0-p1-qa/verification.json)
+
+## Live demos showcase
+
+- Added a localized section after the three Proof of Work callouts and before Ask AI. `live-demos.tsx` uses a real, 14 KB WebP screenshot and a visible demo link in one keyboard-focusable target, plus a separate source link. Each demo description names an interaction the visitor can try. Project URLs and preview paths are set in `compose-home.ts`. [Developer portfolio guidance](https://storage.googleapis.com/joshwcomeau/building-an-effective-dev-portfolio.pdf#page=26), [W3C guidance for descriptive links](https://www.w3.org/WAI/WCAG21/Techniques/html/H30)
+- Vue User Form is the first demo. Its public app opens without a login. Chromium verified opening Advanced Filters and Add User and captured the empty form. The user list kept loading during the check, so the showcase copy covers only those verified interactions. The wedding deployment returned HTTP 404, and a public Maison Grasse deployment could not be verified. The employer case studies contain the documented outcomes available for sharing. [Vue demo](https://vue-user-form-seven.vercel.app/), [source repository](https://github.com/Ray-03/vue-user-form), [NN/g portfolio guidance for restricted work](https://www.nngroup.com/articles/ux-design-portfolios/)
+- Chromium verified the card placement, screenshot, clickable target and source URL at 320–1440 CSS px in all four locales. Clicking the screenshot opened the demo in the same tab. TypeScript, targeted ESLint and `git diff --check` passed. User visual review is pending. [Desktop](../coverage/live-demos-qa/en-1440.png), [mobile](../coverage/live-demos-qa/id-390.png), [measurements](../coverage/live-demos-qa/verification.json)
+
+- Removed Ceph from the homepage Data & Analytics grid in `tech-stack.tsx`. Chromium verified the four remaining entries and logos at 1440 px and 390 px. Targeted ESLint and `git diff --check` passed. User visual review is pending.
+
+## Cloud tools and deployment skills
+
+- The Cloud row in `tech-stack.tsx` lists AWS, Google Cloud and Docker. The four dictionaries mention Cloud Run in the Cloud deployment skill as an example of deploying applications.
+- Chromium verified the three logos, the Cloud Run placement and tile bounds in all four locales at 320–1440 CSS px. TypeScript, targeted ESLint and `git diff --check` passed. User visual review is pending. [Measurements](../coverage/cloud-stack-qa/verification.json)
+
+## Tech Stack row wrapping
+
+- Front-End, Data & Analytics and Cloud each rendered their supporting tools in a separate list, forcing a second line even when the first had room. `tech-stack.tsx` now uses one auto-filling grid per category. Labels wrap within their tiles as the available width changes.
+- Chromium verified all eight grids at 320, 390, 1024, 1440 and 1920 CSS px in all four locales. Front-End, Data & Analytics and Cloud each fit on one row at 1440 and 1920 px. Narrow widths filled each row before wrapping. At 1920 × 910, the phone turn reached 100% with the Engineering Skills heading at y=256 CSS px. TypeScript, targeted ESLint and `git diff --check` passed. User visual review is pending. [Desktop](../coverage/stack-wrap-qa/en-1920-910.png), [mobile](../coverage/stack-wrap-qa/id-390-844.png), [measurements](../coverage/stack-wrap-qa/verification.json)
+
+## Homepage testimonials
+
+- `testimonials-section.tsx` uses the five existing recommendations. The cards preserve each locale's quote, name, role, company and date and use initials for the avatar. The heading and playback controls are localized in all four dictionaries.
+- The original loop was gated to desktop widths and could pause if the mouse was already over the cards when they scrolled into view. The CSS module now enables the same slow, right-moving loop across viewport widths when motion is allowed. The homepage keeps playback governed by the visible Pause and Resume control. The visual repeat remains hidden from assistive technology, and keyboard focus on the list or Reduced Motion enables manual browsing.
+- Chromium reproduced the original behavior and then verified autoplay under the desktop pointer at 1440 × 900, touch Pause and Resume at 390 × 844 and 320 × 568, and stable placement while paused. Keyboard navigation and Reduced Motion also passed. TypeScript, targeted ESLint and `git diff --check` passed. User visual review is pending. [Desktop](../coverage/testimonial-autoplay-qa/en-1440-false.png), [mobile](../coverage/testimonial-autoplay-qa/id-390-false.png), [measurements](../coverage/testimonial-autoplay-qa/verification.json)
+
+## SEO and tracking in Tech Stack
+
+- `tech-stack.tsx` now uses one icon-and-label markup for all entries. The SEO and tracking row contains Lighthouse and Google Tag Manager. The localized Engineering Skills SEO description names JSON-LD for structured data and Google Merchant Center for managing product feeds.
+- Chromium checked the loaded logo and label on every Tech Stack entry, the placements of both SEO examples, and the horizontal card bounds across all four locales at 320–1440 CSS px. User visual review is pending. [Desktop grid](../coverage/testimonials-qa/stack-en-1440-900-dark.png), [mobile grid](../coverage/testimonials-qa/stack-id-390-844-light.png)
+
+## Proof of work cards
+
+- Each card shows the employer mark next to the company name and a result panel beside the project title on desktop. At narrower widths the result sits below the title. The links, sequential reveals and scroll behavior use the existing proof of work section.
+- All four dictionaries supply a featured result that the homepage and case study share. The cards highlight 600k+ property records for PropertyLimBrothers, 1,400 → 3,500 indexed products for Trainge, and a 60 FPS campaign mini-game for Shopee. The results use the existing case study figures.
+- The three marks are served locally from `public/work-logos`. [PropertyLimBrothers official channel](https://www.youtube.com/@PropertyLimBrothers), [Trainge app listing](https://apps.apple.com/us/app/trainge-sweat-coach-venue/id1464895421), [Shopee Careers](https://careers.shopee.sg/)
+- Chromium checked the cards in English, Indonesian, German and Chinese from 320 × 568 to 1920 × 910, including portrait, landscape, light, dark and Reduced Motion. All three marks loaded. Cards stayed within the viewport and responded to pointer input, revealed in sequence, and restored on reverse scroll. The Shopee link opened its case study with the 60 FPS result. Blocking the cartridge asset left three visible cards in the fallback layout. TypeScript, targeted ESLint and `git diff --check` passed. [Desktop](../coverage/proof-results-qa/en-1920-910.png), [mobile](../coverage/proof-results-qa/en-390-844.png), [fallback](../coverage/proof-results-qa/en-390-844-fallback.png), [measurements](../coverage/proof-results-qa/verification.json)
+- User visual approval of the cards is pending. The homepage has no work screenshots in the repository.
+
+## Tech Stack and Engineering Skills
+
+- Tech Stack keeps the existing logo grid and now lists supporting tools in their relevant rows. React Query and Zustand sit under Front-End, MySQL and Ceph under Data & Analytics, and Cloud Run under Cloud. JSON-LD, Google Merchant Center, Lighthouse and Google Tag Manager appear in a compact SEO and localization row. The homepage Cloud list uses AWS as the platform label.
+- Engineering Skills describes capabilities in interactive interfaces, technical SEO and localization, APIs and transactions, data and storage, cloud deployment, and AI-assisted development. Updated all four dictionaries to remove the repeated tool names from the capability copy.
+- Chromium checked both sections at viewport widths from 320 to 1475 CSS px across all four locales, including tool placement and horizontal bounds. The desktop phone turn still finished with Engineering Skills in the upper third of the viewport. TypeScript, targeted ESLint and `git diff --check` passed. [Desktop](../coverage/stack-skills-qa/en-skills.png), [mobile](../coverage/stack-skills-qa/id-stack.png), [measurements](../coverage/stack-skills-qa/verification.json)
+
+## Cartridge continuation after proof of work
+
+- The previous flight ended with a centered close-up. `phone-scroll.tsx` preserves the distance for the shot and showcase and appends the final quarter of the extended track. `phone-bullet.tsx` moves the original, fixed-scale GLB toward and past the left of the camera, and `phone-canvas.tsx` temporarily uses a closer near plane during the final draw. `phone-proof-trail.tsx` fades the connectors while keeping the three links available. All four animation descriptions include the exit.
+- Chromium at 1920 × 910, 390 × 844 with Reduced Motion, and 667 × 375 verified the three reveals, the approach and left-edge exit, stationary hold, and forward/reverse restoration. The final viewport contained no cartridge pixels and retained all three proof links. At 1920 × 910 the last phase used 273 CSS px, and the sampled cartridge grew from 227 to 754 px wide before leaving view. TypeScript, targeted ESLint and `git diff --check` passed. User visual review remains pending. [Close-up](../coverage/phone-cartridge-exit-qa/1920-910-work.png), [fly-through](../coverage/phone-cartridge-exit-qa/1920-910-0.9125.png), [measurements](../coverage/phone-cartridge-exit-qa/verification.json)
+
+## SAS brand icon
+
+- Replaced the generic chart icon with the blue S-mark from the public touch icon linked by the SAS homepage. The 76 px PNG is served locally and displayed with a circular crop. Chromium verified the icon and its 28 px layout in all four locales. TypeScript, targeted ESLint and `git diff --check` passed. [SAS source image](https://www.sas.com/etc/designs/saswww/apple-touch-icon-76x76.png)
+
+## Dust II lower display edge
+
+- Reproduced the lower-right opening at 71% turn progress. Rays through the old view ran beyond the courtyard geometry near a foreground crate. At steeper angles, the display camera could also clip the floor where it meets the lowest edge of the glass.
+- `phone-screen-map.ts` now uses a nearby flat area looking toward the enclosed side of the courtyard. `phone-oob.tsx` extends the near plane for this environment and scales the frustum to keep it aligned with the glass. The character and prop still use the glass clipping plane. The Dust II asset remains the original GLB.
+- Chromium recorded 19 forward and reverse samples each at 1920 × 910 and 390 × 844. A ray sweep found terrain in all 1,672 sampled lower-screen rays per viewport, and the ground height at both boot contacts matched the fitted floor. TypeScript, targeted ESLint and `git diff --check` passed. User visual review remains pending. [Before](../coverage/phone-courtyard-qa/before-0.71.png), [desktop after](../coverage/phone-courtyard-qa/fixed-0.71.png), [mobile after](../coverage/phone-courtyard-qa/fixed-mobile-0.71.png), [measurements](../coverage/phone-courtyard-qa/fixed-checks.json)
+
+## SAS in Tech Stack
+
+- Moved SAS from Skills to the renamed Data & Analytics group in Tech Stack and paired it with a chart icon. Chromium checked the entry, its bounds and the absence of duplicate Skills text in all four locales at widths from 320 to 1475 CSS px. TypeScript, targeted ESLint and `git diff --check` passed.
+
+## Prop emergence through the phone display
+
+- Reproduced the detached prop tip near Skills. Chromium measured the first sampled crossing about 11.7 mm outside the display edge in model space. The glass clipping plane exposed that geometry alongside the bezel.
+- `phone-oob-character.tsx` gives the shared subject and courtyard a lateral offset while retracted. `phone-oob.tsx` eases that offset out using the same emergence progress as depth and keys the display cache by the complete interior position. The end pose retains its original geometry positions and yaw.
+- Chromium sampled 45 forward and reverse poses each at 1920 × 910 and 390 × 844. The measured prop crossings stayed inside the glass bounds, with at least 2.1 mm of lateral clearance in model space. The desktop comparison shows the previously detached tip gone at the same scroll position. The wheel test verified launch alignment, stationary hold and all three callouts. TypeScript, targeted ESLint and `git diff --check` passed. User visual review remains pending. [Before](../coverage/phone-prop-aperture-qa/before-0.84.png), [desktop after](../coverage/phone-prop-aperture-qa/after-0.84.png), [mobile after](../coverage/phone-prop-aperture-qa/mobile-0.84.png), [measurements](../coverage/phone-prop-aperture-qa/after.json)
+
+## Testing and game development in Tech Stack
+
+- Moved Cypress and Jest to Testing and Cocos Creator to Game Development in Tech Stack. Each tool has a local logo and visible label. The four locales use localized headings, and Skills omits the duplicate entries. Cypress and Jest use Devicon assets, and Cocos Creator uses the logo published by its engine project. [Cocos Creator logo source](https://github.com/cocos/cocos-engine)
+- Chromium loaded all 18 logos in all four locales at widths from 320 to 1475 CSS px. At 1475 × 910 the phone turn covered 791 CSS px and finished with Skills in the upper third of the viewport. The case-study callouts and reverse scroll passed. TypeScript, targeted ESLint and `git diff --check` passed. [Desktop](../coverage/stack-testing-games-qa/en-1475-light.png), [measurements](../coverage/stack-testing-games-qa/verification.json)
+
+## Expired certifications removed
+
+- Removed three expired Dicoding credentials from all four homepage dictionaries based on their recorded dates. Chromium verified their absence and checked that the active AWS and Dicoding credentials and the AWS re/Start completion entry remain listed in all four locales. Targeted ESLint and `git diff --check` passed.
+
+## Phone display restored on reverse scroll
+
+- Chromium reproduced the blank Dust II display by jumping from the fully faded flight back to the turn near Skills. The transform callback set `PhoneSpin.visible` from the previous frame's fade before the flight callback updated it. The offscreen display pass then rendered zero geometry and cached only the sky color for the new pose. Switching themes while the phone was fully faded could also cache an empty display.
+- `phone-canvas.tsx` now applies visibility only inside the final composite. It restores the phone subtree after the fully faded frame, so subsequent offscreen passes always have the character and courtyard available. The display still uses its cached image when the pose and lighting are unchanged.
+- Chromium at 1920 × 910 and 390 × 844 verified identical display texture checksums at matching forward and reverse poses, including after a dark-to-light theme round trip while fully faded. The faded phone stayed hidden in the main view, all three callouts appeared and the projectile hid on reverse scroll. TypeScript, targeted ESLint and `git diff --check` passed. User visual review remains pending. [Desktop before](../coverage/phone-reverse-texture-qa/before-fast-reverse-1920.png), [desktop after](../coverage/phone-reverse-texture-qa/after-fast-reverse-1920.png), [mobile after](../coverage/phone-reverse-texture-qa/after-reversed-390.png), [measurements](../coverage/phone-reverse-texture-qa/after.json)
+
+## Cocos Creator skill
+
+- Added Cocos Creator under Game Development in all four localized Skills sections and in the Ask AI profile data. Chromium verified the entry at widths from 320 to 1475 CSS px. TypeScript, targeted ESLint and `git diff --check` passed. User visual review remains pending.
+
+## AI workflow and testing skills
+
+- The four localized Skills sections describe using AI to investigate bugs and prototype changes, then reviewing the code and verifying behavior in the browser. Testing lists Cypress for end-to-end tests and Jest for unit tests. The Ask AI profile includes the same skills.
+- Chromium verified the rendered copy and its horizontal bounds at 320, 390, 1024 and 1475 CSS px across all four locales with zero runtime exceptions. TypeScript, targeted ESLint and `git diff --check` passed. User visual review remains pending.
+
+## JavaScript, HTML, SAS and AI-assisted development
+
+- The Front-End group adds a local Devicon JavaScript logo. The stack uses a three-column icon layout on narrow screens. All four locales list semantic HTML under Front-End, SAS under Data & Systems based on the user's experience working with data, and AI-assisted development under Skills with prototyping, debugging, diff review and browser testing. The Ask AI profile data includes the same topics.
+- Chromium at 320, 390, 1024 and 1475 CSS px checked all 15 icons and the Skills copy across the four locales. The desktop light and dark renders passed, and the desktop turn still ended near the top of Skills. The three case-study callouts and reverse scroll passed. TypeScript, targeted ESLint and `git diff --check` passed. User visual review remains pending. [Desktop](../coverage/stack-web-data-ai-qa/en-1475-light.png), [mobile](../coverage/stack-web-data-ai-qa/id-320.png), [browser checks](../coverage/stack-web-data-ai-qa/verification.json)
+
+## Categorized Tech Stack
+
+- The homepage shows 14 labeled logos across Front-End, Mobile, Back-End, Data & Search and Cloud. The Mobile row uses local Devicon assets for Flutter and Dart. The four locale dictionaries supply the category headings. The profile data also lists Flutter and Dart so Ask AI can report the same skills.
+- The Skills copy prioritizes documented work such as virtualized dashboards, multilingual SEO and high-volume transactions. React Query and Zustand remain in the Front-End text, and cloud service names remain in Skills. The selection follows engineering career guidance to include role-relevant tools and give project context for accomplishments. [Harvard SEAS portfolios](https://seas.harvard.edu/office-student-career-development/resources-undergraduate-students/resumes-portfolios), [MIT career toolkit](https://capd.mit.edu/resources/career-toolkit-crafting-an-effective-resume/)
+- Chromium loaded all 14 icons and verified category labels in all four locales at widths from 320 to 1475 CSS px. It rendered both themes on desktop. At 1475 × 910, the desktop turn used 641 CSS px and finished with Skills 256 CSS px from the viewport top. The three case-study callouts appeared and reverse scroll restored the starting pose. TypeScript, targeted ESLint and `git diff --check` passed. User visual review remains pending. [Desktop light](../coverage/tech-stack-groups-qa/en-1475-light.png), [mobile](../coverage/tech-stack-groups-qa/id-320.png), [measurements](../coverage/tech-stack-groups-qa/verification.json)
+
+## Homepage contact click fix
+
+- Chromium hit testing found that the full-width Three.js canvas received pointer events over all four contact links on desktop. React Three Fiber sets its wrapper to `pointer-events: auto` by default. `phone-canvas.tsx` overrides that setting for the scroll-driven canvas so clicks reach the contact links below.
+- Trusted Chromium clicks reached Email, LinkedIn, GitHub and Download CV at 1475 × 910 and 390 × 844 with the canvas mounted. The test intercepted navigation after each click. Targeted ESLint and TypeScript passed. Download CV currently points to LinkedIn. A PDF or direct résumé URL is still needed for a file download.
+
+## Tech Stack and longer desktop turn — visual review pending
+
+- Added a Tech Stack grid after the contact links and before Skills. `tech-stack.tsx` renders 12 labeled technologies from the existing profile using local Devicon SVGs with the upstream MIT notice. The grid has four columns on desktop and three on narrow screens. The heading is localized across all four homepage variants. Each logo has empty alternative text because the adjacent label supplies its name. [Devicon source](https://github.com/devicons/devicon/tree/v2.17.0)
+- `phone-scroll.tsx` measures the Skills position after the grid and includes both sections in the intro parallax and fade. `home-wheel-scroll.tsx` caps a wheel update at 8 CSS px inside the turn while retaining finer steps for short tracks. The stacked mobile layout adds content above the existing scene track.
+- At 1475 × 910, Chromium measured a 501 CSS px turn with the grid and 181 CSS px with it hidden. The turn finished with Skills 218 CSS px from the top. In the matched 120 CSS px downward wheel test, the largest recorded yaw jump was 13.9° with the grid hidden and 5.5° with it visible. The reverse test with the grid peaked at 7.3°. The scene stayed at its scroll-driven pose during the hold, and the three callouts appeared in the flight range.
+- Chromium checked both themes, all four localized headings and 12 loaded images per page at 1475 × 910, 1024 × 600, 390 × 844 and 320 × 568. The narrow layout fit within the viewport, and the 390 × 844 Reduced Motion check passed turn, flight, callouts and reverse scroll. TypeScript, targeted ESLint, the production build and `git diff --check` passed. The build required network access for the existing Google Fonts setup and reported the usual local canonical URL fallback. Physical wheel playback remains pending the user's visual review. [Desktop light](../coverage/tech-stack-scroll-qa/desktop-light.png), [desktop dark](../coverage/tech-stack-scroll-qa/desktop-dark.png), [mobile](../coverage/tech-stack-scroll-qa/layout-390-id.png), [measurements](../coverage/tech-stack-scroll-qa/verification.json)
+
+## Finer wheel steps and lighter phone turn — visual review pending
+
+- `home-wheel-scroll.tsx` uses the turn track from `phone-scroll.tsx` to split wheel input into smaller steps only over the rotation range. Reduced Motion also uses the smaller steps for wheel motions that intersect the turn and uses native wheel scrolling elsewhere. The pose remains driven by document position.
+- Chromium at 1475 × 910 reduced the largest rendered yaw jump across three 120 CSS px wheel tests from 55.4° to 17.6°. The eased document steps covered at most 7 CSS px of the turn per update. Both motion preferences passed the wheel and reverse checks, the fixed-scroll hold, launch and the three callouts. [Before](../coverage/phone-turn-pacing-qa/before.json), [after](../coverage/phone-turn-pacing-qa/after.json), [Reduced Motion](../coverage/phone-turn-pacing-qa/reduced.json)
+- `phone-oob.tsx` draws the fully retracted subject through the off-axis display camera and includes it in the main camera when emergence begins. This reduced the main pass from 62,276 to 6,038 triangles before emergence. The display composition and the exposed pose rendered in Chromium. Targeted ESLint, TypeScript and `git diff --check` passed. Physical-device frame pacing remains pending. [Draw counts](../coverage/phone-turn-pacing-qa/draws-after.json), [mid-turn](../coverage/phone-turn-pacing-qa/pose-0.67.png), [emergence](../coverage/phone-turn-pacing-qa/pose-0.95.png)
+
+## Scroll-driven turn and cartridge hold — visual review pending
+
+- In the submitted recording, the profile text and scrollbar stop moving while the cartridge continues its departure. The prior rig could finish its eased turn and advance the cartridge from an elapsed-time catch-up after the document stopped. `phone-canvas.tsx` now reads the turn directly from the scroll position and maps the early flight to a longer portion of the scroll track. The same displayed flight drives the profile fade and achievement reveals. `phone-scroll.tsx` uses the motion preference for the intro, and `home-wheel-scroll.tsx` advances the document before Framer Motion reads it.
+- `phone-oob.tsx` reuses the interior display render while the phone and view are stationary. In a desktop Chromium run across six flight positions, repeated display renders dropped from 10 to zero. The display rendered again when reverse scroll changed the phone pose and when the theme changed at a fixed scroll position.
+- Chromium at 1475 × 910 and 390 × 844 verified that a 120 CSS px wheel step ending before the launch point left the cartridge hidden. A step crossing the boundary showed the cartridge along the prop axis within 0.6 CSS px of the opening. Holding the resulting scroll position kept both yaw and flight progress fixed through an extra render. The three callouts, reverse scroll, targeted ESLint, TypeScript and `git diff --check` passed. Physical-device frame pacing remains pending. [Desktop measurements](../coverage/scroll-sync-qa/after.json), [mobile measurements](../coverage/scroll-sync-qa/mobile.json), [display render count](../coverage/scroll-sync-qa/screen-after.json)
+
+## Animated homepage wheel scrolling — visual review pending
+
+- `home-view.tsx` mounts `home-wheel-scroll.tsx` on the homepage. Vertical wheel input eases the document scroll position over roughly 200 ms of animation time. Same-direction input accumulates, and a direction change starts from the visible position. Reduced Motion uses native wheel input. Framer Motion reads the resulting document position for the phone and cartridge.
+- Chromium at 1475 × 910 split a 120 CSS px wheel input into nine downward and eight upward position updates. Repeated input, immediate reversal, keyboard End, nested overflow, Reduced Motion, the cartridge launch and the three achievement reveals passed. TypeScript, targeted ESLint and `git diff --check` passed. [Scroll samples](../coverage/home-wheel-scroll-qa/verification.json)
+
+## Left-leaning phone and cartridge pose — visual review pending
+
+- `phone-canvas.tsx` ends the yaw sweep at 228° from the initial pose and rolls the phone to −7° as the prop emerges. `phone-bullet.tsx` reduces the additional close-up turn toward the viewer from 18° to 6°.
+- Chromium confirmed a leftward screen lean and the cartridge leaving along the prop axis on desktop and mobile. The cartridge pointed left at all sampled frames and finished about 23° off the camera-facing axis. Canvas bounds, all three connector projections and reverse scroll passed. TypeScript, targeted ESLint and `git diff --check` passed. [Launch pose](../coverage/phone-left-angle-qa/launch-1475.png), [close-up](../coverage/phone-left-angle-qa/close-up-1475.png), [measurements](../coverage/phone-left-angle-qa/verification.json)
+
+## Increased cartridge close-up yaw — visual review pending
+
+- `phone-bullet.tsx` increases the close-up yaw from 12° to 18° toward the viewer. Chromium measured 0° at departure, about 8.2° at 40% and 18° at 97% on desktop and mobile. The model stayed inside the Canvas, and the three callout lines and reverse scroll passed. TypeScript, targeted ESLint and `git diff --check` passed. [Desktop close-up](../coverage/cartridge-yaw-18-qa/close-up-1475.png), [mobile close-up](../coverage/cartridge-yaw-18-qa/close-up-390.png), [measurements](../coverage/cartridge-yaw-18-qa/verification.json)
+
+## Fast Refresh cartridge crash
+
+- Fast Refresh can preserve the existing flight ref across edits. The new `heading` field was absent when the preceding ref shape was retained, so `heading.copy()` threw. `phone-bullet.tsx` now reuses `direction` for yaw and label projection after computing the trajectory. In the same browser session, Fast Refresh also left the rig's cached muzzle attached to a detached subject. `phone-canvas.tsx` now validates the muzzle's ancestry and reacquires it from the current rig when needed.
+- Chromium kept the same flight ref without `heading` across Fast Refresh. The cartridge used the current muzzle, matched its heading on departure, reached the 12° close-up yaw, displayed the three callouts and rewound without runtime exceptions. TypeScript, targeted ESLint and `git diff --check` passed. [Measurements](../coverage/cartridge-refresh-qa/verification.json)
+
+## Cartridge close-up yaw — visual review pending
+
+- `phone-bullet.tsx` adds 12° of yaw toward the viewer from 9% to 75% of the flight. The first 9% follows the prop's heading, and the three callout anchors project from the rotated model.
+- Chromium measured the added yaw at 0°, about 5.5° and 12° at 4%, 40% and 88% of flight on 1475 × 910 and 390 × 844. The cartridge stayed inside the Canvas at those samples. Connector projections and reverse scroll passed, along with TypeScript, targeted ESLint and `git diff --check`. [Desktop close-up](../coverage/cartridge-yaw-qa/close-up-1475.png), [mobile close-up](../coverage/cartridge-yaw-qa/close-up-390.png), [measurements](../coverage/cartridge-yaw-qa/verification.json)
+
+## Visible launch in Reduced Motion — visual review pending
+
+- With Reduced Motion enabled, one Chromium wheel step skipped the entire departure and first drew the cartridge tip 71.6 CSS px from the prop opening. `phone-canvas.tsx` now shows the opening pose and stages the initial 9% of a live launch under either motion preference. Reduced Motion goes back to direct scroll tracking after that segment.
+- Chromium at 1475 × 910 measured a zero-pixel gap on the first frame, followed by several on-axis frames at full phone opacity, with and without Reduced Motion. The Reduced Motion check at 390 × 844 also started at zero pixels. All three checks passed the callouts, reload and reverse scroll. TypeScript, targeted ESLint and `git diff --check` passed. [Desktop launch](../coverage/cartridge-wheel-launch-qa/wheel-1475-true.png), [mobile launch](../coverage/cartridge-wheel-launch-qa/wheel-390-true.png), [before](../coverage/cartridge-wheel-launch-qa/before.json), [after](../coverage/cartridge-wheel-launch-qa/after.json)
+
+## Pause decorative rendering during scroll — visual review pending
+
+- Restored the previous turn interpolation in `phone-canvas.tsx` at the user's request. `animus-backdrop.tsx` pauses the particle renderer on native scroll and resumes it after 220 ms of idle time. The last particle frame remains visible.
+- Chromium verified pause and resume with a wheel input at 1475 × 910. In a software-rendered comparison on the same page, pausing reduced the median frame interval from 106 ms to 83 ms and the 95th percentile from 267 ms to 156 ms. The cartridge tip started at the opening, and three callouts and reverse scroll passed. TypeScript, targeted ESLint and `git diff --check` passed. Physical mouse and hardware frame pacing remain pending. [Measurements](../coverage/scroll-background-pause-qa/verification.json)
+
+## Shorter phone turn at Skills — visual review pending
+
+- `phone-scroll.tsx` measures the Skills heading in the intro and shortens the desktop turn so it finishes with the heading in the upper third of the viewport. On short desktop screens, the flight track can start later so the last intro row can enter the viewport. The stacked mobile layout uses a shorter lead-in below Skills. `phone-canvas.tsx` waits for the flight track before displaying the cartridge.
+- Chromium measured the desktop turn at 181 CSS px instead of 536 at 1475 × 910, and at 344 instead of 467 at 1024 × 600. Skills was 218 and 180 CSS px from the top at the end of the turn. The stacked turn shortened from 489 to 396 CSS px at 390 × 844 and from 289 to 225 at 667 × 375. All four checks kept the Canvas in view and passed launch, three callouts and reverse scroll. TypeScript, targeted ESLint and `git diff --check` passed. [Desktop](../coverage/skills-scroll-qa/turn-1475.png), [short desktop](../coverage/skills-scroll-qa/turn-1024.png), [measurements](../coverage/skills-scroll-qa/verification.json)
+
+## Viewport-sized particle backdrop — visual review pending
+
+- Chromium measured the homepage particle canvas at 1265 × 5638 on a 1280 × 800 viewport. About 1,200 particles stayed active during the phone turn. Temporarily pausing the backdrop changed the median animation-frame interval from 439 ms to 78 ms in the software-rendered browser, isolating the full-page backdrop as a contributor to scroll stalls.
+- `animus-backdrop.tsx` confines the particle canvas to the viewport, caps it at 30 FPS, and uses 150 particles on desktop and 50 on narrow screens at CSS resolution. The particle provider uses the existing stable `loadSlim` callback.
+- In the same desktop check, the particle canvas measured 1265 × 800 and the active median animation-frame interval was 111 ms. Long frames still occurred with software WebGL. Chromium at 390 × 844 confirmed 50 particles, successful flight and callouts, and reverse scroll. TypeScript, targeted ESLint and `git diff --check` passed. Real-device scroll smoothness remains pending. [Before](../coverage/scroll-render-qa/before.json), [after](../coverage/scroll-render-qa/after.json), [desktop](../coverage/scroll-render-qa/after.png), [mobile](../coverage/scroll-render-qa/mobile.png)
+
+## Visible cartridge departure at the prop opening — visual review pending
+
+- The prior launch waited for the phone's rendered turn, then used the raw scroll position. A Chromium step that crossed the boundary first drew the cartridge tip about 91 CSS px from the opening. The lateral reframe already affected that first position.
+- `phone-canvas.tsx` and `phone-scroll.tsx` share the displayed flight progress with the cartridge, profile fade and achievement reveals. The normal-motion launch draws the opening pose before catching up to scroll. `phone-bullet.tsx` keeps the first 9% of the flight on the prop axis before blending towards the center. Reduced motion follows scroll directly.
+- Chromium at 1475 × 910 and 390 × 844 rendered the tip at the opening on the first frame. Over the next three frames it reached 5, 14 and 25 CSS px from the opening on desktop and 3, 8 and 15 CSS px on mobile, while the phone was fully visible. All three callouts and reverse scroll passed. [Desktop departure](../coverage/muzzle-departure-qa/departure-1475.png), [mobile departure](../coverage/muzzle-departure-qa/departure-390.png), [measurements](../coverage/muzzle-departure-qa/after.json)
+- Chromium also verified direct reduced-motion scrubbing and the blocked-model fallback, which kept the profile and all three links visible. TypeScript, targeted ESLint and `git diff --check` passed. Physical-device playback remains pending visual review.
+
+## Wheel-step smoothing and more frontal pose — visual review pending
+
+- The direct mapping made large wheel steps jump straight between yaw angles. `phone-canvas.tsx` starts moving on the first frame and damps the remaining distance using elapsed time. Tilt, scale and emergence share the displayed progress. Launch waits for the displayed turn to finish. `phone-scroll.tsx` passes the reduced-motion preference through for direct tracking.
+- `phone-oob-character.tsx` adjusts local character yaw from −12° to −17°. The bullet uses the new prop heading. `phone-oob.tsx` reduces the offscreen image width from 320 to 256 px, about 36% fewer offscreen pixels. The main Canvas caps DPR at 1.25.
+- Chromium at 1475 × 910 rendered an intermediate yaw during a 46 CSS px scroll step, responded to reverse wheel input, and showed the launch and all three achievement cards. The 390 × 844 reduced-motion run verified direct tracking, launch, callouts and reverse scroll. TypeScript and targeted ESLint passed. Frame pacing on physical devices remains pending.
+- The final pose put the prop and bullet at 23.9° from the camera-facing axis. Ground contact and canvas bounds passed at seven preview angles and the home launch pose. Reload restored the desktop flight and its callouts. [Final launch pose](../coverage/phone-wheel-refinement-qa/posed-at-launch.png), [measurements](../coverage/phone-wheel-refinement-qa/pose.json)
+
+## Homepage contact order
+
+- `compose-home.ts` puts GitHub immediately before Download CV in the homepage contact links. Chromium verified the order on the English desktop and Indonesian mobile layouts. Targeted ESLint passed.
+
+## Direct scroll response and more frontal character pose — visual review pending
+
+- `phone-canvas.tsx` previously applied 22% of the remaining angular change per frame. The fixed factor made the response depend on frame rate and kept rendering after scroll stopped. The rig now draws the current scroll pose directly and starts the launch at 100% of the same scroll range. `phone-scroll.tsx` keeps reduced motion handling for the intro translation.
+- Chromium measurements at 1475 × 910 and 390 × 844 showed a first-frame angular error of 20–34° before the change, with 19–22 renders per step. After the change, the first render with the new scroll progress matched the target within 0.01° across ten forward and reverse steps. Each step used one or two renders. Physical-device frame pacing is pending review. [Before](../coverage/natural-flight-qa/turn-before.json), [after](../coverage/natural-flight-qa/turn-after.json)
+- `phone-oob-character.tsx` applies −12° of local yaw through `phone-oob.tsx` after the leg corrections. The rig recalculates the ground contacts with the adjusted pose, and the projectile reads its heading from the attached prop. In Chromium both headings measured 28.5° off the camera-facing axis at launch, down from 40.0° before the adjustment. The boots stayed planted and inside the glass at the seven standalone angles and the home launch pose. The desktop page restored its position and all three callouts on reload during flight. [Launch pose](../coverage/natural-flight-qa/posed-at-launch.png), [ground and heading measurements](../coverage/natural-flight-qa/pose.json)
+
+## Perspective-driven cartridge flight — visual review pending
+
+- The apparent zoom came from fitting the model to a growing pixel width after its projected position stopped at 34% of the flight. `phone-bullet.tsx` now places the tip at the prop opening, advances along the prop axis with a fixed-size model and uses the decreasing camera distance to enlarge it. Lateral tracking brings the cartridge into the proof composition while preserving its launch heading. On narrow layouts the opening can already be left of center, so tracking reframes the cartridge towards the center after the initial leftward departure.
+- Chromium checked the adjusted flight at six viewport sizes from 320 × 568 to 1920 × 910, including landscape and reduced motion. The cartridge stayed inside the Canvas and clear of the three sequential callouts at the sampled checkpoints. At 1475 × 910 it grew from about 12 to 243 CSS px as its center moved from x=1060 to x=708. Initial wheel steps launched the model while the phone was fully visible, and reverse scroll returned it to the launch pose. TypeScript, targeted ESLint and `git diff --check` passed. [Departure](../coverage/natural-flight-qa/1475-0.02.png), [in flight](../coverage/natural-flight-qa/1475-0.17.png), [desktop finish](../coverage/natural-flight-qa/1475-1.png), [mobile finish](../coverage/natural-flight-qa/390-1.png)
+- Blocking the GLB request in Chromium preserved all three case-study links in the standard layout.
+
+## Compact homepage wordmark
+
+- `site-header.tsx` shows the existing RR initials as the home link on each localized homepage and exposes the full name in the link's accessible label. The hero keeps Richard Rinaldy as its main heading, and case-study pages show the full name in the header.
+- Chromium verified the header and heading in all four locales at viewport widths from 320 to 1,475 CSS px. Clicking the header link on a case study returned to the localized homepage. TypeScript, targeted ESLint and `git diff --check` passed.
+
+## Scroll-driven launch in both motion modes — visual review pending
+
+- Reduced motion previously shortened the flight to 80 CSS px and treated the launch as 100% complete, matching the jump from the phone to the fully grown cartridge. `phone-scroll.tsx` and `phone-bullet.tsx` now use the full scroll range and the actual progress in both modes. The small cartridge starts at the prop, follows its initial direction, and curves to the viewport center. The profile fade and achievement reveals follow the same scroll range. `phone-canvas.tsx` keeps the phone turn directly scrubbed in reduced motion.
+- Chromium verified the launch and growth in both motion preferences at 1475 × 910 and in reduced motion at 390 × 844 and 320 × 568. Desktop samples grew from 6 px at the prop to 19 and 39 px while the phone was fully visible, then to 273 px with the callouts. Two actual wheel steps passed in reduced motion, along with reverse scroll and the three ordered reveals. TypeScript, targeted ESLint and `git diff --check` passed. [Launch](../coverage/scroll-launch-qa/phase-0.08.png), [centered result](../coverage/scroll-launch-qa/phase-0.89.png), [measurements](../coverage/scroll-launch-qa/verification.json)
+
+## Achievements around the cartridge in reduced motion and after reload — visual review pending
+
+- Chromium reproduced the screenshot layout with reduced motion. The previous layout gate used that preference to select the regular card grid, and a readiness check kept that grid after a late scene load. `phone-scroll.tsx` now mounts the scene anywhere along the turn or flight and enables the callout layout when the scene is ready. `phone-bullet.tsx` shows the final centered pose immediately in reduced motion. `phone-proof-trail.tsx` derives the visible cards from current scroll progress and shows the section title above the cartridge on taller desktops.
+- Chromium verified the centered static cards in reduced motion at 1475 × 910 and 390 × 844. At 1475 × 910, the regular stagger appeared in sequence and a reload at 89% restored the connected cards. A blocked GLB returned the same links in the regular grid. TypeScript, targeted ESLint and `git diff --check` passed. [Desktop](../coverage/proof-layout-qa/reduced-1475.png), [mobile](../coverage/proof-layout-qa/reduced-390.png), [after reload](../coverage/proof-layout-qa/after-reload.png)
+
+## Centered cartridge and connected achievements — visual review pending
+
+- `phone-bullet.tsx` starts the original cartridge at a nominal 5 CSS px near the prop, brings it to the viewport center, and increases its size while its center stays fixed. The complete GLB and its metal reflections are used throughout.
+- `phone-proof-trail.tsx` projects three connectors from the model to the existing PropertyLimBrothers, Trainge and Shopee links. Each line and card fades together from 39%, 57% and 75% of the flight range. `phone-scroll.tsx` keeps the stage sticky and leaves room to finish the sequence before the terminal. Reduced motion and a failed GLB load use the same links in the normal page flow. The four localized animation descriptions reflect the centered composition.
+- Chromium verified the launch, centered growth, connector attachment, clickable cards, reverse scroll and track completion without the terminal across six viewports from 320 × 568 to 1920 × 910, including 667 × 375 landscape. The cartridge measured about 9 to 313 CSS px at 1920 × 910, and 7 to 206 CSS px at 390 × 844, at the sampled start and end positions. Compact screens use smaller cards and a contained phone glow to keep the stage within the viewport. Reduced-motion and blocked-model checks passed. TypeScript, targeted ESLint and `git diff --check` passed. Review the sequence on the home page. [Desktop](../coverage/centered-proof-qa/viewport-1920.png), [mobile](../coverage/centered-proof-qa/viewport-390.png), [measurements](../coverage/centered-proof-qa/verification.json)
+
+## Original cartridge finish with studio reflections — visual review pending
+
+- The reference shows the complete cartridge. `phone-bullet.tsx` continues to render all three meshes from `bullet.glb` and preserves its color, metallic and roughness textures. It adds a small Three.js studio reflection map to the cartridge materials and removes the orange trail, added emission, extra zoom and capsule placeholder. The original GLB bytes are unchanged.
+- Chromium checked the effect at 1440 × 900 in light and dark themes and at 390 × 844 in dark mode. The desktop cartridge grew from 68 to 137 CSS px between 12% and 53% of the flight through perspective, then fully exited left. Reverse scroll, the proof reveals, reduced motion and a blocked GLB request passed. TypeScript, targeted ESLint and `git diff --check` passed. Review the finish at mid-flight on the home page. [Dark desktop](../coverage/bullet-metal-qa/dark-1440.png), [light desktop](../coverage/bullet-metal-qa/light-1440.png), [mobile](../coverage/bullet-metal-qa/dark-390.png), [measurements](../coverage/bullet-metal-qa/verification.json)
+
+## Dark-mode contrast and phone lighting — visual review pending
+
+- `globals.css` brightens secondary text and accents, adds two soft warm areas to the dark background, and reduces the grain and scanline overlays. The homepage phone uses a localized amber glow that fades with the phone. `phone-canvas.tsx` adds dark-theme fill and rim lighting to make the chassis and character easier to distinguish.
+- Chromium rendered the dark scene at 1440 × 900 and 390 × 844. Checked front and rear views, the glow fade as proof cards reveal, and a live switch to the original light palette and lighting. TypeScript, targeted ESLint and `git diff --check` passed. [Before](../coverage/dark-mode-qa/before-back.png), [desktop](../coverage/dark-mode-qa/after-back.png), [mobile](../coverage/dark-mode-qa/after-390.png)
+
+## Homepage heading
+
+- The hero opens with Richard Rinaldy. Removed the availability line, its translations and its data field from the homepage. Chromium verified the heading, bio and three contact links in all four locales at desktop and mobile widths. TypeScript, targeted ESLint and `git diff --check` passed.
+
+## Wider homepage — visual review pending
+
+- The localized home route uses a 1,440 CSS px maximum shell in `site-shell.tsx`. About, Skills, the phone column and Proof of Work share the wider layout, with the bio retaining its 448 CSS px text measure. Case-study routes use the 1,152 CSS px default shell.
+- Chromium measured the 1,440 CSS px shell at 1920 × 910, confirmed the vertically centered phone and three fully revealed proof cards, and checked the 1,152 CSS px case-study shell. The Indonesian home loaded the phone at 390 × 844 with zero horizontal overflow. TypeScript, targeted ESLint and `git diff --check` passed. [Desktop](../coverage/home-width-qa/desktop.png), [proof cards](../coverage/home-width-qa/proof.png)
+
+## Larger phone centered vertically — visual review pending
+
+- The previous sticky inset kept the phone near the top of tall viewports. `phone-scroll.tsx` now centers the visual stage inside the viewport while using the existing sticky slot and scroll ranges. The scene enters in normal flow on narrow screens and settles in the center as it pins.
+- `phone-canvas.tsx` brings the camera closer at wider aspect ratios, enlarges the phone assembly around its existing pivot, and removes the vertical sweep. At 1440 × 900, the near-front phone grew from 231 to 331 CSS px tall and its midpoint moved from 278 to 449 CSS px from the top. At 1920 × 910, the midpoint was within 1 CSS px of the viewport center. [Previous desktop framing](../coverage/phone-centered-qa/before-1440-0.84.png), [centered desktop framing](../coverage/phone-centered-qa/after-1440-0.84.png)
+- Chromium verified the turn, centered position once pinned, projectile exit, sequential proof cards, and reverse scroll at 1920 × 910, 1440 × 900, 1024 × 600, 800 × 520, 390 × 844, 320 × 568 and 667 × 375. The phone body and screen kept at least 28 CSS px of Canvas clearance at the sampled poses. At 390 × 844, the near-front phone grew from 193 to 249 CSS px. TypeScript, targeted ESLint and `git diff --check` passed. The production build was blocked by Google Fonts downloads. Review the larger framing on the home page. [Mobile framing](../coverage/phone-centered-qa/after-390-0.97.png), [measurements](../coverage/phone-centered-qa/after.json)
+
 ## Portfolio text alternatives and control labels
 
 - The home phone animation had an English-only label that appeared after the Canvas loaded. `phone-scroll.tsx` now serves a localized description with the initial HTML, and `phone-oob-preview.tsx` describes the scene and selected angle. The preview controls and title use the current locale.
@@ -166,6 +443,40 @@
 - The user reported having to scroll too far before seeing the phone turn and asked whether the gap needed more information. `phone-scroll.tsx` starts the existing scroll mapping earlier, starts it as the phone enters view on narrow screens and shortens the sticky track. `phone-canvas.tsx` completes the turn at 54% of the track. The three existing company cues and the Selected Proof list provide the content after the turn.
 - Before and after measurements in Chromium put the front-facing pose at 248 → 133 CSS px from page top at 1440 × 900 and 748 → 497 CSS px at 390 × 844. The Selected Proof heading entered the viewport at 570 → 349 CSS px and 1009 → 815 CSS px respectively. The 320 × 568 and 667 × 375 checks also reached the front sooner. The turn finished with the canvas in view and all three company cues, including reverse scroll, passed at all four sizes. No runtime exceptions occurred. [Before](../coverage/phone-pace-qa/before.json), [after](../coverage/phone-pace-qa/after.json), [mobile front pose](../coverage/phone-pace-qa/front-390.png)
 - TypeScript, targeted ESLint and `git diff --check` passed. Physical device scroll feel remains unmeasured. The next task is user visual review of the shortened scroll.
+
+## CV download button and case study metrics — implemented
+
+- Fixed duplicate React key error in `hero-decree.tsx`: added `key` field to `TextLink` type in `lib/portfolio/types.ts`, assigned unique keys (`contact-email`, `contact-linkedin`, `contact-cv`, `contact-github`) in `compose-home.ts`, and changed `hero-decree.tsx` to use `key={link.key}` instead of `key={link.href}`. This resolved the console error where LinkedIn and CV links shared the same `href`.
+- Added a localized "Download CV" link next to Email, LinkedIn and GitHub in `hero-decree.tsx` contact area and in `site-footer.tsx`. All links point to the LinkedIn profile, which is the source of truth for the full CV. Labels: "Download CV" (en), "Unduh CV" (id), "CV herunterladen" (de), "下载简历" (zh).
+- Added `metrics?: Metric[]` to `WorkContent` type and `Metric` type (`{ label, value }`) in `lib/portfolio/types.ts`. `compose-work.ts` passes `project.metrics` through to `WorkArticle`.
+- Added metrics callout cards to `work-article.tsx` — rendered above the case-study sections when metrics are present. Shows key figures per project (e.g. "600k+" property records, "60 → 90" Lighthouse SEO, "~14,000" daily operations, "+35%" organic traffic).
+- Added 23 certifications, 5 recommendations, GPA 3.71, education activities, and 4 interests to all 4 locale dictionaries (en, id, de, zh) — data sourced from the public LinkedIn profile. New `Certification`, `Recommendation`, and `Interest` types added to `types.ts`; `compose-home.ts` maps them into `HomeContent`; `home-view.tsx` renders `CertificationsSection`, `TestimonialsSection`, and `InterestsSection` after the phone scroll.
+
+## Phone rotation smoothing — fixed
+
+- Root cause of choppy/stuttering phone rotation: `phone-canvas.tsx` used `MathUtils.damp(previous, target, 18, Math.min(delta, 1/15))` inside `useFrame`. The damping factor of 18 combined with variable `delta` time made the smoothing inconsistent frame-to-frame. The phone constantly "chased" the scroll target without settling, producing micro-oscillations visible as patah-patah movement. `invalidate()` was also called every frame while damping was active, forcing excess re-renders.
+- Fix: Replaced `MathUtils.damp` with `MathUtils.lerp(previous, target, 0.22)` — a fixed, frame-rate-independent interpolation factor. Removed `delta` from `useFrame` signature. Tightened deadzone from `0.0001` to `0.001` so the phone snaps to the exact scroll target once close enough, eliminating micro-jitter.
+- `tsc --noEmit` passes (exit 0). Targeted ESLint passes on `phone-canvas.tsx`.
+- Next task: user visual review of phone rotation smoothness at various scroll speeds and viewport sizes.
+
+## Mirrored phone with scroll-driven company cues — visual review pending
+
+- Fixed duplicate React key error in `hero-decree.tsx`: added `key` field to `TextLink` type in `lib/portfolio/types.ts`, assigned unique keys (`contact-email`, `contact-linkedin`, `contact-cv`, `contact-github`) in `compose-home.ts`, and changed `hero-decree.tsx` to use `key={link.key}` instead of `key={link.href}`. This resolved the console error where LinkedIn and CV links shared the same `href`.
+- Added a localized "Download CV" link next to Email, LinkedIn and GitHub in `hero-decree.tsx` contact area and in `site-footer.tsx`. All links point to the LinkedIn profile, which is the source of truth for the full CV. Labels: "Download CV" (en), "Unduh CV" (id), "CV herunterladen" (de), "下载简历" (zh).
+- Added `metrics?: Metric[]` to `WorkContent` type and `Metric` type (`{ label, value }`) in `lib/portfolio/types.ts`. `compose-work.ts` passes `project.metrics` through to `WorkArticle`.
+- Added metrics callout cards to `work-article.tsx` — rendered above the case-study sections when metrics are present. Shows key figures per project (e.g. "600k+" property records, "60 → 90" Lighthouse SEO, "~14,000" daily operations, "+35%" organic traffic).
+- Added 23 certifications, 5 recommendations, GPA 3.71, education activities, and 4 interests to all 4 locale dictionaries (en, id, de, zh) — data sourced from the public LinkedIn profile. New `Certification`, `Recommendation`, and `Interest` types added to `types.ts`; `compose-home.ts` maps them into `HomeContent`; `home-view.tsx` renders `CertificationsSection`, `TestimonialsSection`, and `InterestsSection` after the phone scroll.
+- `tsc --noEmit` passes (exit 0). Targeted ESLint passes on all changed files. `git diff --check` passed.
+- Next task: user visual review of CV links, metrics cards, certifications, testimonials, and interests sections. Then consider Phase 3 (blog/writing section).
+
+## Mirrored phone with scroll-driven company cues — visual review pending
+
+- Added a localized "Download CV" link next to Email, LinkedIn and GitHub in `hero-decree.tsx` contact area and in `site-footer.tsx`. All links point to the LinkedIn profile, which is the source of truth for the full CV. Labels: "Download CV" (en), "Unduh CV" (id), "CV herunterladen" (de), "下载简历" (zh).
+- Added `metrics?: Metric[]` to `WorkContent` type and `Metric` type (`{ label, value }`) in `lib/portfolio/types.ts`. `compose-work.ts` passes `project.metrics` through to `WorkArticle`.
+- Added metrics callout cards to `work-article.tsx` — rendered above the case-study sections when metrics are present. Shows key figures per project (e.g. "600k+" property records, "60 → 90" Lighthouse SEO, "~14,000" daily operations, "+35%" organic traffic).
+- Added 23 certifications, 5 recommendations, GPA 3.71, education activities, and 4 interests to all 4 locale dictionaries (en, id, de, zh) — data sourced from the public LinkedIn profile. New `Certification`, `Recommendation`, and `Interest` types added to `types.ts`; `compose-home.ts` maps them into `HomeContent`; `home-view.tsx` renders `CertificationsSection`, `TestimonialsSection`, and `InterestsSection` after the phone scroll.
+- `tsc --noEmit` passes (exit 0). Targeted ESLint passes on all changed files. `git diff --check` passed.
+- Next task: user visual review of CV links, metrics cards, certifications, testimonials, and interests sections. Then consider Phase 3 (blog/writing section).
 
 ## Mirrored phone with scroll-driven company cues — visual review pending
 

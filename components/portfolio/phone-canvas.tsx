@@ -2,7 +2,8 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useFBO, useGLTF } from "@react-three/drei";
-import type { MotionValue } from "framer-motion";
+import { motion, type MotionValue } from "framer-motion";
+import { useTheme } from "next-themes";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   type Group,
@@ -16,7 +17,7 @@ import {
   Scene,
 } from "three";
 import { KTX2Loader } from "three-stdlib";
-import { PhoneBullet } from "./phone-bullet";
+import { PhoneBullet, MUZZLE_CLEAR_PROGRESS } from "./phone-bullet";
 import { PhoneCharacter } from "./phone-oob-character";
 
 const PHONE_URL = "/models/phone.glb";
@@ -25,9 +26,10 @@ const BASIS_PATH = "/basis/";
 const PHONE_Y_CENTER = -0.075;
 const BACK_YAW = 180;
 const FRONT_YAW = 360;
-const END_YAW = BACK_YAW + 220;
+const END_YAW = BACK_YAW + 228;
 const MIN_CAMERA_DISTANCE = 0.4;
-const HORIZONTAL_CAMERA_DISTANCE = 0.46;
+const HORIZONTAL_CAMERA_DISTANCE = 0.36;
+const PHONE_SHOWCASE_SCALE = 1.12;
 
 function usePhoneLoader() {
   const { gl } = useThree();
@@ -48,9 +50,9 @@ type PhoneViewport = { left: number; anchorWidth: number; width: number };
 type PhoneSequenceProps = {
   progress: MotionValue<number>;
   flightProgress: MotionValue<number>;
+  activeFlight: MotionValue<number>;
   endReached: MotionValue<boolean>;
   phoneOpacity: MotionValue<number>;
-  reducedMotion: boolean;
   onSceneReady: () => void;
 };
 
@@ -64,29 +66,26 @@ export function PhoneRig(props: PhoneRigProps) {
   const cloned = useMemo(() => scene.clone(true), [scene]);
   const screen = cloned.getObjectByName("screen") as Mesh | undefined;
   const progress = "progress" in props ? props.progress : undefined;
-  const displayedTurn = useRef<number | null>(null);
+  const flightProgress = "flightProgress" in props ? props.flightProgress : undefined;
   const muzzle = useRef<Object3D | null>(null);
+  const sceneReady = useRef(false);
   const emergence = useRef(progress ? 0 : 1);
   const invalidate = useThree((state) => state.invalidate);
 
-  useEffect(
-    () => progress?.on("change", () => invalidate()),
-    [progress, invalidate],
-  );
+  useEffect(() => {
+    const stopTurn = progress?.on("change", () => invalidate());
+    const stopFlight = flightProgress?.on("change", () => invalidate());
+    return () => {
+      stopTurn?.();
+      stopFlight?.();
+    };
+  }, [flightProgress, progress, invalidate]);
 
-  useFrame(({ camera, size }, delta) => {
+  useFrame(({ camera, size }) => {
     const root = spin.current;
     if (!("progress" in props) || !root) return;
 
-    // The same damped scroll value controls both yaw and character depth.
-    const target = MathUtils.clamp(props.progress.get(), 0, 1);
-    const previous = displayedTurn.current ?? target;
-    const next = MathUtils.damp(previous, target, 18, Math.min(delta, 1 / 15));
-    const p = Math.abs(next - target) < 0.0001 ? target : next;
-    displayedTurn.current = p;
-    if (p !== target) invalidate();
-
-    // Keep yaw proportional to scroll all the way to the end of Skills.
+    const p = MathUtils.clamp(props.progress.get(), 0, 1);
     const yaw = MathUtils.lerp(BACK_YAW, END_YAW, p);
     emergence.current = MathUtils.smoothstep(yaw, FRONT_YAW, END_YAW);
 
@@ -94,8 +93,8 @@ export function PhoneRig(props: PhoneRigProps) {
     const sweep = MathUtils.smoothstep(p, 0, 0.4);
     const drift = MathUtils.smoothstep(p, 0.14, 1);
 
-    // The diagonal tilt rolls past upright, then relaxes as the turn slows.
-    const roll = -32 + 49 * MathUtils.smoothstep(p, 0, 0.43) - 9 * drift;
+    // Lean the top of the phone left on the mirrored canvas as the prop emerges.
+    const roll = -32 + 49 * MathUtils.smoothstep(p, 0, 0.43) - 9 * drift - 15 * emergence.current;
     const pitch = 24 - 34 * sweep + 15 * drift;
 
     // The wide canvas follows the viewport. Keep the optical center on the
@@ -129,22 +128,28 @@ export function PhoneRig(props: PhoneRigProps) {
       MathUtils.degToRad(roll),
       "ZXY",
     );
-    root.position.y = -0.018 + 0.025 * sweep - 0.007 * drift;
-    root.scale.setScalar(0.85 + 0.18 * sweep - 0.02 * drift);
-    root.visible = props.phoneOpacity.get() > 0;
+    root.scale.setScalar(PHONE_SHOWCASE_SCALE * (0.85 + 0.18 * sweep - 0.02 * drift));
   }, -1); // Apply scroll transforms before rendering the character and glass.
 
   useFrame(() => {
-    if (!("progress" in props)) return;
-    if (!muzzle.current) {
-      muzzle.current = spin.current?.getObjectByName("PhoneMuzzle") ?? null;
-      if (muzzle.current) props.onSceneReady();
+    const phone = spin.current;
+    if (!("progress" in props) || !phone) return;
+    // The posed subject can be replaced while this rig stays mounted.
+    let ancestor = muzzle.current;
+    while (ancestor && ancestor !== phone) ancestor = ancestor.parent;
+    if (ancestor !== phone) {
+      muzzle.current = phone.getObjectByName("PhoneMuzzle") ?? null;
     }
-    props.endReached.set(
-      props.progress.get() >= 1 &&
-        muzzle.current !== null &&
-        displayedTurn.current === 1,
-    );
+    if (!sceneReady.current && muzzle.current && phone.parent?.getObjectByName("PhoneBulletModel")) {
+      sceneReady.current = true;
+      props.onSceneReady();
+    }
+    const flightProgress = MathUtils.clamp(props.flightProgress.get(), 0, 2);
+    const ready = sceneReady.current && muzzle.current !== null && props.progress.get() >= 1 && flightProgress > 0;
+    // Reserve more scroll for the departure, with no playback at a fixed scroll position.
+    const departure = MathUtils.smoothstep(flightProgress, MUZZLE_CLEAR_PROGRESS, 0.28);
+    props.endReached.set(ready);
+    props.activeFlight.set(ready ? MathUtils.lerp(flightProgress * 0.5, flightProgress, departure) : 0);
   }, -0.25);
 
   return (
@@ -170,31 +175,41 @@ export function PhoneRig(props: PhoneRigProps) {
       {"progress" in props && (
         <PhoneBullet
           endReached={props.endReached}
-          flightProgress={props.flightProgress}
+          flightProgress={props.activeFlight}
           muzzle={muzzle}
-          reducedMotion={props.reducedMotion}
         />
       )}
     </group>
   );
 }
 
-export function PhoneLights() {
+export function PhoneLights({ dark = false }: { dark?: boolean }) {
   return (
     <>
-      <ambientLight intensity={0.75} />
+      <ambientLight intensity={dark ? 0.92 : 0.75} />
       <directionalLight position={[2.5, 3.5, 2.2]} intensity={1.7} />
       <directionalLight
         position={[-2.2, 1.2, -1.4]}
-        intensity={0.55}
+        intensity={dark ? 1.05 : 0.55}
         color="#d4af37"
       />
       <directionalLight position={[0, -1.5, 2]} intensity={0.35} />
+      {dark && (
+        <directionalLight
+          name="PhoneDarkFill"
+          position={[-2.4, 0.7, 2.6]}
+          intensity={0.85}
+          color="#dbe8ff"
+        />
+      )}
     </>
   );
 }
 
-function PhoneFadePass({ opacity }: { opacity: MotionValue<number> }) {
+function PhoneFadePass({ opacity, flightProgress }: {
+  opacity: MotionValue<number>;
+  flightProgress: MotionValue<number>;
+}) {
   const target = useFBO();
   const invalidate = useThree((state) => state.invalidate);
   const composite = useMemo(() => {
@@ -219,13 +234,38 @@ function PhoneFadePass({ opacity }: { opacity: MotionValue<number> }) {
 
   useFrame(({ gl, scene, camera }) => {
     const alpha = opacity.get();
-    if (alpha <= 0 || alpha >= 1) {
+    const phone = alpha < 1 ? scene.getObjectByName("PhoneSpin") : undefined;
+    if (!phone) {
       gl.render(scene, camera);
       return;
     }
-    const phone = scene.getObjectByName("PhoneSpin");
+
+    const phoneVisible = phone.visible;
+    if (alpha <= 0) {
+      // Keep the phone subtree available to the offscreen display pass.
+      const perspective = camera as PerspectiveCamera;
+      const near = perspective.near;
+      const progress = flightProgress.get();
+      const flyThrough = progress > 1 && progress < 2;
+      try {
+        phone.visible = false;
+        if (flyThrough) {
+          perspective.near = 0.001;
+          perspective.updateProjectionMatrix();
+        }
+        gl.render(scene, camera);
+      } finally {
+        if (flyThrough) {
+          perspective.near = near;
+          perspective.updateProjectionMatrix();
+        }
+        phone.visible = phoneVisible;
+      }
+      return;
+    }
+
     const bullet = scene.getObjectByName("PhoneBullet");
-    if (!phone || !bullet) {
+    if (!bullet) {
       gl.render(scene, camera);
       return;
     }
@@ -233,7 +273,6 @@ function PhoneFadePass({ opacity }: { opacity: MotionValue<number> }) {
     // Fade the composed phone image, then draw the projectile at full opacity.
     const previousTarget = gl.getRenderTarget();
     const previousAutoClear = gl.autoClear;
-    const phoneVisible = phone.visible;
     const bulletVisible = bullet.visible;
     try {
       bullet.visible = false;
@@ -261,6 +300,7 @@ function PhoneFadePass({ opacity }: { opacity: MotionValue<number> }) {
 }
 
 export function PhoneCanvas(props: PhoneSequenceProps) {
+  const { resolvedTheme } = useTheme();
   const anchor = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState<PhoneViewport>();
 
@@ -289,6 +329,11 @@ export function PhoneCanvas(props: PhoneSequenceProps) {
       ref={anchor}
       className="relative h-[28rem] max-h-full w-[20rem] max-w-full sm:h-[32rem] sm:w-[24rem]"
     >
+      <motion.div
+        aria-hidden
+        className="phone-ambient-glow pointer-events-none absolute inset-0 xl:-inset-x-[12%]"
+        style={{ opacity: props.phoneOpacity }}
+      />
       {viewport && (
         <div
           className="absolute inset-y-0"
@@ -296,7 +341,7 @@ export function PhoneCanvas(props: PhoneSequenceProps) {
         >
           <Canvas
             frameloop="demand"
-            dpr={[1, 1.5]}
+            dpr={[1, 1.25]}
             gl={{
               antialias: true,
               alpha: true,
@@ -309,12 +354,12 @@ export function PhoneCanvas(props: PhoneSequenceProps) {
               near: 0.01,
               far: 4,
             }}
-            style={{ background: "transparent", transform: "scaleX(-1)" }}
+            style={{ background: "transparent", transform: "scaleX(-1)", pointerEvents: "none" }}
           >
             <Suspense fallback={null}>
-              <PhoneLights />
+              <PhoneLights dark={resolvedTheme === "dark"} />
               <PhoneRig {...props} viewport={viewport} />
-              <PhoneFadePass opacity={props.phoneOpacity} />
+              <PhoneFadePass opacity={props.phoneOpacity} flightProgress={props.activeFlight} />
             </Suspense>
           </Canvas>
         </div>

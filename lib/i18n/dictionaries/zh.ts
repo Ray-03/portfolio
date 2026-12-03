@@ -1,45 +1,60 @@
 import type { Dictionary } from "./en";
-import { siteConfig } from "@/lib/site";
 
 export const zh: Dictionary = {
   meta: {
     title: "Richard Rinaldy｜印尼 React / Next.js 工程师",
     description:
-      "Richard Rinaldy 是常驻印度尼西亚丹格朗的 React 与 Next.js 工程师。查看房地产分析、多语言 SEO 和高交易量系统的案例。",
+      "Richard Rinaldy，常驻印度尼西亚丹格朗的前端工程师。了解预约、多语言 SEO、贷款运营工具和房地产分析案例。",
   },
   apps: {
     github: "GitHub",
   },
   about: {
-    role: "全栈与前端软件工程师",
-    lead: `我常驻丹格朗，自 ${siteConfig.careerStartYear} 年起与新加坡、台湾和印度尼西亚的团队合作。我用 React 和 Next.js 开发产品，扩展系统以应对高负载，并通过 SEO 实现可衡量的自然流量增长。`,
-    hireKicker: "接受全职机会",
+    role: "前端工程师",
+    lead: "我用 React 和 Next.js 构建预约工具和数据密集型界面。在 Trainge，我负责部分预约、国际化 SEO 和发布流程工作。",
     contactEmail: "邮件",
     contactLinkedIn: "LinkedIn",
-    skillsLabel: "技能",
+    downloadCv: "下载简历",
+    techStackLabel: "技术栈",
+    techStackGroups: {
+      frontend: "前端",
+      seo: "SEO 与跟踪",
+      mobile: "移动开发",
+      backend: "后端",
+      data: "数据与分析",
+      cloud: "云",
+      testing: "测试",
+      gameDevelopment: "游戏开发",
+    },
+    skillsLabel: "工程能力",
     educationLabel: "教育",
     education: "计算机科学学士 · Binus University",
+    educationGpa: "3.71",
+    educationActivities: "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
     skills: {
       frontend: {
-        label: "前端",
-        detail:
-          "React · Next.js · TypeScript · Tailwind · Zustand · React Query",
+        label: "交互式界面",
+        detail: "用语义化标记构建仪表板，并用虚拟化渲染保持大规模数据界面的响应速度。",
       },
       seo: {
-        label: "SEO 与 i18n",
-        detail: "JSON-LD · Merchant Center · 多语言 · Lighthouse · GTM",
+        label: "技术 SEO 与本地化",
+        detail: "配置多语言路由，使用 JSON-LD 添加结构化数据，并在 Google Merchant Center 中管理商品数据馈送。",
       },
       fullstack: {
-        label: "全栈",
-        detail: "Node.js · NestJS · Python · REST APIs",
+        label: "API 集成",
+        detail: "接入 REST API，并为运营工具开发前端工作流程。",
       },
       systems: {
-        label: "系统",
-        detail: "PostgreSQL · Elasticsearch · Ceph · MySQL",
+        label: "数据与存储",
+        detail: "处理关系型数据、搜索索引和分布式存储。",
       },
       cloud: {
-        label: "云",
-        detail: "AWS · GCP · Docker · Cloud Run",
+        label: "云部署",
+        detail: "在 Cloud Run 上部署应用，并使用托管计算、存储和数据库服务。",
+      },
+      ai: {
+        label: "AI 辅助开发",
+        detail: "我用 AI 排查问题和设计原型，然后审查代码变更，并在浏览器中验证实际表现。",
       },
     },
     credentials: [
@@ -50,6 +65,218 @@ export const zh: Dictionary = {
       {
         label: "奖项",
         value: "冠军 — Start On: Hackathon 2021",
+      },
+    ],
+    certifications: [
+      {
+        name: "AWS Certified Cloud Practitioner",
+        issuer: "Amazon Web Services (AWS)",
+        date: "Feb 2026",
+        expires: "Feb 2029",
+        skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
+      },
+      {
+        name: "AWS re/Start Graduate",
+        issuer: "Amazon Web Services (AWS)",
+        date: "Jan 2026",
+        skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
+      },
+      {
+        name: "JuaraVibeCoding 2026",
+        issuer: "Google",
+        date: "Jun 2026",
+        credentialId: "JVC2605-WQHW-LC28",
+        skills: ["Vibe Coding", "User Interface Design"],
+      },
+      {
+        name: "Python",
+        issuer: "Kaggle",
+        date: "Sep 2025",
+        skills: ["Python"],
+      },
+      {
+        name: "Intro to Programming",
+        issuer: "Kaggle",
+        date: "Sep 2025",
+        skills: ["Python (Programming Language)", "NumPy"],
+      },
+      {
+        name: "Web Development Fundamentals",
+        issuer: "IBM",
+        date: "Aug 2025",
+        skills: ["Cascading Style Sheets (CSS)", "JavaScript"],
+      },
+      {
+        name: "Software Engineer Intern Certificate",
+        issuer: "HackerRank",
+        date: "Aug 2025",
+        credentialId: "FBF478C84AAC",
+        skills: [],
+      },
+      {
+        name: "Frontend Developer (React) Certificate",
+        issuer: "HackerRank",
+        date: "Aug 2025",
+        credentialId: "A210495F2499",
+        skills: ["React.js"],
+      },
+      {
+        name: "Belajar Dasar Data Science",
+        issuer: "Dicoding Indonesia",
+        date: "Dec 2024",
+        expires: "Dec 2027",
+        credentialId: "81P24E748ZOY",
+      },
+      {
+        name: "Relational Database Design",
+        issuer: "Udemy",
+        date: "May 2023",
+        credentialId: "UC-ec074443-40c6-444f-bf1c-b17b84c4f47f",
+      },
+      {
+        name: "Mastering Data Structures & Algorithms using C and C++",
+        issuer: "Udemy",
+        date: "Aug 2023",
+        credentialId: "UC-35208341-3f5b-4c9-8c75-0e2b9b62e653",
+      },
+      {
+        name: "Python Fundamentals Track",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "736cc397039763eeaeaf1a42beac949d34cd3cd3e8",
+      },
+      {
+        name: "Data Types for Data Science in Python",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "1831604291be3ee31885700a10165beec39851ef",
+      },
+      {
+        name: "Data Science for Everyone",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "2c06a0c7319a14c513958942547906309afe17f",
+      },
+      {
+        name: "Introduction to Python",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "1f66d0e6e7e0o5a9e1995318660f32d6507c0c9",
+      },
+      {
+        name: "Intermediate Python",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "4911119052cf7a32cfe2aa0b93b809d069986d4e",
+      },
+      {
+        name: "Python Data Science Toolbox (Part 1)",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "f2c669af0aa20d3c0925a1cb5ece964f210554",
+      },
+      {
+        name: "Python Data Science Toolbox (Part 2)",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "ba34b2e6df2aad1552344115246ef91180f6253",
+      },
+      {
+        name: "Data Science for Business",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "5800cce223fe62e8454a1b08f5ae7add783ab82",
+      },
+      {
+        name: "Introduction to Data Science in Python",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "d3a3c9ba17326a1f5cc900cd161fa564d30be89a",
+      },
+      {
+        name: "Data Manipulation with pandas",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "7f3bdab52012d99f1ff0fd5929f664610059eec93",
+      },
+    ],
+    testimonials: {
+      title: "同事评价",
+      description: "来自 PropertyLimBrothers 主管和团队成员的推荐。",
+      pauseLabel: "暂停",
+      playLabel: "继续",
+    },
+    recommendations: [
+      {
+        name: "Marcus Vip",
+        role: "Chief Technology Officer at PLB",
+        company: "PropertyLimBrothers",
+        quote:
+          "I'm pleased to recommend Richard who served as a Full Stack Developer at PropertyLimBrothers.",
+        date: "April 2026",
+        relationship: "Marcus Vip managed Richard directly",
+      },
+      {
+        name: "Zelha Irawan",
+        role: "Product Engineer | Senior Full Stack Developer",
+        company: "PropertyLimBrothers",
+        quote:
+          "Richard consistently takes initiative and proactively looks for ways to contribute.",
+        date: "April 2025",
+        relationship: "Zelha Irawan worked with Richard on the same team",
+      },
+      {
+        name: "Ebert Lim",
+        role: "Web & Mobile App Developer",
+        company: "PropertyLimBrothers",
+        quote:
+          "I had the absolute pleasure of working alongside Richard.",
+        date: "April 2025",
+        relationship: "Ebert Lim worked with Richard on the same team",
+      },
+      {
+        name: "Rezvy Andrew R",
+        role: "Website Developer | Software Engineer",
+        company: "PropertyLimBrothers",
+        quote:
+          "I had the pleasure of working with Richard, whose strong technical expertise consistently stood out.",
+        date: "April 2025",
+        relationship: "Rezvy Andrew R worked with Richard on the same team",
+      },
+      {
+        name: "David Sugiarto",
+        role: "Senior Software Engineer",
+        company: "PropertyLimBrothers",
+        quote:
+          "Richard is a hard working developer who is also a detail oriented person.",
+        date: "June 2024",
+        relationship: "David Sugiarto worked with Richard on the same team",
+      },
+    ],
+    interests: [
+      {
+        label: "Landscape Photography",
+        summary:
+          "Shoots landscapes with manual camera settings and RAW capture, favoring wide, quiet framing.",
+        icon: "camera",
+      },
+      {
+        label: "Music",
+        summary:
+          "Listens mostly to instrumental and cinematic arrangements while working.",
+        icon: "music",
+      },
+      {
+        label: "Travel & History",
+        summary:
+          "Has traveled through Europe (France, Switzerland) and Asia (South Korea, Japan, Italy), with an interest in the history behind the places visited.",
+        icon: "map-pin",
+      },
+      {
+        label: "Fitness & Custom Tech",
+        summary:
+          "Builds custom desktop PCs (Lian Li cases, be quiet! cooling) and follows a Push-Pull-Legs (PPL) training routine.",
+        icon: "dumbbell",
       },
     ],
   },
@@ -80,68 +307,77 @@ export const zh: Dictionary = {
     budget: "Ask AI 已达今日全站上限。请明天再试，或直接发邮件联系 Richard。",
   },
   portfolio: {
-    title: "成果与项目案例",
-    back: "主屏幕",
+    openProject: "打开项目",
+    caseStudy: "案例研究",
+    selectedWork: "精选作品",
     stackLabel: "技术栈",
     sections: {
       problem: "问题",
       role: "职责",
       solution: "方案",
       result: "结果",
-      additionalWork: "我在 Shopee 的其他项目",
       proof: "证明",
     },
     projects: [
       {
-        name: "Market Capitalization View",
+        name: "新加坡房产分析仪表板",
         company: "PropertyLimBrothers · 新加坡",
-        achievement: "60 多万条房产交易记录",
-        description:
-          "我用 React 和 Next.js 搭建了房产分析仪表板，让分析师可以基于 60 多万条交易记录比较新加坡的房价和市场趋势。",
-        impact: "将用户研究时间缩短约 30%。",
-        stack: "React.js, Next.js, Data Analytics",
-        problem:
-          "分析师要在分散的视图里比较新加坡房价，研究耗时过长。市场视图必须在现有 React / Next.js 产品里保持快速。",
-        role: "负责 Market Capitalization View：筛选、对比状态和分析师布局，并与新加坡团队一起定义指标。",
-        solution:
-          "我在同一个界面中整合了动态图表、多条件筛选和价格对比，并通过虚拟化渲染减少界面一次绘制的数据量。",
-        result: "用户研究时间缩短最多 30%。",
-        proof: "这是内部产品，没有公开链接。上面的数字是可以对外说明的结果。",
+        featuredMetric: { label: "房产交易记录", value: "60 万+" },
+        description: "我开发了 Market Capitalization View 的前端，支持分析师基于 60 多万条交易记录比较新加坡的房价和市场趋势。",
+        stack: "React、TypeScript、Next.js（SSR/ISR）、Tailwind CSS、REST API 集成",
+        metrics: [
+          { label: "项目报告的研究时间缩短幅度", value: "最多 30%" },
+        ],
+        problem: "分析师原本需要在多个视图之间比较房价和历史趋势。仪表板将这些对比整合到同一工作区。",
+        role: "在 PropertyLimBrothers 的五个月里，我主要负责交互图表、筛选、可分享链接和客户端性能。我接入现有 REST API，并提供少量后端支持。",
+        solution: "我制作了多轴趋势图和热力图，将筛选条件与 Next.js 查询参数同步，使同事可以从链接重新打开相同视图。列表使用虚拟化，只渲染视口附近的行。",
+        result: "项目报告显示研究时间最多缩短 30%。测量周期、基准值和样本量暂未公开。",
+        proof: "项目链接指向 Nucleus 中的 Market Capitalization View。60 多万条记录和报告的时间节省均来自原项目。",
       },
       {
-        name: "SEO 与 i18n 架构",
+        name: "预约商城、SEO 与发布流水线",
         company: "Trainge · 台湾",
-        achievement: "1,400 → 3,500 件商品被收录",
-        description:
-          "我用 hreflang 和 JSON-LD 重构了 Next.js 网站的多语言 SEO，并将商品数据源接入 Google Merchant Center。",
-        impact: "Google Merchant Center 收录的商品从约 1,400 件增至 3,500 件。",
-        stack: "Next.js, JSON-LD, i18n, Tailwind CSS",
-        problem:
-          "跨语言的搜索和商品信息流很难被发现。Lighthouse SEO 只有 60，Merchant Center 只索引了约 1,400 个商品。",
-        role: "负责 SEO 架构、JSON-LD 和 i18n 路由，并与产品团队一起做动态排期日历。",
-        solution:
-          "重建 metadata 与 hreflang，加入 JSON-LD，接入 Google Merchant Center，并用 Next.js 交付动态日历。",
-        result:
-          "Lighthouse SEO 从 60 升到 90。索引商品从约 1,400 增长到约 3,500。",
-        proof: "这些是可以公开的测量结果。更多细节可以在交谈中说明。",
+        featuredMetric: { label: "Lighthouse SEO", value: "60 → 90" },
+        description: "我为 Trainge 的健身商城开发预约日历，并参与多语言 SEO 和发布工具开发。",
+        stack: "React、Next.js、TypeScript、i18next、Zustand、JSON-LD、Bitbucket Pipelines、Jest、React Testing Library、Cypress",
+        metrics: [
+          { label: "Merchant Center 报告的商品数量", value: "1,400 → 3,500" },
+          { label: "日历视图", value: "4" },
+        ],
+        problem: "用户需要在不同语言下找到课程并选择时段。日历需要提供不同粒度的视图，商品目录则需要一致的元数据与商品数据源。",
+        role: "我开发日历视图，参与国际化路由和技术 SEO，并搭建 Bitbucket 自动发布流水线。我还用 Zustand 重构前端状态管理。",
+        solution: "我实现了月、周、日和议程视图，并在预约界面检测重叠时段。发布流水线运行 lint 检查以及 Jest 和 React Testing Library 测试。我为商城更新 hreflang 和 JSON-LD，接入 Google Merchant Center 商品数据源，并使用 i18next 处理语言切换。",
+        result: "Lighthouse SEO 从 60 升到 90。Merchant Center 报告的商品数量从约 1,400 件增至 3,500 件。用户可以通过四种日历视图浏览预约。",
+        proof: "项目链接指向 Trainge 商城。原始 Merchant Center 报告未公开，数量对应的具体商品状态尚无法确认。",
       },
       {
-        name: "高并发交易系统与 SEO",
-        additionalWork: "我还用 TypeScript 开发了 Treasure Chest 活动小游戏，通过优化渲染和资源加载，让界面达到 60 FPS。",
+        name: "贷款运营后台与活动小游戏",
         company: "Shopee · 印尼",
-        achievement: "60 FPS 活动小游戏",
-        description:
-          "我使用 Ceph 分布式存储提升了交易处理能力，并优化了同一产品的自然搜索表现。",
-        impact: "日均处理约 14,000 次操作。自然流量在三个月内增长了 35%。",
-        stack: "Node.js, Python, Ceph, PostgreSQL, Elasticsearch",
-        problem:
-          "每日交易必须在高体量下保持可靠，自然搜索也弱。Lighthouse SEO 的起点是 45。",
-        role: "负责扩展交易链路，并在同一产品面上提升 SEO，与平台团队一起处理存储和搜索。",
-        solution:
-          "在 Ceph 分布式存储上扩展交易系统，按负载使用 PostgreSQL 和 Elasticsearch，并用同一套 SEO 方法拉高自然搜索。",
-        result:
-          "日均约 14,000 次操作保持可靠。SEO 从 45 升到 92，3 个月内自然流量增长 35%。",
-        proof: "这项工作不是个人公开仓库。上面的数字是可以对外说明的结果。",
+        featuredMetric: { label: "Shopee 任职时长", value: "3 年 7 个月" },
+        description: "在 Shopee 的三个岗位中，我先参与活动小游戏开发，随后负责贷款与托管运营所用的后台界面。",
+        stack: "JavaScript、TypeScript、Cocos Creator、MySQL",
+        metrics: [
+          { label: "报告的系统每日操作次数", value: "约 14,000" },
+          { label: "Treasure Chest 界面", value: "60 FPS" },
+        ],
+        problem: "运营团队使用内部工具管理买家贷款、卖家贷款和快速托管，需要支持日常操作的后台界面。",
+        role: "我先后担任初级工程师、游戏工程师和全栈工程师。在贷款产品中的工作以后台界面的前端开发为主，同时参与少量后端工作。",
+        solution: "我开发并维护贷款运营团队使用的界面。在游戏工程师岗位上，我用 TypeScript 开发 Treasure Chest 活动小游戏，并优化渲染和资源加载。",
+        result: "据项目报告，贷款系统日均处理约 14,000 次操作。独立的 Treasure Chest 小游戏界面据报告达到 60 FPS。",
+        proof: "贷款后台是内部应用。每日操作次数反映的是整个系统的使用量。",
+      },
+      {
+        name: "电子婚礼邀请与 RSVP",
+        company: "个人项目",
+        featuredMetric: { label: "项目贡献", value: "独立开发" },
+        description: "一套提供个性化婚礼邀请和出席回复、帮助组织者集中记录回复的应用。",
+        stack: "React、Tailwind CSS、Firebase Authentication、Cloud Firestore、Vercel",
+        metrics: [],
+        problem: "宾客需要在同一个入口查看邀请并提交出席情况和饮食偏好，组织者需要统计回复和座位。",
+        role: "我独立开发了邀请页面、倒计时、RSVP 表单和 Firestore 集成。",
+        solution: "我使用个性化 URL 路由匹配邀请，并使用 Firebase Authentication 进行登录访问检查。Firestore 保存出席情况和饮食偏好，并支持更新宾客人数。倒计时和动画由 React 与 Tailwind CSS 实现。",
+        result: "邀请、回复和组织者的回复记录集中在同一个应用里。",
+        proof: "完整流程需要个人邀请链接。宾客名单和回复均为私密信息。",
       },
     ],
   },
@@ -166,7 +402,7 @@ export const zh: Dictionary = {
     switchToDark: "切换到深色模式",
     language: "语言",
     skipToContent: "跳到正文",
-    phoneAnimation: "一部 3D 手机正在旋转。《反恐精英》角色从屏幕中探出，随后一枚弹丸向左移动。",
+    phoneAnimation: "一部 3D 手机正在旋转。《反恐精英》角色从屏幕中探出。子弹飞向画面中央，随后掠过镜头并飞出画面。",
     sendQuestion: "发送问题（Enter）",
     stopResponse: "停止回复（Esc）",
   },

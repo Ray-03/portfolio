@@ -1,5 +1,10 @@
 import { AskTerminal } from "@/components/portfolio/ask-terminal";
+import { CertificationsSection } from "@/components/portfolio/certifications-section";
+import { InterestsSection } from "@/components/portfolio/interests-section";
 import { PhoneScroll } from "@/components/portfolio/phone-scroll";
+import { SelectedWork } from "@/components/portfolio/selected-work";
+import { TechStack } from "@/components/portfolio/tech-stack";
+import { TestimonialsSection } from "@/components/portfolio/testimonials-section";
 import { isChatEnabled } from "@/lib/chat";
 import type { HomeContent } from "@/lib/portfolio/types";
 
@@ -7,13 +12,19 @@ export function HomeView({ content }: { content: HomeContent }) {
   return (
     <div className="flex flex-col gap-16 sm:gap-20">
       <PhoneScroll
-        workTitle={content.workTitle}
-        works={content.works}
+        selectedWork={
+          <SelectedWork
+            title={content.selectedWorkTitle}
+            works={content.works}
+            openProjectLabel={content.openProjectLabel}
+            caseStudyLabel={content.caseStudyLabel}
+          />
+        }
+        techStack={<TechStack title={content.techStackLabel} labels={content.techStackGroups} />}
         after={isChatEnabled() ? <AskTerminal /> : null}
         intro={{
           name: content.name,
           role: content.role,
-          hireKicker: content.hireKicker,
           lead: content.lead,
           links: content.links,
         }}
@@ -38,6 +49,18 @@ export function HomeView({ content }: { content: HomeContent }) {
               <dt className="text-sm font-medium text-foreground">{content.educationLabel}</dt>
               <dd className="mt-1 text-sm text-muted-foreground">{content.education}</dd>
             </div>
+            {content.educationGpa && (
+              <div>
+                <dt className="text-sm font-medium text-foreground">GPA</dt>
+                <dd className="mt-1 text-sm text-muted-foreground">{content.educationGpa}</dd>
+              </div>
+            )}
+            {content.educationActivities && (
+              <div>
+                <dt className="text-sm font-medium text-foreground">Activities</dt>
+                <dd className="mt-1 text-sm text-muted-foreground">{content.educationActivities}</dd>
+              </div>
+            )}
             {content.credentials.map((item) => (
               <div key={item.label}>
                 <dt className="text-sm font-medium text-foreground">{item.label}</dt>
@@ -47,6 +70,9 @@ export function HomeView({ content }: { content: HomeContent }) {
           </dl>
         </section>
       </PhoneScroll>
+      <CertificationsSection certifications={content.certifications} />
+      <TestimonialsSection {...content.testimonials} />
+      <InterestsSection interests={content.interests} />
     </div>
   );
 }

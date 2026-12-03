@@ -32,9 +32,12 @@ function plantBoots(character: Object3D) {
 const fit: PhoneOobFit = {
   waistBone: "pelvis_82",
   rotation: [MathUtils.degToRad(29), 0, 0],
+  yaw: MathUtils.degToRad(-17),
   torsoToScreenHeight: 0.4,
   waistAtScreenHeight: 0.531,
   waistDepthToScreenWidth: 0.32,
+  // Keep the long prop inside the display opening as it crosses the glass.
+  retractedOffsetToScreenWidth: 0.22,
   footBones: ["ball_l_69", "ball_r_75"],
   adjustPose: plantBoots,
 };

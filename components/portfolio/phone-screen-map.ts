@@ -10,11 +10,12 @@ import {
 import { GLTFLoader } from "three-stdlib";
 
 const MAP_URL = "/models/de_dust2.glb";
-// A flat spot in the courtyard and the heading toward the arch, in GLB space.
-const COURTYARD_FLOOR = new Vector3(-24.2, 1008, 1202.7);
-const COURTYARD_YAW = MathUtils.degToRad(147);
+// Flat ground and a heading toward the enclosed side of the courtyard, in GLB space.
+const COURTYARD_FLOOR = new Vector3(-23.5, 1008, 1202.6);
+const COURTYARD_YAW = MathUtils.degToRad(247);
 const MAP_UNITS_PER_SCREEN_WIDTH = 1.8;
 export const MAP_SKY = new Color("#b8c9cf");
+export const MAP_SCREEN_NEAR_MARGIN = 0.008;
 
 const SHADOW_GEOMETRY = new PlaneGeometry(1, 1);
 const SHADOW_MATERIAL = new ShaderMaterial({
