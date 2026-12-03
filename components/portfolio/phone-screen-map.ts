@@ -7,9 +7,9 @@ import {
   ShaderMaterial,
   Vector3,
 } from "three";
-import { GLTFLoader } from "three-stdlib";
+import type { GLTFLoader } from "three-stdlib";
 
-const MAP_URL = "/models/de_dust2.glb";
+const MAP_URL = "/models/de_dust2-opt.glb";
 // Flat ground and a heading toward the enclosed side of the courtyard, in GLB space.
 const COURTYARD_FLOOR = new Vector3(-23.5, 1008, 1202.6);
 const COURTYARD_YAW = MathUtils.degToRad(247);
@@ -40,11 +40,12 @@ const SHADOW_MATERIAL = new ShaderMaterial({
 let mapRequest: Promise<Group | null> | undefined;
 
 export async function loadPhoneScreenMap(
+  loader: GLTFLoader,
   groundContacts: readonly [Vector3, Vector3],
   screenWidth: number,
   screenLayer: number,
 ): Promise<Group | null> {
-  mapRequest ??= new GLTFLoader().loadAsync(MAP_URL).then(
+  mapRequest ??= loader.loadAsync(MAP_URL).then(
     ({ scene }) => scene,
     () => null,
   );

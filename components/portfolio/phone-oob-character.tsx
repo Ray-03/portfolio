@@ -1,12 +1,12 @@
 "use client";
 
 import { useLoader } from "@react-three/fiber";
-import { type LoadingManager, MathUtils, type Object3D, Quaternion, Vector3 } from "three";
-import { GLTFLoader } from "three-stdlib";
+import { MathUtils, type Object3D, Quaternion, Vector3 } from "three";
+import { usePhoneModelLoader } from "./phone-model-loader";
 import { PhoneOob, type PhoneDisplayProps, type PhoneOobFit } from "./phone-oob";
 
-const SOURCE = "/models/cs2_model.glb";
-const PROP_SOURCE = "/models/weapon_hand_r_32.glb";
+const SOURCE = "/models/cs2_model-opt.glb";
+const PROP_SOURCE = "/models/weapon_hand_r_32-opt.glb";
 const POSE = "tools_preview_characters/models/ctm_sas/ctm_sas_variantf.vm.001";
 
 function plantBoots(character: Object3D) {
@@ -42,25 +42,11 @@ const fit: PhoneOobFit = {
   adjustPose: plantBoots,
 };
 
-class StaticCharacterLoader extends GLTFLoader {
-  constructor(manager?: LoadingManager) {
-    super(manager);
-    this.register(({ json }) => ({
-      name: "phone-static-character",
-      beforeRoot() {
-        const pose = (json.animations as { name?: string }[]).find(
-          ({ name }) => name === POSE,
-        );
-        if (!pose) throw new Error(`Character pose "${POSE}" is missing.`);
-        json.animations = [pose];
-        return null;
-      },
-    }));
-  }
-}
-
 export function PhoneCharacter(props: PhoneDisplayProps) {
-  const { scene, animations } = useLoader(StaticCharacterLoader, SOURCE);
-  const { scene: prop } = useLoader(GLTFLoader, PROP_SOURCE);
-  return <PhoneOob {...props} subject={scene} prop={prop} pose={animations[0]} fit={fit} />;
+  const loader = usePhoneModelLoader();
+  const { scene, animations } = useLoader(loader, SOURCE);
+  const { scene: prop } = useLoader(loader, PROP_SOURCE);
+  const pose = animations.find(({ name }) => name === POSE);
+  if (!pose) throw new Error(`Character pose "${POSE}" is missing.`);
+  return <PhoneOob {...props} subject={scene} prop={prop} pose={pose} fit={fit} />;
 }

@@ -40,3 +40,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Original and intermediate 3D asset backups
+/model-backups/
+
+# Intermediate GLB conversion artifacts
+/public/models/*-png.glb
+
+# Unoptimized GLB assets
+/public/models/cs2_model.glb
+/public/models/weapon_hand_r_32.glb
+/public/models/bullet.glb
+/public/models/de_dust2.glb

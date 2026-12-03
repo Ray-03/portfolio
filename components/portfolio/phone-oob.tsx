@@ -24,6 +24,7 @@ import {
   Vector3,
 } from "three";
 import { SkeletonUtils } from "three-stdlib";
+import { usePhoneModelLoader } from "./phone-model-loader";
 import { loadPhoneScreenMap, MAP_SCREEN_NEAR_MARGIN, MAP_SKY } from "./phone-screen-map";
 
 const MAIN_LAYER = 0;
@@ -188,6 +189,7 @@ export function PhoneOob({
   const exteriorMeshes = useRef<Mesh[]>([]);
   const mapRef = useRef<Group>(null);
   const invalidate = useThree((state) => state.invalidate);
+  const loader = usePhoneModelLoader();
   const { localEye, parentPosition, parentScale } = useMemo(() => ({
     localEye: new Vector3(),
     parentPosition: new Vector3(),
@@ -208,7 +210,7 @@ export function PhoneOob({
     const room = roomRef.current;
     if (!room) return;
     let active = true;
-    void loadPhoneScreenMap(groundContacts, screenSize.x, SCREEN_LAYER).then((map) => {
+    void loadPhoneScreenMap(loader, groundContacts, screenSize.x, SCREEN_LAYER).then((map) => {
       if (!active || !map) return;
       room.add(map);
       mapRef.current = map;
@@ -220,7 +222,7 @@ export function PhoneOob({
       mapRef.current?.removeFromParent();
       mapRef.current = null;
     };
-  }, [groundContacts, invalidate, screenSize.x]);
+  }, [groundContacts, invalidate, loader, screenSize.x]);
 
   useLayoutEffect(() => {
     const screenCamera = new PerspectiveCamera();

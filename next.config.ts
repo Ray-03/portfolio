@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  outputFileTracingExcludes: {
+    "/*": ["./model-backups/**/*"],
+  },
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },

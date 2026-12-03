@@ -16,20 +16,19 @@ import {
   type WebGLRenderTarget,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { GLTFLoader } from "three-stdlib";
+import type { GLTFLoader } from "three-stdlib";
+import { usePhoneModelLoader } from "./phone-model-loader";
 
-const BULLET_URL = "/models/bullet.glb";
+const BULLET_URL = "/models/bullet-opt.glb";
 const BULLET_LENGTH = 0.008;
 const MODEL_FORWARD = new Vector3(0, 1, 0);
-const WORLD_UP = new Vector3(0, 1, 0);
-const CLOSE_UP_YAW = MathUtils.degToRad(-6);
 export const MUZZLE_CLEAR_PROGRESS = 0.09;
 
 let bulletRequest: Promise<Group | null> | undefined;
 
-function loadBullet() {
+function loadBullet(loader: GLTFLoader) {
   // Allow the phone to load independently of the cartridge.
-  bulletRequest ??= new GLTFLoader().loadAsync(BULLET_URL).then(
+  bulletRequest ??= loader.loadAsync(BULLET_URL).then(
     ({ scene }) => scene,
     () => null,
   );
@@ -48,6 +47,7 @@ export function PhoneBullet({
   const projectile = useRef<Group>(null);
   const [model, setModel] = useState<Group | null>(null);
   const gl = useThree((state) => state.gl);
+  const loader = usePhoneModelLoader();
   const flight = useRef({
     origin: new Vector3(),
     direction: new Vector3(),
@@ -61,7 +61,7 @@ export function PhoneBullet({
     let reflections: WebGLRenderTarget | undefined;
     const materials: MeshStandardMaterial[] = [];
 
-    void loadBullet().then((asset) => {
+    void loadBullet(loader).then((asset) => {
       if (!active || !asset) return;
 
       const studio = new RoomEnvironment();
@@ -101,7 +101,7 @@ export function PhoneBullet({
       for (const material of materials) material.dispose();
       reflections?.dispose();
     };
-  }, [gl]);
+  }, [gl, loader]);
 
   useFrame(({ camera, size }) => {
     const bullet = projectile.current;
@@ -132,8 +132,8 @@ export function PhoneBullet({
     // Advance along the prop's axis. Perspective supplies all the growth at fixed scale.
     const approach = progress * (1 - 0.86 * (1 - progress) ** 2);
     const depth = originDepth * (endDepth / originDepth) ** approach;
-    const depthPerUnit = point.copy(direction).transformDirection(camera.matrixWorldInverse).z;
-    bullet.position.copy(origin).addScaledVector(direction, (originDepth - depth) / depthPerUnit);
+    const viewDirection = point.copy(direction).transformDirection(camera.matrixWorldInverse);
+    const distance = (originDepth - depth) / viewDirection.z;
 
     // Track the projectile laterally after departure at the same depth.
     // Positive clip X is left on the mirrored canvas.
@@ -141,16 +141,32 @@ export function PhoneBullet({
     const finishX = Math.min(0.055, 44 / size.width);
     const framing = 1 - (1 - progress) * (1 - 0.8 * progress);
     const trackBy = startInFrame.x < finishX ? 0.27 : 0.23;
+    const tracking = MathUtils.smoothstep(progress, MUZZLE_CLEAR_PROGRESS, trackBy);
+
+    // A large phone can put the muzzle close to the left edge on mobile.
+    // Shorten the straight departure before tracking takes over.
+    const projection = camera.projectionMatrix.elements;
+    const leftEdge = 1 - 10 / size.width + projection[8];
+    const towardEdge = projection[0] * viewDirection.x + leftEdge * viewDirection.z;
+    let advance = distance;
+    if (tracking < 1 && towardEdge > 0) {
+      const tip = point.copy(origin).addScaledVector(direction, BULLET_LENGTH / 2).applyMatrix4(camera.matrixWorldInverse);
+      const distanceToEdge = -(projection[0] * tip.x + leftEdge * tip.z) / towardEdge;
+      advance = MathUtils.lerp(
+        Math.min(distance, Math.max(0, distanceToEdge)),
+        distance,
+        MathUtils.smoothstep(tracking, 0.4, 1),
+      );
+    }
+    bullet.position.copy(origin).addScaledVector(direction, advance);
     trackedPosition.set(
       MathUtils.lerp(startInFrame.x, finishX, framing),
       MathUtils.lerp(startInFrame.y, 0, framing),
       point.copy(bullet.position).project(camera).z,
     ).unproject(camera);
-    bullet.position.lerp(trackedPosition, MathUtils.smoothstep(progress, MUZZLE_CLEAR_PROGRESS, trackBy));
+    bullet.position.lerp(trackedPosition, tracking);
 
-    // The position is set, so reuse the direction vector for the close-up heading.
-    const yaw = CLOSE_UP_YAW * MathUtils.smoothstep(progress, MUZZLE_CLEAR_PROGRESS, 0.75);
-    direction.applyAxisAngle(WORLD_UP, yaw);
+    // Keep the cartridge oriented along the barrel as the view tracks it.
     bullet.quaternion.setFromUnitVectors(MODEL_FORWARD, direction);
     bullet.visible = true;
 

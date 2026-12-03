@@ -5,8 +5,9 @@ import { Canvas } from "@react-three/fiber";
 import { Suspense, useState } from "react";
 import { MathUtils } from "three";
 import { useI18n } from "@/components/i18n/i18n-provider";
-import { PhoneLights, PhoneRig } from "./phone-canvas";
 import { PhoneCharacterCredit } from "./phone-character-credit";
+import { PHONE_CAMERA_FOV } from "./phone-framing";
+import { PhoneLights, PhoneRig } from "./phone-rig";
 
 const angles = [0, 15, 30, 45, 60, 90, 180] as const;
 
@@ -50,7 +51,7 @@ export function PhoneOobPreview() {
           frameloop="demand"
           dpr={1.5}
           gl={{ antialias: false, alpha: true, localClippingEnabled: true }}
-          camera={{ position: [0, 0.015, 0.55], fov: 32, near: 0.01, far: 4 }}
+          camera={{ position: [0, 0.015, 0.55], fov: PHONE_CAMERA_FOV, near: 0.01, far: 4 }}
         >
           <Suspense fallback={null}>
             <PhoneLights />
