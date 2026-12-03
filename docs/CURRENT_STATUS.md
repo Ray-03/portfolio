@@ -1,5 +1,11 @@
 # Current status — 2026-12-03
 
+## GLB texture compression
+
+- Replaced the four active environment, character, prop and cartridge GLBs with copies that use lossless WebP for 56 textures. Each converted texture decoded to the same pixels. The prop loses 22 clips unused by the runtime. Geometry, skin data, node transforms, materials, credits and the active character clip were preserved.
+- The five active GLBs total 19,982,828 bytes, down from 23,382,424 bytes (14.5%). The original `phone.glb` stays byte-for-byte identical. Its test repack saved 8 bytes.
+- Chromium loaded the active URLs without interception or runtime exceptions. The seven preview angles rendered successfully. Three preview captures and the desktop and mobile cartridge close-ups matched the original pixels. The homepage also restored the close-up on reverse scroll. User visual review and checks in other browsers remain pending. [Verification](../coverage/glb-size-qa/installed-verification.json)
+
 ## CS2 character animation cleanup
 
 - The shared phone character loader selects the first `tools_preview_characters/models/ctm_sas/ctm_sas_variantf.vm.001` clip by exact name. The rig samples its only keyframe at 0 seconds before applying the existing boot corrections.
