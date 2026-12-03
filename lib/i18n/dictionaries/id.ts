@@ -60,14 +60,15 @@ export const id: Dictionary = {
     },
     credentials: [
       {
-        label: "Sertifikasi",
-        value: "AWS Certified Cloud Practitioner · valid s/d Feb 2029",
-      },
-      {
         label: "Penghargaan",
         value: "Juara 1 — Start On: Hackathon 2021",
       },
     ],
+    certificationLabels: {
+      title: "Sertifikasi",
+      validUntil: "Berlaku hingga",
+      more: "Sertifikasi lainnya",
+    },
     certifications: [
       {
         name: "AWS Certified Cloud Practitioner",

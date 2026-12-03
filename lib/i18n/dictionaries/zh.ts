@@ -59,20 +59,21 @@ export const zh: Dictionary = {
     },
     credentials: [
       {
-        label: "认证",
-        value: "AWS Certified Cloud Practitioner · 有效期至 2029 年 2 月",
-      },
-      {
         label: "奖项",
         value: "冠军 — Start On: Hackathon 2021",
       },
     ],
+    certificationLabels: {
+      title: "认证",
+      validUntil: "有效期至",
+      more: "更多认证",
+    },
     certifications: [
       {
         name: "AWS Certified Cloud Practitioner",
         issuer: "Amazon Web Services (AWS)",
-        date: "Feb 2026",
-        expires: "Feb 2029",
+        date: "2026 年 2 月",
+        expires: "2029 年 2 月",
         skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
       },
       {

@@ -1,5 +1,3 @@
-"use client";
-
 import type { Certification } from "@/lib/portfolio/types";
 
 const ISSUER_ORDER = [
@@ -14,10 +12,14 @@ const ISSUER_ORDER = [
 ] as const;
 
 export function CertificationsSection({
+  label,
   certifications,
 }: {
+  label: string;
   certifications: Certification[];
 }) {
+  if (certifications.length === 0) return null;
+
   // Group by issuer, preserving a sensible display order.
   const byIssuer = new Map<string, Certification[]>();
   for (const cert of certifications) {
@@ -33,22 +35,22 @@ export function CertificationsSection({
   const issuers = [...orderedIssuers, ...remainingIssuers];
 
   return (
-    <section aria-labelledby="certifications-heading" className="mt-16">
-      <h2
+    <details className="mt-4">
+      <summary
         id="certifications-heading"
-        className="font-heading text-3xl font-medium tracking-[0.035em] text-foreground"
+        className="w-fit cursor-pointer rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       >
-        Certifications
-      </h2>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {label}
+      </summary>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {issuers.map((issuer) => {
           const certs = byIssuer.get(issuer) ?? [];
           return (
             <div
               key={issuer}
-              className="rounded-xl border border-border bg-card p-5"
+              className="min-w-0 rounded-md border border-border bg-card p-4"
             >
-              <h3 className="text-sm font-semibold text-foreground mb-3">
+              <h3 className="mb-3 text-sm font-semibold text-foreground">
                 {issuer}
               </h3>
               <ul className="space-y-3">
@@ -60,7 +62,7 @@ export function CertificationsSection({
                         {cert.date}{cert.expires ? ` · ${cert.expires}` : ""}
                       </p>
                     )}
-                      {!!cert.skills?.length && (
+                    {!!cert.skills?.length && (
                       <p className="text-xs text-muted-foreground">
                         {cert.skills.join(" · ")}
                       </p>
@@ -72,6 +74,6 @@ export function CertificationsSection({
           );
         })}
       </div>
-    </section>
+    </details>
   );
 }

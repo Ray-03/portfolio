@@ -78,6 +78,7 @@ export type HomeContent = {
   educationGpa?: string;
   educationActivities?: string;
   credentials: { label: string; value: string }[];
+  certificationLabels: { title: string; validUntil: string; more: string };
   certifications: Certification[];
   testimonials: {
     title: string;

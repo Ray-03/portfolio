@@ -88,6 +88,7 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
       label: item.label,
       value: item.value,
     })),
+    certificationLabels: dict.about.certificationLabels,
     certifications: (dict.about.certifications as Certification[]).map((item) => ({
       name: item.name,
       issuer: item.issuer,

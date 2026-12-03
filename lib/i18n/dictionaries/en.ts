@@ -57,14 +57,15 @@ export const en = {
     },
     credentials: [
       {
-        label: "Certification",
-        value: "AWS Certified Cloud Practitioner · valid until Feb 2029",
-      },
-      {
         label: "Award",
         value: "1st Place — Start On: Hackathon 2021",
       },
     ],
+    certificationLabels: {
+      title: "Certification",
+      validUntil: "Valid until",
+      more: "More certifications",
+    },
     certifications: [
       {
         name: "AWS Certified Cloud Practitioner",
