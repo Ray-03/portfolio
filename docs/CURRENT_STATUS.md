@@ -1,5 +1,49 @@
 # Current status — 2026-12-03
 
+## Half-height phone zoom
+
+- Reduced the peak to 50% of the viewport height. The starting height is also capped on short screens so the turn never zooms out toward the peak.
+- Chromium measured 450 px at 1440 by 900 and 422 px at 390 by 844. Both additional viewports reached the 50% target, and the case stayed inside the Canvas through the turn. Cartridge alignment and exit, TypeScript, targeted ESLint and the Git whitespace check passed. User visual review is pending. [Desktop](../coverage/phone-zoom-50-qa/peak-1440.png), [mobile](../coverage/phone-zoom-50-qa/peak-390.png)
+
+## Reduced phone zoom
+
+- Lowered the homepage phone peak from 70% to 60% of viewport height, retaining the earlier starting size and scroll-driven growth.
+- Chromium measured a 540 px peak at 1440 by 900 and 506.4 px at 390 by 844. The 320 by 568 viewport reached the same 60% target. Forward growth, reverse scroll, and cartridge alignment and exit passed at all three sizes. TypeScript, targeted ESLint and the Git whitespace check passed. User visual review is pending. [Desktop](../coverage/phone-zoom-qa/peak-1440.png), [mobile](../coverage/phone-zoom-qa/peak-390.png)
+
+## Shared phone rig and framing cache
+
+- The homepage and preview import the same model rig and lights from `phone-rig.tsx`. Canvas layout and the opacity composite stay in the homepage Canvas. Camera framing lives in `phone-framing.ts` and measures the start and end outlines only when the camera distance changes. Each subsequent scroll frame measures the current outline and keeps the live muzzle position in the fit.
+- Chromium matched the visible phone geometry at 54 checkpoints across six viewport sizes and matched the projectile at 36 checkpoints. The seven preview angles loaded with the expected assets and zero runtime exceptions. TypeScript, targeted ESLint and the Git whitespace check passed. Frame-time improvement was not measured. [Browser checks](../coverage/phone-refactor-qa/verification.json)
+
+## Phone growth through the scroll turn
+
+- The homepage camera zoom now follows the projected outline of the phone. It starts at the previous size and grows to a 70% viewport-height target at the end of the turn. The larger Canvas remains centered over the existing sticky slot and fits the case and muzzle into the available width.
+- Chromium measured increasing height and full Canvas bounds on six viewport sizes. The phone reached 630 px at 1440 by 900 and 70% in five sizes. At 390 by 844, the width fit limited the peak to 538 px (63.8%). Reverse scroll returned the phone to a smaller size.
+- The cartridge keeps its initial barrel alignment. When the larger scene puts the muzzle near the left edge, the departure limits the distance traveled before the existing close-up tracking takes over. Desktop and two mobile Chromium checks confirmed visible departure and close-up frames, exit, and reverse scroll. TypeScript, targeted ESLint and the Git whitespace check passed. User visual review is pending. [Desktop](../coverage/phone-growth-qa/peak-1440.png), [mobile](../coverage/phone-growth-qa/peak-390.png), [sizes](../coverage/phone-growth-qa/summary.json), [flight](../coverage/phone-growth-qa/flight.json)
+
+## Certifications in the phone scroll
+
+- The Engineering Skills grid now shows AWS Certified Cloud Practitioner beside Education. A localized disclosure below the grid keeps the other 20 certifications in the same parallax column. The former standalone section and the duplicate AWS entry were consolidated into this placement.
+- Chromium verified the four locales at 320 to 1440 CSS pixels, the collapsed and expanded layouts, keyboard toggling, and one visible AWS entry in each locale. At 1440 by 900 the certification was readable while the phone advanced through the turn and reversed. TypeScript, targeted ESLint and the Git whitespace check passed. User visual review is pending. [Desktop](../coverage/cert-scroll-qa/desktop.png), [mobile](../coverage/cert-scroll-qa/mobile.png), [checks](../coverage/cert-scroll-qa/verification.json)
+
+## Left-facing cartridge launch
+
+- Increased the final phone turn from 228 to 238 degrees relative to the back-facing start. The cartridge starts along the muzzle axis and keeps that heading through the close-up. The existing close-up framing still guides its position after departure.
+- Chromium verified leftward muzzle projection, initial trajectory and cartridge orientation, approach, exit and reverse scroll at 1440 by 900 and 390 by 844. TypeScript, targeted ESLint and the Git whitespace check passed. User visual review is pending. [Launch preview](../coverage/phone-barrel-yaw-qa/launch-1440.png), [browser measurements](../coverage/phone-barrel-yaw-qa/verification.json)
+
+## Dust II courtyard crop
+
+- Surveyed the display camera across the current phone turn at five viewport sizes and in the preview. Cropped the active `de_dust2-opt.glb` to triangles inside the sampled camera frusta with a 20% lateral margin. The retained 23 textures are byte-identical. The existing camera, floor anchor, materials and choreography are preserved.
+- The map shrank from 481,400 to 292,484 bytes, and from 9,294 to 2,504 triangles. The five active GLBs total 4,245,888 bytes. The full optimized map is backed up in `model-backups/originals/de_dust2-opt-full.glb`.
+- Chromium matched the complete display render at 62 checkpoints across the preview and seven homepage viewport sizes, including reverse progress. It loaded the installed URL with the smaller byte count and the expected triangle count. Other browsers and future camera paths remain unverified. User visual review is pending. [Preview](../coverage/dust-crop-qa/after-preview.png), [comparison](../coverage/dust-crop-qa/verification.json), [wide viewports](../coverage/dust-crop-qa/wide-verification.json)
+
+## Optimized GLB integration
+
+- The homepage and phone preview load the supplied `cs2_model-opt.glb`, `weapon_hand_r_32-opt.glb`, `bullet-opt.glb`, and `de_dust2-opt.glb` as applicable. They share one GLTFLoader configured for Meshopt and KTX2. Basis JavaScript and WASM are served locally from `/basis/`. The active pose is still selected by its authored name.
+- The five production GLBs total 4,434,804 bytes, down 77.8% from 19,982,828 bytes. The phone uses its original file. The original and intermediate files were moved to `model-backups/originals/` and `model-backups/intermediate/` with matching hashes. Git, Vercel uploads and Next.js output tracing exclude the backup directory.
+- TypeScript, ESLint with local QA and the vendored Basis script excluded, the production build and `git diff --check` passed. The build reported the existing local `NEXT_PUBLIC_SITE_URL` warning. All five production GLBs and both Basis files responded successfully. All 16 original, intermediate and backup URLs returned 404, and all 15 production trace manifests exclude these files. [Asset audit](../coverage/glb-integration-qa/asset-audit.json)
+- Chromium rendered all seven development preview angles and verified the named bones, grip, muzzle and skinning. The production homepage completed the scroll sequence and its reversal at 1440 by 900 and 390 by 844. Each page requested its model and decoder assets once with zero decoder or runtime errors. The supplied compression produces small texture differences in the visual comparison. User visual review and other browsers remain pending. [Preview](../coverage/glb-integration-qa/compare-after.png), [production checks](../coverage/glb-integration-qa/production-verification.json)
+
 ## GLB texture compression
 
 - Replaced the four active environment, character, prop and cartridge GLBs with copies that use lossless WebP for 56 textures. Each converted texture decoded to the same pixels. The prop loses 22 clips unused by the runtime. Geometry, skin data, node transforms, materials, credits and the active character clip were preserved.
