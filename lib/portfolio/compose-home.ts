@@ -69,6 +69,7 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
         productHref: workProductUrls[slug],
         name: project.name,
         company: project.company,
+        description: project.description,
         logo: workLogos[slug],
         result: project.featuredMetric,
       };

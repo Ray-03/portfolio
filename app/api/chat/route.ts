@@ -57,7 +57,7 @@ function lastUserText(messages: UIMessage[]): string {
 
 export async function POST(req: Request) {
   if (!isChatEnabled()) {
-    return invalid("Ask AI is temporarily disabled.", 503);
+    return new Response(null, { status: 404 });
   }
 
   if (!isAllowedChatOrigin(req)) {

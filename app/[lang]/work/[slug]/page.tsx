@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { SiteShell } from "@/components/portfolio/site-shell";
@@ -24,9 +24,10 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/[lang]/work/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!hasLocale(lang) || !isWorkSlug(slug)) return {};
 
@@ -35,6 +36,7 @@ export async function generateMetadata({
   const siteUrl = getSiteUrl();
   const pageUrl = getWorkUrl(lang, slug, siteUrl);
   const title = `${work.name} | ${siteConfig.name}`;
+  const inherited = await parent;
 
   return {
     title,
@@ -49,7 +51,15 @@ export async function generateMetadata({
       title,
       description: work.description,
       locale: ogLocale[lang],
+      alternateLocale: locales.filter((locale) => locale !== lang).map((locale) => ogLocale[locale]),
       siteName: `${siteConfig.name} Portfolio`,
+      images: inherited.openGraph?.images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: work.description,
+      images: inherited.twitter?.images ?? inherited.openGraph?.images,
     },
   };
 }

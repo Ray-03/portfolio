@@ -12,6 +12,7 @@ export type WorkSummary = {
   productHref?: string;
   name: string;
   company: string;
+  description: string;
   logo?: string;
   result: Metric;
 };

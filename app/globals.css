@@ -53,115 +53,68 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/*
-  French Baroque night: espresso ground, wine panels, antique gold,
-  bronze rules, parchment for the words. Light mode is the same room
-  on a sheet of parchment.
-*/
-:root,
-.dark {
+:root {
   --radius: 0.25rem;
 
-  --espresso: #120f0d;
-  --wine: #1a0f10;
-  --gold: #d4af37;
-  --bronze: #8c7853;
-  --parchment: #f4ecd8;
-
-  --background: var(--espresso);
-  --foreground: var(--parchment);
-
-  --card: var(--wine);
-  --card-foreground: var(--parchment);
-
-  --popover: var(--wine);
-  --popover-foreground: var(--parchment);
-
-  --primary: var(--gold);
-  --primary-foreground: var(--espresso);
-
-  --secondary: var(--bronze);
-  --secondary-foreground: var(--parchment);
-
-  --muted: var(--wine);
-  --muted-foreground: #cbbfa6;
-
-  --accent: #2a1c14;
-  --accent-foreground: var(--gold);
-
-  --destructive: #8f3a3a;
-
-  --border: color-mix(in srgb, var(--bronze) 70%, var(--espresso));
-  --input: color-mix(in srgb, var(--bronze) 55%, var(--espresso));
-  --ring: var(--gold);
-
-  --chart-1: var(--gold);
-  --chart-2: var(--bronze);
-  --chart-3: var(--parchment);
-  --chart-4: #6e2a32;
-  --chart-5: var(--wine);
-
-  --sidebar: var(--espresso);
-  --sidebar-foreground: var(--parchment);
-  --sidebar-primary: var(--gold);
-  --sidebar-primary-foreground: var(--espresso);
-  --sidebar-accent: var(--wine);
-  --sidebar-accent-foreground: var(--gold);
-  --sidebar-border: color-mix(in srgb, var(--bronze) 70%, var(--espresso));
-  --sidebar-ring: var(--gold);
-
-  --candle: color-mix(in srgb, var(--gold) 28%, transparent);
-  --vignette: color-mix(in srgb, var(--wine) 88%, black);
-}
-
-html.dark {
-  --background: #1d1714;
-  --foreground: #fff4df;
-  --primary: #f6ce78;
-  --muted: #382820;
-  --muted-foreground: #e2d3bf;
-  --border: #80664e;
+  --background: #0c192a;
+  --foreground: #edf6ff;
+  --card: #14253c;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #a4d6ff;
+  --primary-foreground: #0b1d32;
+  --secondary: #263e57;
+  --secondary-foreground: var(--foreground);
+  --muted: #1b3049;
+  --muted-foreground: #bed1e5;
+  --accent: #203b59;
+  --accent-foreground: var(--primary);
+  --destructive: #e26b75;
+  --border: #496984;
+  --input: #415d78;
   --ring: var(--primary);
-  --vignette: rgb(13 9 8 / 52%);
+
+  --chart-1: var(--primary);
+  --chart-2: #64a6c5;
+  --chart-3: #7ec5ac;
+  --chart-4: #db889b;
+  --chart-5: #a599dc;
+
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  --sky-glow: rgb(91 157 225 / 20%);
+  --sky-edge: rgb(3 13 25 / 48%);
 }
 
 html.light {
-  --background: var(--parchment);
-  --foreground: var(--espresso);
+  --background: #edf6ff;
+  --foreground: #132c47;
+  --card: #f7fbff;
+  --primary: #174f81;
+  --primary-foreground: #f7fbff;
+  --secondary: #d8e9f9;
+  --muted: #e1effb;
+  --muted-foreground: #405b75;
+  --accent: #d6eafd;
+  --destructive: #a72f48;
+  --border: #95aec5;
+  --input: #91a9c1;
 
-  --card: #efe4cc;
-  --card-foreground: var(--espresso);
+  --chart-2: #28779b;
+  --chart-3: #22735e;
+  --chart-4: #a44565;
+  --chart-5: #6555a6;
 
-  --popover: #efe4cc;
-  --popover-foreground: var(--espresso);
-
-  --primary: #7a5b16;
-  --primary-foreground: var(--parchment);
-
-  --secondary: var(--bronze);
-  --secondary-foreground: var(--espresso);
-
-  --muted: #e7dcc4;
-  --muted-foreground: #5c4e3a;
-
-  --accent: #eadfc8;
-  --accent-foreground: #7a5b16;
-
-  --border: color-mix(in srgb, var(--bronze) 65%, var(--parchment));
-  --input: color-mix(in srgb, var(--bronze) 45%, var(--parchment));
-  --ring: #7a5b16;
-
-  --sidebar: var(--parchment);
-  --sidebar-foreground: var(--espresso);
-  --sidebar-primary: #7a5b16;
-  --sidebar-primary-foreground: var(--parchment);
-  --sidebar-accent: #eadfc8;
-  --sidebar-accent-foreground: #7a5b16;
-  --sidebar-border: color-mix(in srgb, var(--bronze) 65%, var(--parchment));
-  --sidebar-ring: #7a5b16;
-
-  --candle: color-mix(in srgb, var(--gold) 34%, transparent);
-  --vignette: color-mix(in srgb, var(--bronze) 28%, transparent);
+  --sky-glow: rgb(117 186 243 / 31%);
+  --sky-edge: rgb(128 176 221 / 17%);
 }
 
 @layer base {
@@ -192,16 +145,9 @@ html.light {
 
 .animus-vignette {
   background:
-    radial-gradient(38% 28% at 0% 0%, var(--candle), transparent 72%),
-    radial-gradient(34% 26% at 100% 100%, var(--candle), transparent 70%),
-    radial-gradient(ellipse at center, transparent 36%, var(--vignette) 100%);
-}
-
-.dark .animus-vignette {
-  background:
-    radial-gradient(ellipse 56rem 36rem at 10% 12rem, rgb(172 108 52 / 18%), transparent 100%),
-    radial-gradient(ellipse 58rem 42rem at 94% 52%, rgb(133 67 45 / 16%), transparent 100%),
-    radial-gradient(ellipse at center, transparent 32%, var(--vignette) 100%);
+    radial-gradient(ellipse 52rem 34rem at 12% 5rem, var(--sky-glow), transparent 100%),
+    radial-gradient(ellipse 48rem 38rem at 92% 52%, var(--sky-glow), transparent 100%),
+    radial-gradient(ellipse at center, transparent 32%, var(--sky-edge) 100%);
 }
 
 .phone-ambient-glow {
@@ -212,14 +158,14 @@ html.light {
   display: block;
   background: radial-gradient(
     ellipse closest-side,
-    rgb(198 133 75 / 48%) 0%,
-    rgb(168 101 60 / 32%) 56%,
+    rgb(101 174 245 / 43%) 0%,
+    rgb(57 122 198 / 26%) 56%,
     transparent 100%
   );
 }
 
 .animus-grain {
-  opacity: 0.09;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 160px 160px;
   animation: grain-shift 0.7s steps(2) infinite;
@@ -230,14 +176,14 @@ html.light {
     to bottom,
     transparent 0,
     transparent 2px,
-    rgba(244, 236, 216, 0.07) 3px
+    rgb(224 242 255 / 7%) 3px
   );
   opacity: 0.5;
   mix-blend-mode: soft-light;
 }
 
 .dark .animus-grain {
-  opacity: 0.045;
+  opacity: 0.035;
 }
 
 .dark .animus-scanlines {

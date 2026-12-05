@@ -8,7 +8,6 @@ import {
 } from "next/font/google";
 import { notFound } from "next/navigation";
 import { I18nProvider } from "@/components/i18n/i18n-provider";
-import { JsonLd } from "@/components/json-ld";
 import { ThemeProvider } from "@/components/theme-provider";
 import {
   hasLocale,
@@ -17,7 +16,6 @@ import {
 } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import {
-  buildPersonJsonLd,
   getLanguageAlternates,
   getLocaleUrl,
   getSiteUrl,
@@ -133,7 +131,6 @@ export default async function LangLayout({
       className={`${cormorant.variable} ${notoSerifSc.variable} ${plexSans.variable} ${plexMono.variable} ${notoSansSc.variable} h-full antialiased`}
     >
       <body className="min-h-full overflow-x-clip font-sans" suppressHydrationWarning>
-        <JsonLd data={buildPersonJsonLd(locale, dict.meta.description)} />
         <ThemeProvider>
           <I18nProvider key={locale} locale={locale} dict={dict}>
             <a

@@ -1,8 +1,9 @@
-/** Kill switch: set CHAT_ENABLED=false on Vercel/local to pause Ask AI. Default on. */
+/** Ask AI is opt-in for development builds. */
 export function isChatEnabled() {
-  const value = process.env.CHAT_ENABLED?.trim().toLowerCase();
-  if (!value) return true;
-  return value !== "false" && value !== "0" && value !== "off";
+  return (
+    process.env.NODE_ENV === "development" &&
+    process.env.CHAT_ENABLED?.trim().toLowerCase() === "true"
+  );
 }
 
 /** Site-wide daily cap across all visitors. Override with CHAT_DAILY_BUDGET. */

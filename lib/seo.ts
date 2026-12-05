@@ -1,7 +1,4 @@
-import {
-  localeHtmlLang,
-  type Locale,
-} from "@/lib/i18n/config";
+import { defaultLocale, localeHtmlLang, type Locale } from "@/lib/i18n/config";
 import { siteConfig } from "@/lib/site";
 
 export const ogLocale: Record<Locale, string> = {
@@ -118,12 +115,18 @@ export function buildWorkJsonLd(input: {
 
   return {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
+    "@type": "Article",
     "@id": `${pageUrl}#work`,
-    name: input.name,
+    headline: input.name,
     description: input.description,
     url: pageUrl,
     inLanguage: localeHtmlLang[input.locale],
-    author: { "@id": `${siteUrl}/#person` },
+    mainEntityOfPage: pageUrl,
+    author: {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: siteConfig.name,
+      url: getLocaleUrl(defaultLocale, siteUrl),
+    },
   };
 }
