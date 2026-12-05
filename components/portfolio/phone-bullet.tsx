@@ -36,11 +36,9 @@ function loadBullet(loader: GLTFLoader) {
 }
 
 export function PhoneBullet({
-  endReached,
   flightProgress,
   muzzle,
 }: {
-  endReached: MotionValue<boolean>;
   flightProgress: MotionValue<number>;
   muzzle: RefObject<Object3D | null>;
 }) {
@@ -107,7 +105,7 @@ export function PhoneBullet({
     const bullet = projectile.current;
     if (!bullet) return;
     const flightProgressValue = flightProgress.get();
-    if (!model || !endReached.get() || flightProgressValue >= 2) {
+    if (!model || flightProgressValue <= 0 || flightProgressValue >= 2) {
       bullet.visible = false;
       return;
     }
