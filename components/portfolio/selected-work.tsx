@@ -19,6 +19,7 @@ export function SelectedWork({ title, works, openProjectLabel, caseStudyLabel }:
           <li key={work.href} className="rounded-lg border border-border bg-card/70 hover:border-primary/60">
             <Link
               href={work.productHref ?? work.href}
+              prefetch={false}
               aria-label={`${work.productHref ? openProjectLabel : caseStudyLabel} · ${work.name}`}
               className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-lg px-3 py-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary min-[420px]:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:gap-x-4 sm:px-4"
             >
@@ -30,6 +31,7 @@ export function SelectedWork({ title, works, openProjectLabel, caseStudyLabel }:
               <div className="min-w-0">
                 <p className="text-xs text-muted-foreground">{work.company}</p>
                 <h3 className="mt-0.5 font-heading text-xl leading-tight font-semibold text-foreground group-hover:text-primary">{work.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{work.description}</p>
               </div>
               <dl className="col-start-2 row-start-2 min-w-0 min-[420px]:col-start-3 min-[420px]:row-start-1 min-[420px]:max-w-32 min-[420px]:text-right">
                 <dt className="text-xs text-muted-foreground">{work.result.label}</dt>
@@ -43,10 +45,11 @@ export function SelectedWork({ title, works, openProjectLabel, caseStudyLabel }:
               <div className="flex justify-end border-t border-border/65 px-3 sm:px-4">
                 <Link
                   href={work.href}
-                  aria-label={`${caseStudyLabel} · ${work.name}`}
+                  prefetch={false}
                   className="inline-flex min-h-9 items-center gap-1.5 rounded-sm text-xs font-medium text-muted-foreground hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   {caseStudyLabel}
+                  <span className="sr-only"> · {work.name}</span>
                   <ArrowRight aria-hidden className="size-3.5" />
                 </Link>
               </div>

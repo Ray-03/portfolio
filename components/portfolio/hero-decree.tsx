@@ -2,7 +2,7 @@
 
 import { useLayoutEffect } from "react";
 import { Mail } from "lucide-react";
-import { motion, type MotionValue, useAnimation } from "framer-motion";
+import { motion, useAnimation } from "framer-motion";
 import type { HomeContent } from "@/lib/portfolio/types";
 
 const contactIcons = {
@@ -41,8 +41,7 @@ export function HeroDecree({
   role,
   lead,
   links,
-  profileOpacity,
-}: HeroProfile & { profileOpacity: number | MotionValue<number> }) {
+}: HeroProfile) {
   const controls = useAnimation();
 
   useLayoutEffect(() => {
@@ -59,7 +58,7 @@ export function HeroDecree({
         animate={controls}
         className="relative z-10"
       >
-        <motion.div style={{ opacity: profileOpacity }}>
+        <div>
           <motion.h1
             variants={rise}
             className="font-heading text-6xl leading-[0.9] font-medium tracking-[0.03em] text-foreground sm:text-7xl lg:text-8xl"
@@ -76,7 +75,7 @@ export function HeroDecree({
           >
             {lead}
           </motion.p>
-        </motion.div>
+        </div>
         <motion.div
           variants={rise}
           className="mt-8 flex flex-wrap items-center gap-2"

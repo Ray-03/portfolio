@@ -16,8 +16,8 @@ function subscribeToWidth(notify: () => void) {
 }
 
 function networkOptions(light: boolean, compact: boolean): ISourceOptions {
-  const ink = light ? "#120F0D" : "#F4ECD8";
-  const line = light ? "#8C7853" : "#D4AF37";
+  const ink = light ? "#243D58" : "#D3E9FF";
+  const line = light ? "#537A9F" : "#8ABFED";
 
   return {
     fullScreen: { enable: false },
@@ -36,7 +36,7 @@ function networkOptions(light: boolean, compact: boolean): ISourceOptions {
       modes: {
         grab: {
           distance: 200,
-          links: { opacity: 0.22, color: line },
+          links: { opacity: 0.34, color: line },
         },
       },
     },
@@ -45,14 +45,14 @@ function networkOptions(light: boolean, compact: boolean): ISourceOptions {
         value: compact ? 50 : 150,
       },
       color: { value: ink },
-      opacity: { value: light ? 0.16 : 0.12 },
+      opacity: { value: light ? 0.2 : 0.18 },
       size: { value: { min: 1, max: 1.6 } },
       links: {
         enable: true,
         distance: 190,
         color: line,
-        opacity: light ? 0.14 : 0.1,
-        width: 0.5,
+        opacity: light ? 0.26 : 0.22,
+        width: 1,
       },
       move: {
         enable: true,
