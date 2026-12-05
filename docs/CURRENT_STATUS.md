@@ -1,4 +1,163 @@
-# Current status — 2026-12-03
+# Current status — 2026-12-05
+
+## Close the gap between certifications and testimonials
+
+- `phone-scroll.tsx` lets the desktop grid follow the height of the portfolio content and caps the parallax track within it. On mobile, the extra scroll distance starts earlier over the preceding content instead of extending the bottom of the phone section.
+- Chromium at 1920 × 911 measured the visible gap from the certification control to the testimonial divider at about 508 px before and 113 px after. The 80% showcase moved by only 4 scroll pixels at that size. Additional checks at 1440 × 900 and 390 × 844 showed the full showcase pose and the next section in normal flow. Expanding the certifications on desktop preserved the usual spacing. TypeScript and targeted ESLint passed. Visual review is pending.
+
+## Spider-Man showcase pose at 80% scroll
+
+- `phone-framing.ts` maps the first 80% of parallax to the phone turn and eases the final portion to a stop. `phone-rig.tsx` uses that mapping for the phone pose, character emergence, and camera framing. The showcase pose holds for the remaining 20%.
+- `phone-scroll.tsx` adds room to the desktop and mobile scroll tracks. The active turn takes 12% more document travel, and the peak rotation per scroll pixel is about 6% lower than before. Native browser wheel behavior remains in use.
+- Numeric checks confirmed full emergence and an identical phone transform from 80% through 100%. Chromium showed the approach, final pose, and matching poses on reverse scroll. TypeScript and targeted ESLint passed. Visual review is pending.
+
+## Native homepage scrolling restored
+
+- Removed `home-wheel-scroll.tsx` and its mount in `phone-scroll.tsx`. The browser handles wheel inputs throughout the homepage. Framer Motion reads the document position for the phone turn and intro parallax.
+- Chromium at 1280 × 800 verified 120 px and 850 px downward wheel inputs and an 850 px reversal. All events kept their browser defaults and the page made zero scripted scroll calls. The phone changed pose at the farther position and rendered an identical frame on return to the earlier position. TypeScript and targeted ESLint passed. Physical mouse feel remains for visual review.
+
+## Native scrolling for large wheel inputs
+
+- Reproduced the long scroll tail on the homepage. The previous handler queued successive wheel deltas and capped movement inside the phone turn at 8 CSS px per frame. An 850 px input was still being applied after 1.5 seconds in Chromium.
+- `home-wheel-scroll.tsx` delegates large inputs, bursts, fine deltas, scroll outside the phone turn, and Reduced Motion to the browser. It eases isolated notches inside the turn over 120 ms of wall time and applies pending same-direction distance once when handing off to native scrolling. The phone pose still reads the document’s scroll progress.
+- An 850 px input reached its destination in one native document update on the homepage. An isolated Chromium harness confirmed the full 600 px distance across a burst, a 123 ms single-notch ease, native reverse and outside scroll, fine inputs, nested overflow, and Reduced Motion. TypeScript and targeted ESLint passed. Physical mouse and GPU frame pacing remain for visual review.
+
+## Tower proportions during the phone turn
+
+- The 2.08-display-height fit gave the tower a long exterior silhouette while the phone was still tilted. `phone-empire-backdrop.ts` now uses 1.91 display heights and insets the exterior opening from the rounded corners. This keeps the spire inside the display through the angled approach and lets it cross the straight top edge later in the turn.
+- Chromium at 1440 × 900, 390 × 844, and 320 × 700 showed the spire inside the aperture near 60% scroll and joined to the straight bezel around 65% and at the final pose. Dense captures around the join showed no detached geometry. The foundation stayed covered, reverse scroll reproduced the same frame, and the GLB loaded once per viewport without runtime errors. TypeScript and targeted ESLint passed. Visual review is pending.
+
+## Larger Empire State Building emergence
+
+- `phone-empire-backdrop.ts` scales the upright tower from 1.8 to 2.08 display heights, an increase of 15.6%. More of the upper spire projects above the phone. The top-bezel join and foundation mask remain in use.
+- Chromium showed the enlarged tower across eight scroll poses at 1440 × 900, 390 × 844, and 320 × 700. The spire crossed the top bezel continuously, the side and lower bezel covered the tower at grazing angles, and the visible composition stayed within the canvas. Reverse scrolling reproduced the same frame. The GLB loaded once per viewport with no runtime errors. TypeScript and targeted ESLint passed. Visual review is pending.
+
+## Continuous tower emergence across the top bezel
+
+- Reproduced the spire interruption near 65% scroll. The tower’s exterior and screen projections aligned, but the phone’s top bezel occluded the tower between them because the exterior geometry was still behind the phone.
+- `phone-empire-backdrop.ts` extends the exterior mask slightly into the display and remaps the exterior depth along the same camera rays. This lets the spire render over the top bezel while preserving the tower’s projected proportions, static interior fit, and side and foundation masks. `phone-oob.tsx` retains screen render caching using the phone transform, eye, and character transform.
+- Chromium at 1440 × 900 and 390 × 844 verified 11 scroll poses, including near-side angles, and reproduced the same frame on reverse scroll. At the reported angle, the spire fills the five rows previously blocked by the bezel. The before-and-after desktop comparison showed changes confined to the spire seam at 65%, 79%, and 100% and identical pixels at the sampled edge-on pose. The GLB loaded once per viewport with no runtime errors. TypeScript and targeted ESLint passed. Visual review is pending.
+
+## Empire State Building side-view occlusion
+
+- Reproduced a strip of tower geometry outside the side and lower bezel at roughly 38% scroll. The exterior mask used one plane through the top edge, so at grazing angles it also admitted geometry beside the phone.
+- `phone-empire-backdrop.ts` now clips the exterior projection above the display’s top edge and between its endpoints. `phone-oob.tsx` applies that mask to the exterior pass and retains the foundation mask in both passes. The tower stays upright and the upper spire can still emerge above the top bezel.
+- Chromium at 1440 × 900 and 390 × 844 showed the corrected side view, intact front view, and matching forward and reverse poses. The backdrop GLB loaded once per viewport and the browser reported no runtime errors. TypeScript and targeted ESLint passed. Visual review is pending.
+
+## Static Empire State Building and hidden foundation
+
+- The tower previously inherited the phone’s rotation and scaled during its reveal. `phone-empire-backdrop.ts` now holds the tower upright at a fixed position, scale, and orientation in the scene. A horizontal clipping plane hides the foundation, and the volume above the top edge can still appear beyond the bezel.
+- `phone-oob.tsx` applies the foundation mask in both rendering passes and hides the tower when the back of the phone faces the viewer. `phone-framing.ts` accounts for the visible volume while retaining the phone’s responsive camera framing. The shared camera zoom can change the projected size of the stationary tower.
+- Geometry checks sampled 101 phone poses and confirmed the same tower world transform in all 62 poses with the screen facing the camera. The base was below the clipping plane at every visible pose. Chromium showed the hidden base at 1440 × 900 in dark mode and 390 × 844 in light mode. Reverse scroll reproduced the same pose, the GLB loaded once per viewport, and blocking it preserved Spider-Man and the sky gradient. TypeScript, targeted ESLint, and `git diff --check` passed. Next step is visual review of the composition.
+
+## Empire State Building emergence past the phone bezel
+
+- `phone-empire-backdrop.ts` fits the balanced GLB in phone coordinates and advances its upper section through the glass while scaling around the base. `phone-oob.tsx` applies the same clipping plane and depth passes to the tower and Spider-Man. `phone-framing.ts` and `phone-rig.tsx` include both exterior models in the camera bounds.
+- A geometry check found the entire building behind the glass at the start. At full reveal, the highest point was 20.4 mm above the aperture and the nearest tower geometry was 21.5 mm in front of the glass. Geometry in the bottom fifth of the display stayed at least 6.3 mm behind the glass.
+- Chromium showed the tower emerging in desktop and mobile scroll captures in development and production and reproduced the pose on reverse scroll. Blocking the backdrop GLB in development preserved Spider-Man and the sky gradient. The Webpack build with cached Google Fonts, TypeScript, targeted ESLint, and `git diff --check` passed. Visual approval is pending.
+
+## Closer Empire State Building view
+
+- `phone-empire-backdrop.ts` brings the backdrop camera 25% closer, lowers its eye, and adjusts its aim and yaw so the showcase shows the corner and adjoining facade. The spire remains inside the aperture while the close framing crops the base. The NanoRay GLB is still rendered with perspective as the phone rotates.
+- Chromium showed the close framing across five scroll positions at 1440 × 900 in dark mode and 390 × 844 in light mode. The balanced GLB loaded once for each run. The reverse captures matched the forward pose and no runtime errors were reported. TypeScript, targeted ESLint, and `git diff --check` passed. Visual approval is pending.
+
+## NanoRay Empire State Building backdrop
+
+- The local and production phone scenes now request `public/models/empire_state_building-opt-balanced.glb`. This NanoRay CC BY 4.0 export is 993,612 bytes with 153,460 triangles and uses the existing Meshopt and KTX2 loader. The previous private PeeJaa exports remain in `model-backups/`. The footer credits the active model, links its license, and identifies the optimization.
+- `phone-empire-backdrop.ts` calculates framing from the model bounds so the tower fills the display at its new scale. The public model loads with the existing lazy scene. The former development-only asset route was removed.
+- Chromium rendered the model on the local and production homepages at 1440 × 900 and 390 × 844. Each page requested the balanced GLB once. The tower stayed within the display and reverse scroll matched the forward pose. The Webpack build with cached Google Fonts, TypeScript, targeted ESLint, and `git diff --check` passed. The production traces excluded private model backups. Visual approval is pending.
+
+## Optimized Empire State Building GLB
+
+- `model-backups/optimized/empire-state-building-phone.glb` is 395,468 bytes with 20,393 triangles. The prior local backdrop was 1,979,732 bytes with 233,452 triangles. The derived model crops geometry outside the sampled phone views, reduces the remaining mesh, preserves the antenna detail, and projects the original surface colors onto a 512 × 512 KTX2 atlas. Meshopt compresses the indexed and quantized geometry. The original and prior exports stay in `model-backups/`.
+- The local backdrop route reads the optimized GLB through the phone's existing Meshopt and KTX2 loader. The Draco decoder endpoints and WebP backdrop loading were removed. The production homepage and a missing local model use the sky gradient. PeeJaa's credits appear with the local development backdrop. The source and its derivatives are outside `public` because of the model license.
+- Chromium displayed the optimized model on 1440 × 900 desktop and 390 × 844 mobile. Reverse scroll reproduced the same captured pose, and blocking the GLB left Spider-Man visible over the sky gradient. The GLB was requested once and the WebP and Draco decoder received no requests. The optimized tower and roof silhouette overlapped the previous model by 97.6% to 98.4% across three matched background views. The Webpack build with cached Google Fonts, TypeScript, targeted ESLint, and `git diff --check` passed. The production API returned 404 and its file trace excluded the private GLB. Visual approval is pending.
+
+## Clearer Empire State Building depth in the local preview
+
+- The Draco export has 233,452 triangles versus 242,586 in the original, a 3.8% reduction. The Y bounds are identical and the Z extent differs by 1.6%. The texture atlas is 512 × 512 versus 1024 × 1024. The saved geometry still has enough depth for the composition.
+- `phone-empire-backdrop.ts` uses a closer camera with a wider field of view, more yaw from the phone turn, and a small lateral offset. The facade receives directional and diffuse light as masonry. With the same camera distance for the phone and the original mesh's antenna and neighboring roof as reference points, the change in their projected separation from 66% to 100% scroll increased from 29% to 47% of the display width. The public version uses the static WebP.
+- Chromium before-and-after captures at 1440 × 900 and final captures at 390 × 844 showed the roof moving relative to the tower. Reverse scroll reproduced the same captured pose on both sizes. TypeScript, targeted ESLint, and `git diff --check` passed. User visual review is pending.
+
+## Live 3D Empire State Building preview
+
+- The local development homepage and phone preview load the selected Draco GLB from `model-backups/originals/`. `phone-empire-backdrop.ts` renders the building from its own camera, driven by the viewing angle of the phone. `phone-oob.tsx` composites that render behind Spider-Man inside the display aperture. The 3D model and bundled Three.js Draco decoders are served by the development-only `api/phone-backdrop` route for loopback hostnames. The public build uses the WebP to keep the Sketchfab Standard model file private.
+- Chromium verified the live building at 1440 × 900 and 390 × 844, including matching poses on reverse scroll and the WebP fallback with the GLB blocked. The local preview rendered at 0°, 30°, 60°, and 180°. The public production page requested the WebP and the GLB endpoint returned 404. TypeScript, targeted ESLint, `git diff --check`, and the Webpack production build with cached Google Fonts passed. Visual approval for the local composition is pending.
+
+## Empire State Building phone backdrop
+
+- The phone screen now uses a 512 × 1112 WebP rendered directly from `empire_state_building-opt-draco-low.glb` with Three.js. The chosen camera frames the tower and nearby roofs. Its background image is 25,526 bytes, compared with 1,979,732 bytes for the Draco source. The original file, selected source, and six intermediate exports are preserved under the ignored `model-backups/` directory. The credits link to PeeJaa's original model.
+- `phone-oob-character.tsx` picks the backdrop and `phone-oob.tsx` loads it into the screen pass, with the sky gradient available immediately and when the image is unavailable. The rendered backdrop keeps runtime GLB payload at 1,734,060 bytes and adds no Draco decoder request. Spider-Man and the phone still render as 3D models.
+- Chromium on the local production build verified the backdrop in light and dark desktop views at 1440 × 900 and light mobile at 390 × 844. Each normal run requested the image once, and the same-position scroll captures matched in both directions. The sky fallback rendered with the image blocked, and the source GLB URL returned 404. The standard Turbopack build was blocked by Google Fonts access. The Webpack production build passed with cached Google Fonts, along with TypeScript, targeted ESLint, and `git diff --check`. User visual review is pending.
+
+## Spider-Man arm clearance and linear reveal scale
+
+- In `phone-oob-character.tsx`, a small yaw, depth, and lateral adjustment keeps the left sleeve behind the bezel as the head and right arm emerge. The previous fit left a sliver of the sleeve over the side rail.
+- `phone-framing.ts` provides linear reveal progress from the front-facing angle to the end of the turn. `phone-oob.tsx` uses that progress to grow the character across the full reveal. Translation and phone roll still ease, while the previous scale held at its starting size until late in the turn.
+- Chromium rendered seven forward checkpoints and a reverse checkpoint on the production homepage at 1440 × 900, 390 × 844, and 320 × 900. The captures showed progressive growth and a clear side rail at the final pose. Forward and reverse captures at the same position matched on all three sizes. The production build, TypeScript, targeted ESLint, and `git diff --check` passed. User visual review is pending.
+
+## Bezel occlusion for Spider-Man's left side
+
+- `phone-oob-character.tsx` tilts the baked pose forward and seats it deeper toward the side of the display. At the end of the turn, the existing display aperture hides the left hand, hips, and left leg behind the bezel while the head and right arm emerge. The GLB and shared phone renderer required no changes.
+- Chromium rendered the production scroll at 1440 × 900, 390 × 844, and 320 × 900. The captures showed the requested occlusion at the end of the turn, no isolated knee outside the bezel, and matching poses at the same position on reverse scroll. No browser errors were reported. The production build, TypeScript, targeted ESLint, and `git diff --check` passed. User visual review is pending.
+
+## Spider-Man setback and left-hand clearance
+
+- The Spider-Man pose in `phone-oob-character.tsx` ends 9% of the display width deeper behind the glass. A lateral adjustment increased the projected minimum gap between the left hand and the edge of the display from 5.6% to 10.6% of the display width across the sampled turn.
+- Chromium rendered the production scroll at 1440 × 900, 1920 × 911, 390 × 844, and 320 × 900. The final captures showed the left hand inside the display with a visible gap from the bezel. Forward and reverse captures at the same scroll position matched. Production build, TypeScript, targeted ESLint, and `git diff --check` passed. User visual review is pending.
+
+## Partial Spider-Man emergence
+
+- The character fit now stops with the left hand and part of the hips behind the glass. A lateral shift keeps that hand visible through the display while the head and right arm project beyond the bezel.
+- Measurements of the optimized mesh at the final pose placed the left hand behind the glass and within the screen opening, the right hand in front, and hip geometry on both sides. Chromium rendered the transition at 1440 × 900, 390 × 844, and 320 × 900 and all seven development preview angles. Forward and reverse screenshots at the same scroll position matched on all three sizes. Production build, TypeScript, targeted ESLint, and `git diff --check` passed. User visual review is pending.
+
+## Previous full Spider-Man emergence
+
+- The old depth endpoint still left the farther hand behind the glass, where the display aperture cut off its projection. `phone-oob.tsx` fits the full pose inside the opening during transit and advances the character past the glass using its measured depth bounds. The character grows to showcase size after clearing the plane.
+- `phone-framing.ts` accounts for the character group's scale when projecting its exterior bounds. The screen render cache also tracks the group's scale through its transform.
+- Chromium showed both arms through the reveal at 1440 × 900, 390 × 844, and 320 × 900, and rendered all seven development preview angles. The forward and reverse captures at the same scroll position matched on all three sizes. Production build, TypeScript, targeted ESLint, and `git diff --check` passed. User visual review is pending.
+
+## Brighter Spider-Man lighting
+
+- `phone-rig.tsx` strengthens the forward fill from below. The Spider-Man adapter raises the linear base color on the display's cloned character materials so the dark source textures retain more visible detail in the crouched pose.
+- Chromium rendered the same end-of-turn pose in both themes at 1440 × 900 and 390 × 844. Matching desktop crops of the mask, chest, and leg measured 43% to 109% higher pixel luma than the previous render. Production build, TypeScript, targeted ESLint, and `git diff --check` passed. User visual review is pending.
+
+## Sky-blue palette and phone backdrop
+
+- `globals.css` uses pale sky blue in light mode and navy in dark mode. The particle network, borders, accent text, and phone glow follow the cooler palette.
+- The phone's offscreen display pass composites Spider-Man over a small generated sky gradient. The scene no longer loads Dust II. The glass mask, character fit, and scroll turn still use the existing geometry. The two active GLBs total 1,734,060 bytes before transfer compression.
+- Chromium screenshots at 1440 × 900 and 390 × 844 showed the page and emerged phone in both themes. The measured base text and control color pairs ranged from 6.80:1 to 16.18:1. Each run requested only the two active GLBs and two Basis files, with no runtime exceptions. Production build, TypeScript, application ESLint, and `git diff --check` passed. User visual review is pending.
+
+## Spider-Man Opt Low smartphone scene
+
+- The homepage and development preview load `spiderman-opt-low.glb`. The supplied GLB is 1,448,680 bytes and has two meshes with 42,028 triangles. The pose is baked into the meshes. The shared loader decodes its Meshopt and KTX2 data locally.
+- The character adapter defines the waist, feet, and orientation in the asset's coordinates. The shared scene fits the pose to the display, masks it at the glass, and frames the portion that emerges. The Dust II floor sits below the airborne pose and fills the display down to the lower bezel.
+- The live scene uses the existing phone turn and lazy-loading trigger. The CS2 rifle and cartridge sequence, its fade, and its dedicated scroll range were disconnected. The three active GLBs total 2,026,544 bytes before transfer compression. Credits and scene descriptions now name the model from the supplied asset metadata.
+- Chromium rendered all seven development preview angles and the production scroll at 1440 × 900, 390 × 844, and 320 × 900. Each successful run requested only the three active GLBs and the two Basis decoder files, once each. Reverse scroll and the blocked-model fallback were exercised. The production build, TypeScript, application ESLint, and `git diff --check` passed. User visual review is pending.
+
+## Ask AI limited to development
+
+- `lib/chat/limits.ts` requires a development build and an explicit `CHAT_ENABLED=true`. The homepage uses that gate to omit the terminal, and `POST /api/chat` returns 404 before reading the request body or calling the model when disabled. `.env.example` documents the default.
+- A local production build with `CHAT_ENABLED=true` returned 404 for the endpoint and omitted the terminal in all four locales. Chromium verified the Indonesian homepage with the 3D scene, four project cards, and footer. The development flag cases, production build, TypeScript, targeted ESLint, and `git diff --check` passed. The deployed site still needs the updated build.
+
+## More visible background links
+
+- The particle backdrop in `animus-backdrop.tsx` now draws 1 px links with higher opacity in both themes. Dots and hover links also have higher opacity, with the existing particle count and motion settings.
+- Chromium production screenshots at 1440 × 900 and 390 × 844 show the links in light and dark mode. The four runs reported no runtime exceptions. The production build, TypeScript, targeted ESLint, and `git diff --check` passed. User visual review is pending.
+
+## Automatic 3D loading
+
+- `phone-scroll.tsx` starts loading the scene once its section enters a 200 px viewport margin. The activation button and its four localized labels were removed. The turn and flight tracks reserve space before loading, and the animation follows scroll position after the scene mounts.
+- Chromium on the production build showed the model at the top of the 1440 × 900 desktop homepage without input. At 390 × 844, it made zero model or decoder requests at the top and loaded the scene after scrolling near it, with the same document height and scroll position before and after loading. All seven assets loaded once at each size. The turn, flight, reverse scroll, and blocked-model fallback passed.
+- TypeScript, targeted ESLint, the production build, and `git diff --check` passed. Physical-device performance and user visual review are pending.
+
+## Previous on-demand 3D and case-study SEO
+
+- This iteration replaced the homepage scene observer with a localized 3D button before automatic loading was restored. It introduced one scene status for loading and fallback and moved the Reduced Motion rule for intro translation to CSS.
+- `phone-rig.tsx` memoizes the cloned phone and its screen lookup. The shared character loader starts the character and prop requests together. Flight visibility and the profile fade read the same MotionValue. The existing pose, camera framing, and scroll choreography still run after activation.
+- Selected Work renders the existing localized summaries and project links in the initial HTML and defers case-study prefetch until navigation. The locale homepage supplies the profile schema, and work pages supply article schema and their own Open Graph and Twitter titles and descriptions. The locale proxy excludes the generated favicon URL, which previously redirected to a localized 404.
+- A cache-disabled Chromium production run at 1440 × 900 and 390 × 844 showed zero GLB or Basis requests before activation. The homepage transferred about 0.78 MB and 0.73 MB respectively in the initial test window. The five models and two decoder files each loaded once after activation and transferred 4.13 MB. Chromium rendered the turn and flight, restored the intro on reverse scroll, and kept the projects accessible when the phone asset request was blocked.
+- TypeScript, ESLint for the application source and proxy, the production build, and the Git whitespace check passed. Checked the raw HTML for all 20 localized pages, the sitemap, robots.txt, and the favicon. Canonical URLs were tested with a configured test domain. Deployed indexing, real-device performance, and user visual review are pending.
 
 ## Half-height phone zoom
 
