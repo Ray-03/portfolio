@@ -1,37 +1,47 @@
 "use client";
 
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import { useFBO } from "@react-three/drei";
-import { type RefObject, useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
-  type AnimationClip,
-  AnimationMixer,
   Box3,
-  Color,
+  DataTexture,
   Float32BufferAttribute,
   Group,
+  LinearFilter,
   type Light,
   type Material,
+  MathUtils,
   Matrix4,
   type Mesh,
   MeshBasicMaterial,
+  MeshStandardMaterial,
   type Object3D,
   PerspectiveCamera,
   Plane,
-  type SkinnedMesh,
-  type Skeleton,
+  SRGBColorSpace,
   type Texture,
   Vector3,
 } from "three";
-import { SkeletonUtils } from "three-stdlib";
-import { usePhoneModelLoader } from "./phone-model-loader";
-import { loadPhoneScreenMap, MAP_SCREEN_NEAR_MARGIN, MAP_SKY } from "./phone-screen-map";
+import type { PhoneSubjectFrame } from "./phone-framing";
 
 const MAIN_LAYER = 0;
 const SCREEN_LAYER = 1;
 const SCREEN_TEXTURE_WIDTH = 256;
-const SCREEN_BACKGROUND = new Color("#272126");
-const PHONE_UP = new Vector3(0, 1, 0);
+const APERTURE_WIDTH_FILL = 0.76;
+const APERTURE_HEIGHT_FILL = 0.86;
+const GLASS_CLEARANCE = 0.0015;
+const DEPTH_TRAVEL_END = 0.64;
+// Sky gradient stops from the bottom to the top of the display.
+const SCREEN_SKY = new DataTexture(new Uint8Array([
+  231, 245, 255, 255,
+  185, 220, 250, 255,
+  122, 181, 233, 255,
+]), 1, 3);
+SCREEN_SKY.colorSpace = SRGBColorSpace;
+SCREEN_SKY.minFilter = LinearFilter;
+SCREEN_SKY.magFilter = LinearFilter;
+SCREEN_SKY.needsUpdate = true;
 
 function mountScreenTexture(
   screen: Mesh,
@@ -62,59 +72,91 @@ function mountScreenTexture(
   };
 }
 
+function mountScreenModel(model: Object3D, clippingPlanes: Plane[], baseColorGain = 1) {
+  const originals = new Map<Mesh, { material: Mesh["material"]; layers: number }>();
+  const replacements = new Map<Material, Material>();
+  const exterior: Mesh[] = [];
+
+  function displayMaterial(source: Material) {
+    const existing = replacements.get(source);
+    if (existing) return existing;
+    const material = source.clone();
+    material.clippingPlanes = clippingPlanes;
+    if (material instanceof MeshStandardMaterial) {
+      material.color.multiplyScalar(baseColorGain);
+    }
+    replacements.set(source, material);
+    return material;
+  }
+
+  model.traverse((object) => {
+    const mesh = object as Mesh;
+    if (!mesh.isMesh) return;
+    const { material, layers } = mesh;
+    originals.set(mesh, { material, layers: layers.mask });
+    if (layers.isEnabled(MAIN_LAYER)) exterior.push(mesh);
+    layers.enable(SCREEN_LAYER);
+    mesh.material = Array.isArray(material)
+      ? material.map(displayMaterial)
+      : displayMaterial(material);
+  });
+
+  return {
+    exterior,
+    restore() {
+      for (const [mesh, { material, layers }] of originals) {
+        mesh.layers.mask = layers;
+        mesh.material = material;
+      }
+      for (const material of replacements.values()) material.dispose();
+    },
+  };
+}
+
 export type PhoneDisplayProps = {
   phone: Group;
   screen: Mesh;
   emergence: RefObject<number>;
+  subjectFrameRef: RefObject<PhoneSubjectFrame[]>;
 };
 
 export type PhoneOobFit = {
-  waistBone: string;
-  rotation: [number, number, number];
+  waistPosition: [number, number, number];
+  pitch: number;
   yaw: number;
   torsoToScreenHeight: number;
   waistAtScreenHeight: number;
-  waistDepthToScreenWidth: number;
-  retractedOffsetToScreenWidth: number;
-  footBones: readonly [string, string];
-  adjustPose: (character: Object3D) => void;
+  emergedDepthToScreenWidth: number;
+  emergedOffsetToScreenWidth: number;
 };
 
-function attachProp(character: Object3D, source: Object3D) {
-  const prop = SkeletonUtils.clone(source);
-  const hand = character.getObjectByName("weapon_hand_r_32");
-  const grip = prop.getObjectByName("weapon_hand_r_4");
-  if (!hand || !grip) throw new Error("Missing right-hand prop attachment node.");
-
-  // Put the prop's authored grip at the origin of the character's hand socket.
-  grip.updateWorldMatrix(true, false);
-  const mount = new Group();
-  mount.name = "PhoneWeaponProp";
-  const toGrip = grip.matrixWorld.clone().invert();
-  const right = new Vector3(1, 0, 0).transformDirection(toGrip);
-  // Match the prop's upright and forward axes to the posed hand socket.
-  mount.applyMatrix4(new Matrix4().makeRotationAxis(right, Math.PI).multiply(toGrip));
-
-  // Centre of the barrel opening, measured in this asset's grip space.
-  const muzzle = new Group();
-  muzzle.name = "PhoneMuzzle";
-  muzzle.position.set(4.54, 40.765, 0);
-  grip.add(muzzle);
-  mount.add(prop);
-  hand.add(mount);
-}
+export type PhoneSceneBackdrop = (display: Box3) => PhoneSubjectFrame & {
+  clippingPlanes: Plane[];
+  setScreenPass: (active: boolean) => void;
+  place: (phoneTransform: Matrix4, eye: Vector3, screenFacing: boolean) => void;
+};
 
 export function PhoneOob({
   phone,
   screen,
   emergence,
+  subjectFrameRef,
   subject,
-  prop,
-  pose,
   fit,
-}: PhoneDisplayProps & { subject: Object3D; prop: Object3D; pose: AnimationClip; fit: PhoneOobFit }) {
+  loadSceneBackdrop,
+  baseColorGain = 1,
+}: PhoneDisplayProps & {
+  subject: Object3D;
+  fit: PhoneOobFit;
+  loadSceneBackdrop?: () => Promise<PhoneSceneBackdrop>;
+  baseColorGain?: number;
+}) {
   const roomRef = useRef<Group>(null);
-  const { model, groundContacts, retraction, screenToParent, screenBounds, screenSize, localPlane, worldPlane } = useMemo(() => {
+  const [fitBackdrop, setFitBackdrop] = useState<PhoneSceneBackdrop | null>(null);
+  const {
+    model, subjectBounds, entryScale, startDepth, endDepth, endOffsetX, screenCenter,
+    screenToParent, screenBounds, screenSize, localPlane, worldPlane,
+  } = useMemo(() => {
     // Measure the flat display in the coordinate system shared by both models.
     screen.updateWorldMatrix(true, false);
     const screenToParent = phone.matrixWorld.clone().invert();
@@ -127,59 +169,61 @@ export function PhoneOob({
       screenBounds.expandByPoint(vertex);
     }
     const screenSize = screenBounds.getSize(new Vector3());
-
-    const character = SkeletonUtils.clone(subject);
-    const mixer = new AnimationMixer(character);
-    mixer.clipAction(pose).play();
-    mixer.update(0);
+    const screenCenter = screenBounds.getCenter(new Vector3());
 
     const fitted = new Group();
-    fitted.rotation.set(...fit.rotation);
-    fitted.add(character);
+    fitted.name = "PhoneOobSubject";
+    fitted.rotation.set(fit.pitch, fit.yaw, 0, "YXZ");
+    fitted.add(subject.clone(true));
     fitted.updateMatrixWorld(true);
-    fit.adjustPose(character);
-    // Turn around the phone's up axis after applying the pose's boot corrections.
-    fitted.rotateOnWorldAxis(PHONE_UP, fit.yaw);
-    fitted.updateMatrixWorld(true);
-
-    const waist = character.getObjectByName(fit.waistBone);
-    if (!waist) {
-      throw new Error(`Character waist node "${fit.waistBone}" is missing.`);
-    }
-    const anchor = waist.getWorldPosition(new Vector3());
+    const anchor = fitted.localToWorld(new Vector3(...fit.waistPosition));
     const characterBounds = new Box3().setFromObject(fitted, true);
     const torsoHeight = characterBounds.max.y - anchor.y;
     anchor.x = (characterBounds.min.x + characterBounds.max.x) / 2;
     const scale = (screenSize.y * fit.torsoToScreenHeight) / torsoHeight;
     fitted.scale.setScalar(scale);
     fitted.position.set(
-      (screenBounds.min.x + screenBounds.max.x) / 2,
+      screenCenter.x,
       screenBounds.min.y + screenSize.y * fit.waistAtScreenHeight,
-      -screenSize.x * fit.waistDepthToScreenWidth,
+      0,
     );
     fitted.position.addScaledVector(anchor, -scale);
     fitted.updateMatrixWorld(true);
 
-    const [leftFoot, rightFoot] = fit.footBones.map((name) => character.getObjectByName(name));
-    if (!leftFoot || !rightFoot) throw new Error("Character foot anchors are missing.");
-    const floorY = characterBounds.min.y * scale + fitted.position.y;
-    const groundContacts = [
-      leftFoot.getWorldPosition(new Vector3()).setY(floorY),
-      rightFoot.getWorldPosition(new Vector3()).setY(floorY),
-    ] as const;
-
-    attachProp(character, prop);
-    const model = new Group();
-    model.name = "PhoneOobSubject";
-    model.add(fitted);
-    model.updateMatrixWorld(true);
-    const retraction = Math.max(0, new Box3().setFromObject(model, true).max.z) + 0.0005;
+    const subjectBounds = characterBounds;
+    subjectBounds.min.multiplyScalar(scale);
+    subjectBounds.max.multiplyScalar(scale);
+    subjectBounds.translate(fitted.position);
+    const subjectSize = subjectBounds.getSize(new Vector3());
+    const entryScale = Math.min(
+      1,
+      (screenSize.x * APERTURE_WIDTH_FILL) / subjectSize.x,
+      (screenSize.y * APERTURE_HEIGHT_FILL) / subjectSize.y,
+    );
+    const startDepth = -subjectBounds.max.z - GLASS_CLEARANCE;
+    const endDepth = screenSize.x * fit.emergedDepthToScreenWidth;
+    const endOffsetX = screenSize.x * fit.emergedOffsetToScreenWidth;
 
     // The physical screen faces +Z. Clipping at its surface and keeping depth
     // testing lets the opaque display and case hide the volume from behind.
     const localPlane = new Plane(new Vector3(0, 0, 1), -screenBounds.max.z);
-    return { model, groundContacts, retraction, screenToParent, screenBounds, screenSize, localPlane, worldPlane: localPlane.clone() };
-  }, [fit, phone, pose, prop, screen, subject]);
+    return {
+      model: fitted, subjectBounds, entryScale, startDepth, endDepth, endOffsetX, screenCenter,
+      screenToParent, screenBounds, screenSize, localPlane, worldPlane: localPlane.clone(),
+    };
+  }, [fit, phone, screen, subject]);
+  const backdrop = useMemo(() => fitBackdrop?.(screenBounds), [fitBackdrop, screenBounds]);
+
+  useLayoutEffect(() => {
+    const room = roomRef.current;
+    if (!room) return;
+    const subjects = [{ room, bounds: subjectBounds, clipPlane: worldPlane }];
+    if (backdrop) subjects.push(backdrop);
+    subjectFrameRef.current = subjects;
+    return () => {
+      subjectFrameRef.current = [];
+    };
+  }, [backdrop, subjectBounds, subjectFrameRef, worldPlane]);
 
   const screenTexture = useFBO(
     SCREEN_TEXTURE_WIDTH,
@@ -187,42 +231,36 @@ export function PhoneOob({
   );
   const screenCameraRef = useRef<PerspectiveCamera>(null);
   const exteriorMeshes = useRef<Mesh[]>([]);
-  const mapRef = useRef<Group>(null);
-  const invalidate = useThree((state) => state.invalidate);
-  const loader = usePhoneModelLoader();
   const { localEye, parentPosition, parentScale } = useMemo(() => ({
     localEye: new Vector3(),
     parentPosition: new Vector3(),
     parentScale: new Vector3(),
   }), []);
-  const screenFrame = useMemo(() => ({
+  const screenFrame = useRef({
     transform: new Matrix4(),
     eye: new Vector3(),
-    roomPosition: new Vector3(),
-    backdrop: null as Color | null,
-  }), []);
+    roomTransform: new Matrix4(),
+    valid: false,
+  });
 
   useLayoutEffect(() => {
-    screenFrame.backdrop = null;
+    screenFrame.current.valid = false;
   });
 
   useEffect(() => {
-    const room = roomRef.current;
-    if (!room) return;
+    if (!loadSceneBackdrop) return;
+
     let active = true;
-    void loadPhoneScreenMap(loader, groundContacts, screenSize.x, SCREEN_LAYER).then((map) => {
-      if (!active || !map) return;
-      room.add(map);
-      mapRef.current = map;
-      invalidate();
+    void loadSceneBackdrop().then((fitModel) => {
+      if (active) setFitBackdrop(() => fitModel);
+    }, () => {
+      // A missing or unreadable backdrop leaves the sky gradient visible.
     });
 
     return () => {
       active = false;
-      mapRef.current?.removeFromParent();
-      mapRef.current = null;
     };
-  }, [groundContacts, invalidate, loader, screenSize.x]);
+  }, [loadSceneBackdrop]);
 
   useLayoutEffect(() => {
     const screenCamera = new PerspectiveCamera();
@@ -238,46 +276,19 @@ export function PhoneOob({
   }, [screen, screenBounds, screenSize, screenTexture, screenToParent]);
 
   useLayoutEffect(() => {
-    const originals = new Map<Mesh, Mesh["material"]>();
-    const replacements = new Map<Material, Material>();
-    const skeletons = new Set<Skeleton>();
-    const exterior: Mesh[] = [];
-
-    function withClipping(source: Material) {
-      const existing = replacements.get(source);
-      if (existing) return existing;
-      const material = source.clone();
-      material.clippingPlanes = [worldPlane];
-      replacements.set(source, material);
-      return material;
-    }
-
-    model.traverse((object) => {
-      const mesh = object as Mesh;
-      if (!mesh.isMesh) return;
-      if (mesh.layers.isEnabled(MAIN_LAYER)) exterior.push(mesh);
-      mesh.layers.enable(SCREEN_LAYER);
-      const { material } = mesh;
-      originals.set(mesh, material);
-      mesh.material = Array.isArray(material)
-        ? material.map(withClipping)
-        : withClipping(material);
-      const skinned = mesh as SkinnedMesh;
-      if (skinned.isSkinnedMesh) skeletons.add(skinned.skeleton);
-    });
-    exteriorMeshes.current = exterior;
-
+    const character = mountScreenModel(model, [worldPlane], baseColorGain);
+    exteriorMeshes.current = character.exterior;
     return () => {
-      for (const mesh of exterior) mesh.layers.enable(MAIN_LAYER);
       exteriorMeshes.current = [];
-      for (const [mesh, material] of originals) {
-        mesh.layers.disable(SCREEN_LAYER);
-        mesh.material = material;
-      }
-      for (const material of replacements.values()) material.dispose();
-      for (const skeleton of skeletons) skeleton.dispose();
+      character.restore();
     };
-  }, [model, worldPlane]);
+  }, [baseColorGain, model, worldPlane]);
+
+  useLayoutEffect(() => {
+    if (!backdrop) return;
+    const building = mountScreenModel(backdrop.room, backdrop.clippingPlanes);
+    return building.restore;
+  }, [backdrop]);
 
   useFrame(({ camera, gl, scene }) => {
     const room = roomRef.current;
@@ -285,16 +296,25 @@ export function PhoneOob({
     const screenCamera = screenCameraRef.current;
     if (!room || !parent || !screenCamera) return;
 
-    // Guide the posed character and courtyard together through the display opening.
-    const withdrawn = 1 - emergence.current;
-    room.position.x = withdrawn * screenSize.x * fit.retractedOffsetToScreenWidth;
-    room.position.z = screenBounds.max.z - withdrawn * retraction;
+    // Grow linearly through the reveal while easing the approach to the glass.
+    const progress = emergence.current;
+    const easedProgress = MathUtils.smoothstep(progress, 0, 1);
+    const depthProgress = Math.min(1, easedProgress / DEPTH_TRAVEL_END);
+    const travel = 1 - (1 - depthProgress) ** 2;
+    const scale = MathUtils.lerp(entryScale, 1, progress);
+    const depth = MathUtils.lerp(startDepth, endDepth, travel);
+    room.scale.setScalar(scale);
+    room.position.set(
+      screenCenter.x * (1 - scale) + endOffsetX * easedProgress,
+      screenCenter.y * (1 - scale),
+      screenBounds.max.z + depth * scale,
+    );
+    room.updateMatrix();
     // A fully retracted subject can appear on the display without a second draw in the main view.
     for (const mesh of exteriorMeshes.current) {
-      if (emergence.current > 0) mesh.layers.enable(MAIN_LAYER);
+      if (progress > 0) mesh.layers.enable(MAIN_LAYER);
       else mesh.layers.disable(MAIN_LAYER);
     }
-
     parent.updateWorldMatrix(true, false);
     worldPlane.copy(localPlane).applyMatrix4(parent.matrixWorld);
 
@@ -302,26 +322,24 @@ export function PhoneOob({
     // an off-axis frustum so the 2D image meets the 3D geometry at the glass.
     camera.getWorldPosition(screenCamera.position);
     parent.worldToLocal(localEye.copy(screenCamera.position));
-    const backdrop = mapRef.current ? MAP_SKY : SCREEN_BACKGROUND;
+    const glassDistance = localEye.z - screenBounds.max.z;
+    backdrop?.place(parent.matrixWorld, screenCamera.position, glassDistance > 0);
+    const previousFrame = screenFrame.current;
     if (
-      screenFrame.backdrop === backdrop && screenFrame.roomPosition.equals(room.position) &&
-      screenFrame.eye.equals(localEye) && screenFrame.transform.equals(parent.matrixWorld)
+      previousFrame.valid && previousFrame.roomTransform.equals(room.matrix) &&
+      previousFrame.eye.equals(localEye) && previousFrame.transform.equals(parent.matrixWorld)
     ) return;
 
     parent.matrixWorld.decompose(parentPosition, screenCamera.quaternion, parentScale);
-    const near = (localEye.z - screenBounds.max.z) * parentScale.z;
+    const near = glassDistance * parentScale.z;
     if (near <= 0.0001) return;
-    // Keep the courtyard floor visible at the lower edge during tilt. The
-    // character and its prop still clip at the physical glass plane.
-    const nearMargin = mapRef.current ? MAP_SCREEN_NEAR_MARGIN * parentScale.z : 0;
-    screenCamera.near = Math.max(near / 2, near - nearMargin);
+    screenCamera.near = near;
     screenCamera.far = near + 4;
-    const apertureScale = screenCamera.near / near;
     screenCamera.projectionMatrix.makePerspective(
-      (screenBounds.min.x - localEye.x) * parentScale.x * apertureScale,
-      (screenBounds.max.x - localEye.x) * parentScale.x * apertureScale,
-      (screenBounds.max.y - localEye.y) * parentScale.y * apertureScale,
-      (screenBounds.min.y - localEye.y) * parentScale.y * apertureScale,
+      (screenBounds.min.x - localEye.x) * parentScale.x,
+      (screenBounds.max.x - localEye.x) * parentScale.x,
+      (screenBounds.max.y - localEye.y) * parentScale.y,
+      (screenBounds.min.y - localEye.y) * parentScale.y,
       screenCamera.near,
       screenCamera.far,
     );
@@ -337,26 +355,31 @@ export function PhoneOob({
     });
     const target = gl.getRenderTarget();
     const background = scene.background;
+    worldPlane.negate();
+    backdrop?.setScreenPass(true);
     try {
-      scene.background = backdrop;
-      worldPlane.negate();
       gl.setRenderTarget(screenTexture);
+      scene.background = SCREEN_SKY;
       gl.render(scene, screenCamera);
-      screenFrame.transform.copy(parent.matrixWorld);
-      screenFrame.eye.copy(localEye);
-      screenFrame.roomPosition.copy(room.position);
-      screenFrame.backdrop = backdrop;
+      previousFrame.transform.copy(parent.matrixWorld);
+      previousFrame.eye.copy(localEye);
+      previousFrame.roomTransform.copy(room.matrix);
+      previousFrame.valid = true;
     } finally {
       gl.setRenderTarget(target);
       worldPlane.negate();
+      backdrop?.setScreenPass(false);
       scene.background = background;
       for (const light of lights) light.layers.disable(SCREEN_LAYER);
     }
   }, -0.5);
 
   return (
-    <group ref={roomRef} name="PhoneScreenRoom">
-      <primitive object={model} />
-    </group>
+    <>
+      <group ref={roomRef} name="PhoneScreenRoom">
+        <primitive object={model} />
+      </group>
+      {backdrop && <primitive object={backdrop.room} />}
+    </>
   );
 }
