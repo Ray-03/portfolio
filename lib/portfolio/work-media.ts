@@ -26,8 +26,9 @@ const gallery: Partial<Record<WorkSlug, { preview?: MediaAsset; article: MediaAs
     article: [{ ...portfolioStill, copy: "portfolio3d" }],
   },
   "wedding-rsvp": {
+    preview: { src: "/work-media/wedding-hero.webp", width: 800, height: 1000, copy: "weddingHero" },
     article: [
-      { src: "/work-media/wedding-hero.webp", width: 800, height: 1000, copy: "weddingHero", section: "proof" },
+      { src: "/work-media/wedding-couple.webp", width: 800, height: 1000, copy: "weddingCouple", section: "proof" },
       { src: "/work-media/wedding-couple.webp", width: 800, height: 1000, copy: "weddingCouple", section: "proof" },
       { src: "/work-media/wedding-gallery-1.webp", width: 400, height: 400, copy: "weddingGallery1", section: "proof" },
       { src: "/work-media/wedding-gallery-2.webp", width: 400, height: 400, copy: "weddingGallery2", section: "proof" },
