@@ -25,6 +25,21 @@ const gallery: Partial<Record<WorkSlug, { preview?: MediaAsset; article: MediaAs
   "portfolio-3d": {
     article: [{ ...portfolioStill, copy: "portfolio3d" }],
   },
+  "wedding-rsvp": {
+    article: [
+      { src: "/work-media/wedding-hero.webp", width: 800, height: 1000, copy: "weddingHero" },
+      { src: "/work-media/wedding-couple.webp", width: 800, height: 1000, copy: "weddingCouple" },
+      { src: "/work-media/wedding-gallery-1.webp", width: 400, height: 400, copy: "weddingGallery1" },
+      { src: "/work-media/wedding-gallery-2.webp", width: 400, height: 400, copy: "weddingGallery2" },
+      { src: "/work-media/wedding-gallery-3.webp", width: 400, height: 400, copy: "weddingGallery3" },
+      { src: "/work-media/wedding-gallery-4.webp", width: 400, height: 400, copy: "weddingGallery4" },
+      { src: "/work-media/wedding-gallery-5.webp", width: 400, height: 400, copy: "weddingGallery5" },
+      { src: "/work-media/wedding-gallery-6.webp", width: 400, height: 400, copy: "weddingGallery6" },
+      { src: "/work-media/wedding-countdown.webp", width: 400, height: 400, copy: "weddingCountdown" },
+      { src: "/work-media/wedding-location.webp", width: 400, height: 400, copy: "weddingLocation" },
+      { src: "/work-media/wedding-guestbook.webp", width: 400, height: 400, copy: "weddingGuestbook" },
+    ],
+  },
 };
 
 function localizeMedia(dict: Dictionary, asset: MediaAsset): WorkMedia {

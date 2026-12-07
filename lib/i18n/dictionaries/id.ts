@@ -365,6 +365,50 @@ export const id: Dictionary = {
         alt: "Spider-Man keluar dari HP 3D yang miring dengan Empire State Building terlihat di layar.",
         caption: "Adegan desktop direkam di Chromium menjelang akhir rotasi yang mengikuti scroll.",
       },
+      weddingHero: {
+        alt: "Undangan pernikahan dengan bosque bunga mawar pink dan cincin pernikahan, bertuliskan 'She said yes.'",
+        caption: "Love Story — Bab The Promise dari undangan pernikahan digital.",
+      },
+      weddingCouple: {
+        alt: "Bagian The Couple yang memperlihatkan pria John Doe dan wanita Jane Doe dengan potret individu masing-masing.",
+        caption: "Memperkenalkan pasangan dengan foto dan perkenalan keluarga.",
+      },
+      weddingGallery1: {
+        alt: "Foto prenuptial bosque bunga pengantin yang dipegang oleh dua tangan.",
+        caption: "Galeri prenuptial — detail bosque bunga pengantin.",
+      },
+      weddingGallery2: {
+        alt: "Foto prenuptial pasangan berpelukan di pantai kerikil.",
+        caption: "Galeri prenuptial — pasangan di tepi laut.",
+      },
+      weddingGallery3: {
+        alt: "Close-up foto prenuptial pasangan sedang pegang tangan.",
+        caption: "Galeri prenuptial — pegang tangan.",
+      },
+      weddingGallery4: {
+        alt: "Foto prenuptial pasangan berjalan di bawah puing confetti dengan pengacara pernikahan.",
+        caption: "Galeri prenuptial — perayaan confetti.",
+      },
+      weddingGallery5: {
+        alt: "Foto prenuptial petugas berjalan bersama pengantin wanita.",
+        caption: "Galeri prenuptial — arak-arakan.",
+      },
+      weddingGallery6: {
+        alt: "Foto prenuptial pasangan di bawah veil dengan latar belakang bangunan.",
+        caption: "Galeri prenuptial — potret veil.",
+      },
+      weddingCountdown: {
+        alt: "Peta hitung mundur yang menampilkan hari, jam, menit, dan detik hingga pernikahan.",
+        caption: "The Celebration — menghitung mundur hari besar.",
+      },
+      weddingLocation: {
+        alt: "Layar lokasi acara dengan live streaming dan detail resepsi di Ayana Bali.",
+        caption: "Lokasi Acara — live streaming dan lokasi upacara.",
+      },
+      weddingGuestbook: {
+        alt: "Buku tamu digital dengan nama, pesan, dan opsi konfirmasi kehadiran RSVP.",
+        caption: "Buku Tamu — konfirmasi kehadiran dan formulir pesan RSVP.",
+      },
     },
     selectedWork: "Karya pilihan",
     stackLabel: "Stack:",

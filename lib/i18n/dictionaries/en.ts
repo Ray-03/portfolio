@@ -363,6 +363,50 @@ export const en = {
         alt: "Spider-Man emerges from a tilted 3D phone with the Empire State Building visible through the display.",
         caption: "Desktop showcase captured in Chromium near the end of the scroll-driven turn.",
       },
+      weddingHero: {
+        alt: "Wedding invitation hero with a pink bouquet and wedding rings, captioned 'She said yes.'",
+        caption: "Love Story — The Promise chapter of the digital wedding invitation.",
+      },
+      weddingCouple: {
+        alt: "The Couple section showing groom John Doe and bride Jane Doe with their individual portraits.",
+        caption: "Introducing the couple with photos and family introductions.",
+      },
+      weddingGallery1: {
+        alt: "Pre-wedding photo of a bridal bouquet held by two hands.",
+        caption: "Pre-wedding gallery — bridal bouquet detail.",
+      },
+      weddingGallery2: {
+        alt: "Pre-wedding photo of the couple embracing on a pebble beach.",
+        caption: "Pre-wedding gallery — couple by the sea.",
+      },
+      weddingGallery3: {
+        alt: "Pre-wedding close-up of the couple holding hands.",
+        caption: "Pre-wedding gallery — holding hands.",
+      },
+      weddingGallery4: {
+        alt: "Pre-wedding photo of the couple walking under confetti with bridesmaids.",
+        caption: "Pre-wedding gallery — confetti celebration.",
+      },
+      weddingGallery5: {
+        alt: "Pre-wedding photo of a uniformed officer walking with the bride.",
+        caption: "Pre-wedding gallery — procession.",
+      },
+      weddingGallery6: {
+        alt: "Pre-wedding photo of the couple under a veil with a building background.",
+        caption: "Pre-wedding gallery — veil portrait.",
+      },
+      weddingCountdown: {
+        alt: "Countdown timer showing days, hours, minutes, and seconds until the wedding.",
+        caption: "The Celebration — counting down to the big day.",
+      },
+      weddingLocation: {
+        alt: "Event location screen with live stream and reception details at Ayana Bali.",
+        caption: "Event Location — live stream and ceremony venue.",
+      },
+      weddingGuestbook: {
+        alt: "Digital guest book with name, message, and RSVP attendance options.",
+        caption: "Guest Book — RSVP confirmation and message form.",
+      },
     },
     selectedWork: "Selected work",
     stackLabel: "Stack:",

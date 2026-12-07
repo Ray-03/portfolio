@@ -365,6 +365,50 @@ export const de: Dictionary = {
         alt: "Spider-Man kommt aus einem geneigten 3D-Smartphone hervor. Im Display ist das Empire State Building sichtbar.",
         caption: "Desktop-Ansicht in Chromium gegen Ende der scrollgesteuerten Drehung.",
       },
+      weddingHero: {
+        alt: "Hochzeitseinladung mit rosa Blumenstrauß und Eheringen, beschriftet mit 'She said yes.'",
+        caption: "Love Story — Das Kapitel The Promise der digitalen Hochzeitseinladung.",
+      },
+      weddingCouple: {
+        alt: "Der Bereich The Couple zeigt Bräutigam John Doe und Braut Jane Doe mit ihren Einzelporträts.",
+        caption: "Das Paar wird mit Fotos und Familienvorstellungen vorgestellt.",
+      },
+      weddingGallery1: {
+        alt: "Hochzeitsfoto: Ein Brautstrauß, gehalten von zwei Händen.",
+        caption: "Hochzeitsgalerie — Detail des Brautstraußes.",
+      },
+      weddingGallery2: {
+        alt: "Hochzeitsfoto: Das Paar umarmt sich auf einem Kieselstrand.",
+        caption: "Hochzeitsgalerie — Paar am Meer.",
+      },
+      weddingGallery3: {
+        alt: "Hochzeitsfoto: Nahaufnahme des Händchenhaltens des Paares.",
+        caption: "Hochzeitsgalerie — Händchenhalten.",
+      },
+      weddingGallery4: {
+        alt: "Hochzeitsfoto: Das Paar läuft unter Konfetti mit Brautjungfern.",
+        caption: "Hochzeitsgalerie — Konfettifeier.",
+      },
+      weddingGallery5: {
+        alt: "Hochzeitsfoto: Ein uniformierter Beamter begleitet die Braut.",
+        caption: "Hochzeitsgalerie — Hochzeitszug.",
+      },
+      weddingGallery6: {
+        alt: "Hochzeitsfoto: Das Paar unter einem Schleier mit Gebäude im Hintergrund.",
+        caption: "Hochzeitsgalerie — Schleierporträt.",
+      },
+      weddingCountdown: {
+        alt: "Countdown-Timer zeigt Tage, Stunden, Minuten und Sekunden bis zur Hochzeit.",
+        caption: "The Celebration — Countdown zum großen Tag.",
+      },
+      weddingLocation: {
+        alt: "Event-Ort-Bildschirm mit Livestream und Empfangsdetails von Ayana Bali.",
+        caption: "Event-Ort — Livestream und Zeremonieort.",
+      },
+      weddingGuestbook: {
+        alt: "Digitales Gästebuch mit Name, Nachricht und RSVP-Teilnahmeoptionen.",
+        caption: "Gästebuch — RSVP-Bestätigung und Nachrichtenformular.",
+      },
     },
     selectedWork: "Ausgewählte Projekte",
     stackLabel: "Stack:",

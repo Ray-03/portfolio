@@ -360,6 +360,50 @@ export const zh: Dictionary = {
         alt: "蜘蛛侠从倾斜的 3D 手机中跃出，屏幕里可见帝国大厦。",
         caption: "在 Chromium 中截取的桌面场景，接近滚动驱动旋转的尾段。",
       },
+      weddingHero: {
+        alt: "婚礼邀请首页，画面呈现粉色花束和结婚戒指，配文 'She said yes.'",
+        caption: "Love Story — 数字婚礼邀请中的 The Promise 章节。",
+      },
+      weddingCouple: {
+        alt: "新人介绍页面，展示新郎 John Doe 和新娘 Jane Doe 的个人肖像照。",
+        caption: "通过照片和家庭介绍呈现新人。",
+      },
+      weddingGallery1: {
+        alt: "婚前写真：两只手捧着婚捧花的特写。",
+        caption: "婚前写真 — 婚捧花特写。",
+      },
+      weddingGallery2: {
+        alt: "婚前写真：新人在鹅卵石海滩拥抱。",
+        caption: "婚前写真 — 海边新人。",
+      },
+      weddingGallery3: {
+        alt: "婚前写真：新人手牵手的特写。",
+        caption: "婚前写真 — 手牵手。",
+      },
+      weddingGallery4: {
+        alt: "婚前写真：新人在伴娘簇拥下走过撒有彩纸的道路。",
+        caption: "婚前写真 — 彩纸庆典。",
+      },
+      weddingGallery5: {
+        alt: "婚前写真：一名制服军官陪新娘步行。",
+        caption: "婚前写真 — 婚礼队列。",
+      },
+      weddingGallery6: {
+        alt: "婚前写真：新人在面纱下，背景是建筑物。",
+        caption: "婚前写真 — 面纱人像。",
+      },
+      weddingCountdown: {
+        alt: "倒计时器显示距离婚礼的天数、小时、分钟和秒数。",
+        caption: "The Celebration — 倒计时至大日。",
+      },
+      weddingLocation: {
+        alt: "活动地点页面，显示直播和位于 Ayana Bali 的接待细节。",
+        caption: "活动地点 — 直播和仪式场地。",
+      },
+      weddingGuestbook: {
+        alt: "数字留言簿，包含姓名、留言和 RSVP 出席确认选项。",
+        caption: "留言簿 — RSVP 确认和留言表单。",
+      },
     },
     selectedWork: "精选作品",
     stackLabel: "技术栈：",
