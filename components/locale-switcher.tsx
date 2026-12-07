@@ -41,7 +41,7 @@ export function SegmentedControl<T extends string>({
             type="button"
             aria-current={active ? "true" : undefined}
             className={[
-              "px-1 py-1 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors",
+              "px-1 py-1 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors cursor-pointer",
               active
                 ? "text-primary"
                 : "text-muted-foreground hover:text-foreground",
