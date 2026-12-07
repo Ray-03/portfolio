@@ -8,6 +8,7 @@ import {
 } from "next/font/google";
 import { notFound } from "next/navigation";
 import { I18nProvider } from "@/components/i18n/i18n-provider";
+import { SiteHeader } from "@/components/portfolio/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import {
   hasLocale,
@@ -139,8 +140,11 @@ export default async function LangLayout({
             >
               {dict.a11y.skipToContent}
             </a>
-            <div id="main-content" tabIndex={-1} className="outline-none">
-              {children}
+            <div className="relative flex min-h-svh flex-col [--site-gutter:1.25rem] sm:[--site-gutter:2rem] xl:[--site-gutter:3rem] 2xl:[--site-gutter:4rem]">
+              <SiteHeader locale={locale} />
+              <div id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+                {children}
+              </div>
             </div>
           </I18nProvider>
         </ThemeProvider>

@@ -1,14 +1,14 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useI18n } from "@/components/i18n/i18n-provider";
+import { switchLocale } from "@/components/i18n/locale-transition";
 import {
   localeHtmlLang,
   localeLabels,
   localeNames,
   locales,
-  replaceLocalePath,
   type Locale,
 } from "@/lib/i18n/config";
 
@@ -59,8 +59,7 @@ export function SegmentedControl<T extends string>({
 }
 
 export function LocaleSwitcher() {
-  const { locale, dict, setLocale } = useI18n();
-  const pathname = usePathname() || `/${locale}`;
+  const { locale, dict } = useI18n();
   const router = useRouter();
 
   return (
@@ -76,10 +75,7 @@ export function LocaleSwitcher() {
         </span>
       )}
       ariaLabel={dict.a11y.language}
-      onChange={(item) => {
-        setLocale(item);
-        router.replace(replaceLocalePath(pathname, item));
-      }}
+      onChange={(item) => switchLocale(item, (href) => router.replace(href, { scroll: false }))}
     />
   );
 }
