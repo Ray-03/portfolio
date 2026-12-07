@@ -15,6 +15,7 @@ import {
   type PhoneViewport,
 } from "./phone-framing";
 import { usePhoneModelLoader } from "./phone-model-loader";
+import { PHONE_LIGHT_LAYERS } from "./phone-oob";
 import { PhoneCharacter } from "./phone-oob-character";
 
 const PHONE_URL = "/models/phone.glb";
@@ -44,7 +45,17 @@ export function PhoneRig(props: PhoneRigProps) {
   const invalidate = useThree((state) => state.invalidate);
   const frameCamera = useMemo(() => progress ? createPhoneFraming(cloned) : null, [cloned, progress]);
 
-  useEffect(() => progress?.on("change", () => invalidate()), [progress, invalidate]);
+  useEffect(() => {
+    if (!progress) return;
+
+    let previousTurn = getPhoneTurnProgress(progress.get());
+    return progress.on("change", (value) => {
+      const turn = getPhoneTurnProgress(value);
+      if (turn === previousTurn) return;
+      previousTurn = turn;
+      invalidate();
+    });
+  }, [progress, invalidate]);
 
   useFrame(({ camera }) => {
     const root = spin.current;
@@ -88,25 +99,30 @@ export function PhoneRig(props: PhoneRigProps) {
   );
 }
 
-export function PhoneLights({ dark = false }: { dark?: boolean }) {
+const lightLayers = { "layers-mask": PHONE_LIGHT_LAYERS };
+
+export function PhoneLights({ dark = false, preview = false }: { dark?: boolean; preview?: boolean }) {
   return (
     <>
-      <ambientLight intensity={dark ? 0.92 : 0.75} />
-      <directionalLight position={[2.5, 3.5, 2.2]} intensity={1.7} />
+      <ambientLight {...lightLayers} intensity={dark ? 0.92 : 0.75} />
+      <directionalLight {...lightLayers} position={[2.5, 3.5, 2.2]} intensity={1.7} />
       <directionalLight
+        {...lightLayers}
         position={[-2.2, 1.2, -1.4]}
         intensity={dark ? 1.05 : 0.55}
         color="#a4d3ff"
       />
-      <directionalLight position={[1.4, -1.7, 2.8]} intensity={dark ? 1.45 : 1.8} />
+      <directionalLight {...lightLayers} position={[1.4, -1.7, 2.8]} intensity={dark ? 1.45 : 1.8} />
       {dark && (
         <directionalLight
+          {...lightLayers}
           name="PhoneDarkFill"
           position={[-2.4, 0.7, 2.6]}
           intensity={0.85}
           color="#dbe8ff"
         />
       )}
+      {preview && <directionalLight {...lightLayers} position={[-3, 2, -4]} intensity={1.5} />}
     </>
   );
 }

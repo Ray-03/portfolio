@@ -7,10 +7,17 @@ import { loadSlim } from "@tsparticles/slim";
 import type { Container, ISourceOptions } from "@tsparticles/engine";
 
 const compactNetwork = "(max-width: 767px)";
+const reducedMotion = "(prefers-reduced-motion: reduce)";
 const SCROLL_IDLE_MS = 220;
 
 function subscribeToWidth(notify: () => void) {
   const query = window.matchMedia(compactNetwork);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+}
+
+function subscribeToMotion(notify: () => void) {
+  const query = window.matchMedia(reducedMotion);
   query.addEventListener("change", notify);
   return () => query.removeEventListener("change", notify);
 }
@@ -107,16 +114,26 @@ function ArchiveNetwork() {
 }
 
 export function AnimusBackdrop() {
+  const canAnimate = useSyncExternalStore(
+    subscribeToMotion,
+    () => !window.matchMedia(reducedMotion).matches,
+    () => false,
+  );
+
   return (
-    <ParticlesProvider init={loadSlim}>
+    <>
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
         <div className="animus-vignette absolute inset-0" />
-        <ArchiveNetwork />
+        {canAnimate && (
+          <ParticlesProvider init={loadSlim}>
+            <ArchiveNetwork />
+          </ParticlesProvider>
+        )}
       </div>
       <div aria-hidden className="pointer-events-none fixed inset-0 z-30">
         <div className="animus-grain absolute inset-0" />
         <div className="animus-scanlines absolute inset-0" />
       </div>
-    </ParticlesProvider>
+    </>
   );
 }

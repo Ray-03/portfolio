@@ -1,6 +1,7 @@
-import { AskTerminal } from "@/components/portfolio/ask-terminal";
+import Link from "next/link";
 import { CertificationsSection } from "@/components/portfolio/certifications-section";
 import { InterestsSection } from "@/components/portfolio/interests-section";
+import { LazyAskTerminal } from "@/components/portfolio/lazy-ask-terminal";
 import { PhoneScroll } from "@/components/portfolio/phone-scroll";
 import { SelectedWork } from "@/components/portfolio/selected-work";
 import { TechStack } from "@/components/portfolio/tech-stack";
@@ -18,12 +19,11 @@ export function HomeView({ content }: { content: HomeContent }) {
           <SelectedWork
             title={content.selectedWorkTitle}
             works={content.works}
-            openProjectLabel={content.openProjectLabel}
-            caseStudyLabel={content.caseStudyLabel}
+            portfolioBuild={content.portfolioBuild}
           />
         }
         techStack={<TechStack title={content.techStackLabel} labels={content.techStackGroups} />}
-        after={isChatEnabled() ? <AskTerminal /> : null}
+        after={isChatEnabled() ? <LazyAskTerminal /> : null}
         intro={{
           name: content.name,
           role: content.role,
@@ -42,7 +42,18 @@ export function HomeView({ content }: { content: HomeContent }) {
             {content.skills.map((skill) => (
               <div key={skill.id}>
                 <dt className="text-sm font-medium text-foreground">{skill.label}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{skill.detail}</dd>
+                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {skill.detail}
+                  {skill.workLink && (
+                    <Link
+                      href={skill.workLink.href}
+                      prefetch={false}
+                      className="mt-1 block w-fit rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+                    >
+                      {skill.workLink.label}
+                    </Link>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>

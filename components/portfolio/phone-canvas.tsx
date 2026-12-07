@@ -55,6 +55,7 @@ export function PhoneCanvas(sequence: PhoneSequenceProps) {
         >
           <Canvas
             frameloop="demand"
+            resize={{ scroll: false }}
             dpr={[1, 1.25]}
             gl={{
               antialias: true,

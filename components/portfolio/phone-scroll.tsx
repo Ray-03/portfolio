@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Component, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { Component, type ReactNode, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useI18n } from "@/components/i18n/i18n-provider";
 import { HeroDecree, type HeroProfile } from "./hero-decree";
 
@@ -13,7 +13,19 @@ const PhoneCanvas = dynamic(
 );
 const TURN_START_OFFSET = 96;
 const TURN_END_OFFSET = 32;
+// Match Tailwind's md breakpoint so the hidden scene never mounts on mobile.
+const DESKTOP_QUERY = "(min-width: 48rem)";
 type SceneStatus = "idle" | "loading" | "ready" | "unavailable";
+
+function subscribeToDesktop(notify: () => void) {
+  const query = window.matchMedia(DESKTOP_QUERY);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+}
+
+function isDesktop() {
+  return window.matchMedia(DESKTOP_QUERY).matches;
+}
 
 function PhonePlaceholder() {
   return (
@@ -61,8 +73,9 @@ export function PhoneScroll({
   const skillsRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const desktop = useSyncExternalStore(subscribeToDesktop, isDesktop, () => false);
   const [sceneStatus, setSceneStatus] = useState<SceneStatus>("idle");
-  const sceneActive = sceneStatus === "loading" || sceneStatus === "ready";
+  const sceneActive = desktop && (sceneStatus === "loading" || sceneStatus === "ready");
   const showSceneTrack = sceneStatus !== "unavailable";
 
   const { scrollYProgress } = useScroll({
@@ -74,6 +87,7 @@ export function PhoneScroll({
   const handleSceneUnavailable = useCallback(() => setSceneStatus("unavailable"), []);
 
   useEffect(() => {
+    if (!desktop || sceneStatus !== "idle") return;
     const scene = sceneRef.current;
     if (!scene) return;
 
@@ -87,10 +101,10 @@ export function PhoneScroll({
     );
     observer.observe(scene);
     return () => observer.disconnect();
-  }, []);
+  }, [desktop, sceneStatus]);
 
   useEffect(() => {
-    if (!showSceneTrack) return;
+    if (!desktop || !showSceneTrack) return;
     const column = introRef.current;
     const skills = skillsRef.current;
     const grid = column?.parentElement;
@@ -104,14 +118,12 @@ export function PhoneScroll({
     if (skills.parentElement) observer.observe(skills.parentElement);
     if (skills.previousElementSibling) observer.observe(skills.previousElementSibling);
     return () => observer.disconnect();
-  }, [showSceneTrack]);
+  }, [desktop, showSceneTrack]);
 
   return (
     <div
-      className="[--phone-height:min(20rem,calc(100svh-4rem))] sm:[--phone-height:min(32rem,calc(100svh-4rem))]
-        [--phone-top:max(2rem,calc((100dvh-var(--phone-height))/2))]
-        [--phone-hold:max(0px,calc(var(--phone-top)-6.5rem))]
-        [--mobile-turn-lead:clamp(8rem,27svh,18rem)]"
+      className="[--phone-height:min(32rem,calc(100svh-4rem))]
+        [--phone-top:max(2rem,calc((100dvh-var(--phone-height))/2))]"
     >
       <div className="relative">
         <div className="grid items-start gap-y-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-x-8 lg:gap-x-16">
@@ -133,28 +145,23 @@ export function PhoneScroll({
           </div>
           <div
             ref={sceneRef}
-            className={`relative min-w-0 md:self-stretch
-              md:[--turn-lead:max(10rem,calc(var(--skills-start,20rem)+6.5rem-min(30svh,16rem)))]
-              [--turn-length:calc(min(28svh,11rem)+var(--mobile-turn-lead)-0.5rem)]
-              md:[--turn-length:calc(var(--turn-lead)-0.5rem)]
-              [--turn-extra:calc(var(--turn-length)*0.4)]
-              ${showSceneTrack
-                ? "min-h-[calc(var(--phone-height)+var(--mobile-turn-lead)+var(--phone-hold))] md:min-h-[var(--phone-height)]"
-                : "min-h-[var(--phone-height)]"}`}
+            className="relative hidden min-h-[var(--phone-height)] min-w-0 self-stretch md:block
+              [--turn-lead:max(10rem,calc(var(--skills-start,20rem)+6.5rem-min(30svh,16rem)))]
+              [--turn-length:calc(var(--turn-lead)-0.5rem)]
+              [--turn-extra:calc(var(--turn-length)*0.4)]"
           >
             <div
               ref={trackRef}
               data-phone-track
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 -top-[calc(min(28svh,11rem)+var(--turn-extra))] bottom-[calc(var(--phone-height)+4.5rem+var(--phone-hold))]
-                md:top-0 md:bottom-auto md:h-[min(calc(var(--turn-lead)-4.5rem+var(--turn-extra)),calc(100%-var(--phone-top)))]"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[min(calc(var(--turn-lead)-4.5rem+var(--turn-extra)),calc(100%-var(--phone-top)))]"
             />
-            <div className="pointer-events-none sticky top-[var(--phone-top)] z-20 h-[var(--phone-height)] md:-mt-24">
+            <div className="pointer-events-none sticky top-[var(--phone-top)] z-20 -mt-24 h-[var(--phone-height)]">
               <div
                 data-phone-parallax="stage"
                 data-scene-status={sceneStatus}
                 role="group"
-                aria-label={sceneStatus === "ready" ? dict.a11y.phoneAnimation : undefined}
+                aria-label={desktop && sceneStatus === "ready" ? dict.a11y.phoneAnimation : undefined}
                 className="relative flex h-full items-center justify-center"
               >
                 {sceneActive ? (
@@ -164,7 +171,7 @@ export function PhoneScroll({
                 ) : (
                   <PhonePlaceholder />
                 )}
-                <span role="status" className="absolute bottom-0 text-center text-sm text-muted-foreground">
+                <span role="status" hidden={!desktop} className="absolute bottom-0 text-center text-sm text-muted-foreground">
                   {sceneStatus === "loading" ? dict.phonePreview.loadingScene : null}
                   {sceneStatus === "unavailable" ? dict.phonePreview.unavailable : null}
                 </span>

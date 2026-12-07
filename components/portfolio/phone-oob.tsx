@@ -9,7 +9,6 @@ import {
   Float32BufferAttribute,
   Group,
   LinearFilter,
-  type Light,
   type Material,
   MathUtils,
   Matrix4,
@@ -27,6 +26,7 @@ import type { PhoneSubjectFrame } from "./phone-framing";
 
 const MAIN_LAYER = 0;
 const SCREEN_LAYER = 1;
+export const PHONE_LIGHT_LAYERS = (1 << MAIN_LAYER) | (1 << SCREEN_LAYER);
 const SCREEN_TEXTURE_WIDTH = 256;
 const APERTURE_WIDTH_FILL = 0.76;
 const APERTURE_HEIGHT_FILL = 0.86;
@@ -345,14 +345,6 @@ export function PhoneOob({
     );
     screenCamera.projectionMatrixInverse.copy(screenCamera.projectionMatrix).invert();
 
-    const lights: Light[] = [];
-    scene.traverseVisible((object) => {
-      const light = object as Light;
-      if (light.isLight && !light.layers.isEnabled(SCREEN_LAYER)) {
-        light.layers.enable(SCREEN_LAYER);
-        lights.push(light);
-      }
-    });
     const target = gl.getRenderTarget();
     const background = scene.background;
     worldPlane.negate();
@@ -370,7 +362,6 @@ export function PhoneOob({
       worldPlane.negate();
       backdrop?.setScreenPass(false);
       scene.background = background;
-      for (const light of lights) light.layers.disable(SCREEN_LAYER);
     }
   }, -0.5);
 

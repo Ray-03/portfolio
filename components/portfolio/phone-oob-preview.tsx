@@ -54,8 +54,7 @@ export function PhoneOobPreview() {
           camera={{ position: [0, 0.015, 0.55], fov: PHONE_CAMERA_FOV, near: 0.01, far: 4 }}
         >
           <Suspense fallback={null}>
-            <PhoneLights />
-            <directionalLight position={[-3, 2, -4]} intensity={1.5} />
+            <PhoneLights preview />
             <PhoneRig yaw={MathUtils.degToRad(yaw)} />
           </Suspense>
         </Canvas>
