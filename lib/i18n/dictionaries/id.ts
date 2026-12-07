@@ -313,6 +313,13 @@ export const id: Dictionary = {
       "Ask AI sudah mencapai batas harian situs. Coba lagi besok, atau email Richard langsung.",
   },
   portfolio: {
+    weddingSections: {
+      problem: "Kenapa saya membuatnya",
+      role: "Membangun dengan tenggat tetap",
+      solution: "Undangan sesuai sesi",
+      result: "Memantau konfirmasi tamu",
+      proof: "Pratinjau undangan",
+    },
     productLinks: {
       trainge: { label: "Buka Kalender Trainge", note: "Akses bisa bergantung pada wilayah atau akun." },
       "wedding-rsvp": { label: "Buka situs undangan", note: "Alur RSVP lengkap memerlukan tautan undangan personal." },
@@ -464,15 +471,14 @@ export const id: Dictionary = {
       {
         name: "Undangan Pernikahan & RSVP",
         company: "Proyek pribadi",
-        featuredMetric: { label: "Kontribusi", value: "Dikerjakan sendiri" },
-        description: "Saya membangun undangan digital dan alur RSVP dengan akses tamu personal serta respons terpusat untuk penyelenggara.",
+        description: "Saya membuat undangan digital untuk pernikahan saya sendiri, dengan undangan terpisah untuk sesi pagi dan malam serta satu tempat untuk memantau RSVP.",
         stack: "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
         metrics: [],
-        problem: "Tamu membutuhkan satu tempat untuk membuka undangan dan mengirim konfirmasi serta kebutuhan makanan. Penyelenggara perlu melihat semua respons di satu tempat.",
-        role: "Saya membangun undangan, hitung mundur, antarmuka RSVP, dan integrasi Firestore secara mandiri.",
-        solution: "Saya memakai tautan personal untuk mengarahkan tamu ke undangannya dan Firebase Authentication untuk akses setelah login. Firestore menyimpan respons dan mendukung pembaruan jumlah tamu.",
-        result: "Undangan dan alur respons tersedia dalam satu aplikasi. Penyelenggara dapat melihat catatan RSVP yang terkumpul.",
-        proof: "Alur lengkap membutuhkan undangan personal. Data dan respons tamu bersifat privat.",
+        problem: "Saya tidak menemukan vendor undangan digital yang sesuai dengan kebutuhan kami. Kami mengundang kelompok tamu yang berbeda untuk sesi pagi dan malam, dan penyesuaian seperti itu biasanya dikenakan biaya tambahan. Itu yang mendorong saya membuat undangan sendiri.",
+        role: "Tanggal pernikahan sudah ditetapkan. Saya membangun aplikasi dalam dua minggu dan memprioritaskan alur yang harus siap sebelum undangan dibagikan, mulai dari membuka undangan yang tepat hingga mencatat jawaban RSVP. AI membantu menghasilkan kode. Saya sendiri meninjau fiturnya dan menguji perilaku aplikasi dari sudut pandang pengguna dengan black-box testing.",
+        solution: "Saya membuat tautan personal yang membuka undangan pagi atau malam sesuai sesi masing-masing tamu. Cloud Firestore menyimpan daftar tamu dan jawaban RSVP mereka.",
+        result: "Dari satu daftar, saya bisa melihat siapa yang mengonfirmasi hadir dan siapa yang berhalangan. Jawaban tersebut membantu saya menyiapkan jumlah tamu menjelang acara.",
+        proof: "Pratinjau ini menampilkan desain undangan. Daftar tamu dan jawaban RSVP bersifat pribadi.",
       },
       {
         name: "Cara Saya Membangun Portofolio Ini",

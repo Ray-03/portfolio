@@ -16,9 +16,10 @@ export function composeWork(
     throw new Error(`Missing copy for ${slug}.`);
   }
 
+  const sectionLabels = slug === "wedding-rsvp" ? dict.portfolio.weddingSections : dict.portfolio.sections;
   const sections = sectionIds.map((id) => ({
     id,
-    label: dict.portfolio.sections[id],
+    label: sectionLabels[id],
     body: project[id],
   }));
 

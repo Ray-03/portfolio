@@ -24,7 +24,7 @@ export type WorkMedia = {
   alt: string;
   caption: string;
   label?: string;
-  section?: "problem" | "solution" | "room-calendar";
+  section?: "problem" | "solution" | "room-calendar" | "proof";
 };
 
 export type WorkSection = {

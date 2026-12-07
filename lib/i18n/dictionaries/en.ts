@@ -311,6 +311,13 @@ export const en = {
       "Ask AI hit today's site-wide limit. Check back tomorrow, or email Richard directly.",
   },
   portfolio: {
+    weddingSections: {
+      problem: "Why I built it",
+      role: "Building to a fixed deadline",
+      solution: "Invitations for two sessions",
+      result: "Tracking guest responses",
+      proof: "Invitation preview",
+    },
     productLinks: {
       trainge: { label: "Open Trainge Calendar", note: "Access may depend on your region or account." },
       "wedding-rsvp": { label: "Open the invitation site", note: "The full RSVP flow requires a personal invitation link." },
@@ -462,15 +469,14 @@ export const en = {
       {
         name: "Wedding Invitation & RSVP",
         company: "Personal project",
-        featuredMetric: { label: "Contribution", value: "Solo build" },
-        description: "I built a digital invitation and RSVP flow with personalized guest access and centralized responses for the organizers.",
+        description: "I built the digital invitation for my own wedding, with separate invitations for the morning and evening sessions and one place to track RSVPs.",
         stack: "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
         metrics: [],
-        problem: "Guests needed one place to receive the invitation and submit attendance and dietary details. Organizers needed a central view of replies.",
-        role: "I built the invitation, countdown, RSVP interface, and Firestore integration independently.",
-        solution: "I used personalized links to route guests to their invitations and Firebase Authentication for signed-in access. Firestore stores responses and supports updated attendance counts.",
-        result: "The invitation and response workflow lives in one application, with records available to the organizers.",
-        proof: "The full guest workflow requires a personal invitation. Guest records and responses are private.",
+        problem: "I couldn't find a digital invitation vendor that fit what we needed. We were inviting different groups to the morning and evening sessions, and vendors typically charged extra for that kind of customization. I decided to build the invitation myself.",
+        role: "The wedding date was fixed. I built the app in two weeks and prioritized the flow that had to work before I sent the links, from opening the right invitation to recording an RSVP. I used AI to generate code, then reviewed the features myself and used black-box testing to check the app from a guest's perspective.",
+        solution: "I gave each guest a personal link that opened the invitation for their morning or evening session. Cloud Firestore stored the guest list and their RSVP responses.",
+        result: "I could see who had accepted and who couldn't attend in one list. Those responses helped me plan the headcount ahead of the wedding.",
+        proof: "The preview shows the invitation design. The guest list and RSVP responses are private.",
       },
       {
         name: "How I Built This Portfolio",

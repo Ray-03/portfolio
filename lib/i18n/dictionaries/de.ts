@@ -313,6 +313,13 @@ export const de: Dictionary = {
       "Ask AI hat das heutige Site-Limit erreicht. Schau morgen wieder vorbei oder schreib Richard per E-Mail.",
   },
   portfolio: {
+    weddingSections: {
+      problem: "Warum ich die Einladung selbst entwickelt habe",
+      role: "Entwicklung mit festem Termin",
+      solution: "Einladungen für zwei Termine",
+      result: "Rückmeldungen im Überblick",
+      proof: "Vorschau der Einladung",
+    },
     productLinks: {
       trainge: { label: "Trainge-Kalender öffnen", note: "Der Zugriff kann von Region oder Konto abhängen." },
       "wedding-rsvp": { label: "Einladungsseite öffnen", note: "Für die vollständige Rückmeldung ist eine persönliche Einladung erforderlich." },
@@ -464,15 +471,14 @@ export const de: Dictionary = {
       {
         name: "Hochzeitseinladung & Rückmeldung",
         company: "Persönliches Projekt",
-        featuredMetric: { label: "Beitrag", value: "Eigenentwicklung" },
-        description: "Ich entwickelte eine digitale Einladung mit persönlichem Gastzugang und zentraler Verwaltung der Rückmeldungen.",
+        description: "Für meine eigene Hochzeit entwickelte ich eine digitale Einladung mit getrennten Einladungen für den Vormittag und den Abend. Die Rückmeldungen konnte ich zentral einsehen.",
         stack: "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
         metrics: [],
-        problem: "Gäste brauchten einen Ort für ihre Einladung, Zusage und Essenswünsche. Die Organisation brauchte eine zentrale Übersicht.",
-        role: "Ich entwickelte Einladung, Countdown, Rückmeldeoberfläche und Firestore-Anbindung eigenständig.",
-        solution: "Persönliche Links öffnen die jeweilige Einladung. Firebase Authentication steuert den angemeldeten Zugriff. Firestore speichert Rückmeldungen und aktualisiert die Teilnehmerzahlen.",
-        result: "Einladung und Rückmeldung sind in einer Anwendung zusammengeführt. Die Organisation kann die gesammelten Antworten einsehen.",
-        proof: "Für den vollständigen Ablauf ist ein persönlicher Einladungslink erforderlich. Gästedaten bleiben privat.",
+        problem: "Ich fand keinen Anbieter für digitale Einladungen, der zu unseren Plänen passte. Wir wollten unterschiedliche Gäste zum Vormittags- und zum Abendprogramm einladen. Solche Anpassungen kosteten bei Anbietern in der Regel extra. Deshalb entwickelte ich die Einladung selbst.",
+        role: "Der Hochzeitstermin stand fest. Ich entwickelte die Anwendung in zwei Wochen und konzentrierte mich auf den Ablauf, der vor dem Versand funktionieren musste, vom Öffnen der richtigen Einladung bis zum Speichern der Rückmeldung. Ich nutzte KI zur Codegenerierung, prüfte die Funktionen selbst und testete das Verhalten der Anwendung aus Sicht der Gäste mit Blackbox-Tests.",
+        solution: "Jeder Gast erhielt einen persönlichen Link zur Einladung für das Vormittags- oder Abendprogramm. Cloud Firestore speicherte die Gästeliste und die Rückmeldungen.",
+        result: "In einer Liste konnte ich sehen, wer zugesagt hatte und wer verhindert war. Die Antworten halfen mir, die Gästezahl vor der Hochzeit einzuschätzen.",
+        proof: "Die Vorschau zeigt das Design der Einladung. Die Gästeliste und die Rückmeldungen bleiben privat.",
       },
       {
         name: "Wie ich dieses Portfolio gebaut habe",

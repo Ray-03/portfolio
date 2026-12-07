@@ -308,6 +308,13 @@ export const zh: Dictionary = {
     budget: "Ask AI 已达今日全站上限。请明天再试，或直接发邮件联系 Richard。",
   },
   portfolio: {
+    weddingSections: {
+      problem: "为什么自己做请柬",
+      role: "在婚期前完成开发",
+      solution: "按场次发送邀请",
+      result: "汇总宾客回复",
+      proof: "电子请柬预览",
+    },
     productLinks: {
       trainge: { label: "打开 Trainge 日历", note: "访问可能受地区或账号限制。" },
       "wedding-rsvp": { label: "打开邀请网站", note: "完整的 RSVP 流程需要个人邀请链接。" },
@@ -459,15 +466,14 @@ export const zh: Dictionary = {
       {
         name: "婚礼邀请与 RSVP",
         company: "个人项目",
-        featuredMetric: { label: "项目贡献", value: "独立开发" },
-        description: "我构建了数字婚礼邀请与回复流程，为来宾提供个人访问链接，并为组织者集中保存回复。",
+        description: "我为自己的婚礼制作了电子请柬，为上午场和晚间场分开发送邀请，并集中查看宾客的出席回复。",
         stack: "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
         metrics: [],
-        problem: "来宾需要一处查看邀请并提交出席和饮食需求。组织者需要集中查看回复。",
-        role: "我独立开发了邀请页面、倒计时、回复界面和 Firestore 集成。",
-        solution: "我用个人链接打开对应邀请，并使用 Firebase Authentication 检查登录访问。Firestore 保存回复并支持更新出席人数。",
-        result: "邀请和回复集中在一个应用中，组织者可以查看收集的记录。",
-        proof: "完整的回复流程需要个人邀请。宾客资料和回复均为私密信息。",
+        problem: "我找不到符合我们需求的电子请柬服务商。我们计划在上午场和晚间场分别邀请不同的宾客，而这类定制通常需要额外付费，于是我决定自己制作请柬。",
+        role: "婚期已经确定。我用两周完成应用，优先做好发送请柬前必须可用的流程，让宾客能打开正确场次的请柬，并确保回复被记录。我用 AI 生成代码，随后亲自检查功能，并从宾客的角度进行黑盒测试。",
+        solution: "每位宾客都有一个专属链接，可打开对应的上午场或晚间场请柬。Cloud Firestore 保存宾客名单和出席回复。",
+        result: "我可以在同一份名单上看到谁确认出席、谁无法到场。这些回复帮助我在婚礼前估算宾客人数。",
+        proof: "预览展示了请柬设计。宾客名单和出席回复均为私密信息。",
       },
       {
         name: "我是如何构建这个作品集的",
