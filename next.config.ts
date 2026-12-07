@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
+import { locales } from "./lib/i18n/config";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return locales.map((locale) => ({
+      source: `/${locale}/work/trainge-seo-i18n`,
+      destination: `/${locale}/work/trainge`,
+      permanent: true,
+    }));
+  },
   outputFileTracingExcludes: {
     "/*": ["./model-backups/**/*"],
   },

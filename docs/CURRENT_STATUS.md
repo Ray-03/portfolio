@@ -1,4 +1,137 @@
-# Current status — 2026-12-05
+# Current status — 2026-12-07
+
+## Prevent flashes when switching languages
+
+- Browser sampling reproduced an early language indicator change, a replayed hero entry animation, and a desktop phone placeholder during locale navigation. `i18n-provider.tsx` now applies the language and dictionary from the committed route. `locale-switcher.tsx` and `i18n/locale-transition.ts` preserve the URL query, fragment, and scroll position. `hero-decree.tsx` skips its entry animation during a language switch.
+- `app/globals.css` and the View Transitions API keep the previous viewport visible until the translated route is ready. If a live phone was visible, the browser keeps its previous frame while the new scene renders, up to 3.5 seconds after the route commits. Browsers without the required API still use direct client navigation.
+- Chrome captured the phone before, during, and after English-to-Indonesian desktop navigation. The model remained visible, hero opacity stayed at 1, and the selected language matched the URL. English, Chinese, and Indonesian Trainge navigation preserved the fragment, query, and scroll position. At 390 px with Reduced Motion, switching with and without View Transitions worked with zero model requests. Localized HTML language attributes and canonicals, TypeScript, targeted ESLint, and `git diff --check` passed. Other browser engines await visual review.
+
+## Share the header across localized routes
+
+- `app/[lang]/layout.tsx` renders one `SiteHeader` above the page content and defines the responsive gutters used by the header and full-width pages. `site-header.tsx` is now a Server Component with a consistent RR home link and client controls for language and theme. `site-shell.tsx` renders the page content, background, and footer. `locale-switcher.tsx` reads the current path when the visitor changes language.
+- Chrome kept the same header, language control, and theme button DOM nodes through homepage and Trainge navigation in both directions, with one document request for the initial visit. At 1440 px the header and content started at 48 px on both routes. Switching from English to Indonesian opened the same Trainge article. The theme toggle and skip link worked. At 390 px the homepage, PLB case study, and 404 used matching 20 px header gutters without horizontal overflow.
+- TypeScript, targeted ESLint, and `git diff --check` passed. The next check is visual review during normal browsing.
+
+## Align the homepage with the Trainge case study
+
+- `app/[lang]/page.tsx` now uses the same full-width `SiteShell` layout as Trainge. `site-shell.tsx` uses one set of responsive gutters for both. `hero-decree.tsx` uses the same 36rem paragraph cap as the case-study intro. `selected-work.tsx` raises the large-screen preview and caption cap to 48rem.
+- Chrome measured matching header and heading alignment at 390, 1280, and 1920 px, with 20, 48, and 64 px side gutters respectively. Neither route overflowed horizontally. At 1920 px the English homepage intro wrapped into two lines and the Trainge preview measured 768 px wide. Desktop scroll rendered the 3D phone with Spider-Man and the building. The phone column was hidden at 390 px.
+- TypeScript and targeted ESLint passed. The next check is a visual review of the wider homepage in Richard's browser.
+
+## Keep the desktop 3D phone visible with Reduced Motion
+
+- Richard requested that the live homepage scene remain visible with Windows animation effects disabled. `components/portfolio/phone-scroll.tsx` now uses the desktop breakpoint and viewport intersection to mount the scene automatically. Reduced Motion still suppresses the intro translation and decorative particle animation.
+- Chrome at 1440 px loaded all three GLBs and skipped the homepage WebP in both motion modes. With Windows Reduced Motion active, captured frames showed the back of the phone at the top, the building and character after scrolling down, and the back again after scrolling up. At 390 px the homepage made zero model requests. The 3D case study still serves its WebP illustration.
+- TypeScript and targeted ESLint passed. The local Chrome checks used software WebGL. The next check is visual review in Richard's regular desktop browser.
+
+## Use the full viewport width on the Trainge case study
+
+- The Trainge route opts into a full-width site shell with responsive side gutters. The article retains its readable paragraph widths and the screenshots fit the available space.
+- Chromium verified all four locales at 390, 1440, or 1920 px. At 1920 px the content area measured 1777 px after the scrollbar and two 64 px gutters. No horizontal overflow was observed. TypeScript and targeted ESLint passed.
+
+## Describe the Trainge body composition charts
+
+- Added Body Composition Tracking to the Trainge study. It describes fetching connected-scale readings from the existing API and building charts that let users compare weight, muscle mass, and other measurements over time.
+- Verified the localized section and jump link in all four locales. TypeScript and targeted ESLint passed.
+
+## Describe the Trainge SEO fixes
+
+- The localized Trainge study now describes repeated H1 headings, skipped heading levels, and corrections to incorrect or incomplete JSON-LD. The copy reports the work without a historical SEO score or ranking claim.
+- Verified the new copy in all four locales. The locally rendered homepage and Trainge case study each have one H1, no skipped heading levels, and parseable JSON-LD. The case-study payload contains its Article headline, author, and language. TypeScript and targeted ESLint passed.
+
+## Add the Trainge agenda and technical SEO work
+
+- The Calendar & Scheduling section now shows both the room grid and the supplied Schedule view. The agenda WebP crops to the date picker and daily entries. Technical SEO & Localization is a separate section covering localized URLs, hreflang, JSON-LD, and the Google Merchant Center feed.
+- Chromium verified both calendar screenshots, the localized SEO section and its jump link, and the single Role heading across all four locales at 390 or 1440 px. TypeScript and targeted ESLint passed.
+
+## Consolidate the Trainge work at /work/trainge
+
+- Trainge now has one localized case-study page and one Front End Engineer role. Venue Booking contains the existing before and after images. Room Calendar has its own section and screenshot for the scheduling feature used by trainers, gym and venue owners, and app customers.
+- The old slug permanently redirects to the new slug in all four locales. Verified the 308 response, query preservation, homepage links, sitemap, canonical, and hreflang. Chromium verified the feature anchors, heading structure, and all three images at 390 or 1440 px. TypeScript and targeted ESLint passed.
+
+## Use Venue Booking for the Trainge solution
+
+- Richard clarified that Room Calendar is a separate feature. The Solution section now uses `trainge-venue.webp` and describes slot availability in the venue booking schedule. The Problem section continues to show the earlier Course Booking screenshot.
+- Chromium verified the two assets appear in their intended sections across all four locales at 390 or 1440 px. TypeScript and targeted ESLint passed.
+
+## Place the Trainge screenshots in their case-study sections
+
+- The Course Booking screenshot now follows the Problem heading. The Room Calendar screenshot follows the Solution heading. The work media configuration assigns each image to its section.
+- Chromium verified both images load directly below their headings in all four locales at 390 or 1440 px. TypeScript and targeted ESLint passed.
+
+## Compare Trainge booking before and after
+
+- The case study pairs Before · Course Booking with After · Room Calendar. The captions describe checking each slot through the cart in the old flow and comparing availability in the calendar in the updated flow. The comparison is server-rendered, side by side on desktop and stacked on narrow screens.
+- Chromium verified both images, their order, and the responsive layout in all four locales at 390 or 1440 px. The PLB article still renders its single figure. TypeScript and targeted ESLint passed.
+
+## Add two Trainge screenshot views
+
+- The Trainge case study now offers Course Booking and Room Calendar. Course Booking defaults to the supplied screenshot, cropped to the date picker and first course. Both views have localized labels, captions, and alt text. Selected Work continues to show the Venue Booking preview.
+- Chromium verified pointer and arrow-key switching, image decoding, and layout at 390 and 1440 px across the four locales. TypeScript and targeted ESLint passed.
+
+## Remove the unconfirmed Trainge testing library
+
+- React Testing Library appeared in the supplied draft. Its use at Trainge is unconfirmed, so the current case study lists Jest and Cypress in all four locales. Verified the rendered case-study stack in each locale.
+
+## Tell the Trainge booking availability story
+
+- Richard clarified that customers often discovered a slot was full when trying to add it to their cart. The Trainge card and case study now explain how showing availability in the schedule lets customers choose before adding a slot. The study keeps the calendar, testing, and multilingual search contributions.
+- Verified the revised homepage summary and Problem, Solution, and Result in rendered HTML across all four locales. TypeScript and targeted ESLint passed.
+
+## Clarify the case-study technology stack
+
+- Case studies show a localized stack label with a colon and preserve technology name casing. The Trainge stack groups Jest and React Testing Library to show they are used together.
+- Chromium checked the Trainge stack in all four locales at 320 or 1440 px. TypeScript and targeted ESLint passed.
+
+## Remove the Trainge calendar view counter
+
+- Removed the standalone calendar count from the Trainge card and case study. The solution still describes the month, week, day, and agenda views. Selected Work supports cards without a featured metric.
+- Chromium checked all four locales at 390 or 1440 px. Trainge has no standalone metric, the other cards retain theirs, and the Trainge case-study link still resolves. TypeScript and targeted ESLint passed.
+
+## Show the original sample bookings in Trainge previews
+
+- Richard confirmed the Trainge screenshots contain sample data. Re-exported both WebPs from the original screenshots with the existing browser-free crops and full booking details. The captions identify the sample data in all four locales.
+- Chromium loaded the venue preview at 390 px and the room calendar at 1440 px in all four locales. The served bytes matched fresh exports from the original screenshots. TypeScript and targeted ESLint passed.
+
+## Product engineering case studies and AI workflow
+
+- The homepage and sharing image present Product Engineer with a front-end focus. Selected Work links directly to four localized case studies. Trainge's calendar and the RSVP site appear as secondary links with access notes. PLB is described as retired. The Trainge headline uses the four calendar views, and Shopee highlights lending and escrow scope. Unverified SEO and research-time figures are held for measurement context.
+- Added the approved Trainge booking, Trainge room calendar and PLB table screenshots as cropped local WebPs. Booking labels and details were masked before export. The Trainge preview has a static web motif and links to its case study. Case studies use the static site backdrop and localized captions and alt text. Recommendation dates are hidden pending confirmation against the originals.
+- Added the localized `/work/portfolio-3d` case study, linked from Selected Work and Engineering Skills. It records the WebP versus GLB decision, how AI supported the work, the verified GLB sizes, and the browser checks. A captured desktop still serves the article and the desktop Reduced Motion fallback. The four WebPs total 93,432 bytes.
+- Chromium checked all four homepages at 320, 390 and 1440 px in both themes across the matrix. The Trainge preview click and keyboard return worked. Desktop requested all three GLBs and remained ready through reverse scroll. Mobile and desktop Reduced Motion requested zero GLBs. TypeScript, ESLint, production build, and `git diff --check` passed. The local production server returned 200 for all 24 localized content routes, the CV, images and sitemap. Canonical, hreflang and Open Graph matched the configured public host.
+- The current public homepage and sitemap returned 200. The new case study is in the local build awaiting deployment. Public Trainge Calendar returned 403 from this environment and the RSVP landing returned 200. In a cache-cleared HTML and script fetch, the public baseline referenced 877,471 raw JS bytes and the local build referenced 882,075. The comparison spans deployments and measures initial referenced JS only. Real-user performance and the three-reader review remain pending.
+
+## Add Swift to the Mobile stack
+
+- Added Swift beside Flutter and Dart in `tech-stack.tsx`, with a locally served logo. [Devicon Swift asset](https://github.com/devicons/devicon/tree/v2.17.0/icons/swift)
+- Chromium verified that the Swift logo loaded and the label remained inside the viewport at 320 px in all four locales and at 1440 px in English. TypeScript and targeted ESLint passed.
+
+## Expand the homepage Tech Stack
+
+- Added Framer Motion to Front-End, Firebase to Cloud, and Bitbucket Pipelines to a CI/CD category. The category is available in all four locales. The three logos are served locally. [Devicon v2.17.0](https://github.com/devicons/devicon/tree/v2.17.0)
+- Chromium verified that the three images loaded and the labels fit their cells at 320 px in all four locales and at 1440 px in English. TypeScript and targeted ESLint passed.
+
+## Restore the contact email link
+
+- The hero and footer display the address as a selectable `mailto:` link with `target="_blank"`. The visitor’s email handler controls where the compose window opens.
+- The rendered homepage HTML contains both links with the correct address and target in all four locales. TypeScript and targeted ESLint passed.
+
+## Update Selected Work destinations
+
+- The shared URL in `lib/portfolio/work-slugs.ts` points the Trainge project link on the homepage and case study to `https://trainge.com/en/calendar`. Its local case study is also available from the homepage. Removed the retired PLB product URL so the PLB card opens its local case study.
+- The local server returned HTTP 200 and rendered the expected links on the homepage and both case-study pages in all four locales. TypeScript and targeted ESLint passed. Access to the external calendar remains unverified from this environment.
+
+## Hide the phone scene on mobile
+
+- `phone-scroll.tsx` displays and loads the 3D scene from the `md` breakpoint (48rem). Below that breakpoint the phone column occupies no layout space, and the content scrolls through to the testimonials in normal flow. `TECHNICAL_PLAN.md` records the responsive behavior.
+- Chromium on the local development site at 390 × 844 recorded zero requests for models, Basis files, or the phone canvas chunk while scrolling to the testimonials. The hidden stage measured 0 px tall and the gap before testimonials was 64 px. Resizing to 1440 × 900 rendered the scene and loaded all three GLBs. Resizing back removed the canvas. No runtime exceptions were observed. TypeScript and targeted ESLint passed.
+
+## Remove unused code and reduce rendering work
+
+- Removed the unreferenced cartridge renderer, Dust II scene loader, moving-cards demo, class-name helper, spare tech icons, duplicate Zustand SVG, and unused work screenshot. The three live phone GLBs are the only models in `public/models/` and total 2,727,672 bytes. ESLint skips the vendored Basis transcoder and local backup files.
+- `home-view.tsx` uses a client-side dynamic import for the opt-in development terminal. The JavaScript referenced by the production `/en` HTML for modern browsers fell from 1,131,718 to 768,516 bytes, or from 338,550 to 237,899 bytes using gzip on each file. These counts cover JavaScript only.
+- The phone rig invalidates the canvas when the derived pose changes. The canvas follows resize and uses CSS for scroll position. Scene lights use both render layers directly, so the screen pass does not traverse the scene to switch light layers.
+- Chromium on the local production build at 1440 × 900 and 390 × 844 rendered the three active GLBs once per page and reproduced the same pose on reverse scroll. On desktop, the sampled before-and-after frames were pixel-identical and five moves through the showcase hold went from eight main renders to zero. The development angle preview still switches views. Full ESLint, TypeScript, the Webpack production build with cached fonts, and `git diff --check` passed.
 
 ## Close the gap between certifications and testimonials
 
