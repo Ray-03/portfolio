@@ -1,6 +1,6 @@
 export type TextLink = {
   key: string;
-  icon: "email" | "linkedin" | "github" | "cv";
+  icon: "linkedin" | "github" | "cv";
   href: string;
   label: string;
   external?: boolean;
@@ -9,18 +9,35 @@ export type TextLink = {
 
 export type WorkSummary = {
   href: string;
-  productHref?: string;
   name: string;
   company: string;
   description: string;
   logo?: string;
-  result: Metric;
+  preview?: WorkMedia;
+  result?: Metric;
+};
+
+export type WorkMedia = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  label?: string;
+  section?: "problem" | "solution" | "room-calendar";
 };
 
 export type WorkSection = {
   id: string;
   label: string;
   body: string;
+  feature?: true;
+};
+
+export type WorkSectionGroup = {
+  id: string;
+  label: string;
+  sections: WorkSection[];
 };
 
 export type Certification = {
@@ -54,8 +71,7 @@ export type HomeContent = {
   lead: string;
   links: TextLink[];
   selectedWorkTitle: string;
-  openProjectLabel: string;
-  caseStudyLabel: string;
+  portfolioBuild: { href: string; label: string };
   works: WorkSummary[];
   techStackLabel: string;
   techStackGroups: {
@@ -65,6 +81,7 @@ export type HomeContent = {
     backend: string;
     data: string;
     cloud: string;
+    cicd: string;
     testing: string;
     gameDevelopment: string;
   };
@@ -73,6 +90,7 @@ export type HomeContent = {
     id: string;
     label: string;
     detail: string;
+    workLink?: { href: string; label: string };
   }[];
   educationLabel: string;
   education: string;
@@ -101,12 +119,13 @@ export type WorkContent = {
   backLabel: string;
   name: string;
   company: string;
-  productLink?: { href: string; label: string };
+  productLink?: { href: string; label: string; note: string };
+  media: WorkMedia[];
   description: string;
   stackLabel: string;
   stack: string;
   metrics?: Metric[];
-  sections: WorkSection[];
+  sections: (WorkSection | WorkSectionGroup)[];
 };
 
 export type MissingContent = {

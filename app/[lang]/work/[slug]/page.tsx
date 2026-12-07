@@ -1,12 +1,13 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
+import { PhoneCharacterCredit } from "@/components/portfolio/phone-character-credit";
 import { SiteShell } from "@/components/portfolio/site-shell";
 import { WorkArticle } from "@/components/portfolio/work-article";
 import { hasLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { composeWork } from "@/lib/portfolio/compose-work";
-import { isWorkSlug, workSlugs } from "@/lib/portfolio/work-slugs";
+import { isWorkSlug, portfolioBuildSlug, workSlugs } from "@/lib/portfolio/work-slugs";
 import {
   buildWorkJsonLd,
   getSiteUrl,
@@ -74,7 +75,13 @@ export default async function WorkPage({
   const work = composeWork(dict, lang, slug);
 
   return (
-    <SiteShell>
+    <SiteShell
+      fullWidth={slug === "trainge"}
+      staticBackdrop
+      footerCredits={slug === portfolioBuildSlug ? (
+        <p className="basis-full text-xs leading-relaxed"><PhoneCharacterCredit /></p>
+      ) : undefined}
+    >
       <JsonLd
         data={buildWorkJsonLd({
           locale: lang,

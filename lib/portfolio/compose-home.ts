@@ -1,12 +1,13 @@
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import type { Certification, HomeContent } from "@/lib/portfolio/types";
-import { selectedWorkSlugs, workProductUrls, workSlugs, type WorkSlug } from "@/lib/portfolio/work-slugs";
+import { getWorkPreview } from "@/lib/portfolio/work-media";
+import { portfolioBuildSlug, selectedWorkSlugs, workSlugs, type WorkSlug } from "@/lib/portfolio/work-slugs";
 import { siteConfig } from "@/lib/site";
 
 const workLogos: Partial<Record<WorkSlug, string>> = {
   "propertylimbrothers-market-view": "/work-logos/propertylimbrothers.jpg",
-  "trainge-seo-i18n": "/work-logos/trainge.jpg",
+  trainge: "/work-logos/trainge.jpg",
   "shopee-scale-and-seo": "/work-logos/shopee.ico",
 };
 
@@ -25,18 +26,16 @@ function projects(dict: Dictionary) {
 
 export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
   const items = projects(dict);
+  const portfolioBuild = {
+    href: workPath(locale, portfolioBuildSlug),
+    label: items[workSlugs.indexOf(portfolioBuildSlug)].name,
+  };
 
   return {
     name: siteConfig.name,
     role: dict.about.role,
     lead: dict.about.lead,
     links: [
-      {
-        key: "contact-email",
-        icon: "email",
-        href: `mailto:${siteConfig.email}`,
-        label: dict.about.contactEmail,
-      },
       {
         key: "contact-linkedin",
         href: siteConfig.linkedin,
@@ -60,17 +59,16 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
       },
     ],
     selectedWorkTitle: dict.portfolio.selectedWork,
-    openProjectLabel: dict.portfolio.openProject,
-    caseStudyLabel: dict.portfolio.caseStudy,
+    portfolioBuild,
     works: selectedWorkSlugs.map((slug) => {
       const project = items[workSlugs.indexOf(slug)];
       return {
         href: workPath(locale, slug),
-        productHref: workProductUrls[slug],
         name: project.name,
         company: project.company,
         description: project.description,
         logo: workLogos[slug],
+        preview: getWorkPreview(dict, slug),
         result: project.featuredMetric,
       };
     }),
@@ -80,6 +78,7 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
     skills: Object.entries(dict.about.skills).map(([id, copy]) => ({
       id,
       ...copy,
+      workLink: id === "ai" ? portfolioBuild : undefined,
     })),
     educationLabel: dict.about.educationLabel,
     education: dict.about.education,

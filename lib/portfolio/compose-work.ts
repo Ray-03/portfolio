@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
-import type { WorkContent, WorkSection } from "@/lib/portfolio/types";
+import type { WorkContent } from "@/lib/portfolio/types";
+import { getWorkArticleMedia } from "@/lib/portfolio/work-media";
 import { workProductUrls, workSlugs, type WorkSlug } from "@/lib/portfolio/work-slugs";
 
 const sectionIds = ["problem", "role", "solution", "result", "proof"] as const;
@@ -15,23 +16,34 @@ export function composeWork(
     throw new Error(`Missing copy for ${slug}.`);
   }
 
-  const sections: WorkSection[] = sectionIds.map((id) => ({
+  const sections = sectionIds.map((id) => ({
     id,
     label: dict.portfolio.sections[id],
     body: project[id],
   }));
 
-  const productHref = workProductUrls[slug];
+  const [problem, role, solution, result, proof] = sections;
+  const { venueBooking, roomCalendar, bodyComposition, technicalSeo } = dict.portfolio.traingeWork;
+  const hasProductLink = slug === "trainge" || slug === "wedding-rsvp";
   return {
     backHref: `/${locale}#selected-work`,
     backLabel: dict.portfolio.selectedWork,
     name: project.name,
     company: project.company,
-    productLink: productHref ? { href: productHref, label: dict.portfolio.openProject } : undefined,
+    productLink: hasProductLink ? { href: workProductUrls[slug], ...dict.portfolio.productLinks[slug] } : undefined,
+    media: getWorkArticleMedia(dict, slug),
     description: project.description,
     stackLabel: dict.portfolio.stackLabel,
     stack: project.stack,
-    metrics: [project.featuredMetric, ...project.metrics],
-    sections,
+    metrics: project.featuredMetric ? [project.featuredMetric, ...project.metrics] : project.metrics,
+    sections: slug === "trainge"
+      ? [
+          role,
+          { id: "venue-booking", label: venueBooking, sections: [problem, solution, result, proof] },
+          { id: "room-calendar", feature: true, ...roomCalendar },
+          { id: "body-composition", feature: true, ...bodyComposition },
+          { id: "technical-seo", feature: true, ...technicalSeo },
+        ]
+      : sections,
   };
 }
