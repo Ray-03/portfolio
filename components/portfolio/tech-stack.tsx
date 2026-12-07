@@ -18,6 +18,7 @@ const groups: {
       { icon: "tailwindcss.svg", name: "Tailwind CSS" },
       { icon: "reactquery.svg", name: "React Query" },
       { icon: "zustand.svg", name: "Zustand" },
+      { icon: "framermotion.svg", name: "Framer Motion", iconClass: "dark:invert" },
     ],
   },
   {
@@ -32,6 +33,7 @@ const groups: {
     technologies: [
       { icon: "flutter.svg", name: "Flutter" },
       { icon: "dart.svg", name: "Dart" },
+      { icon: "swift.svg", name: "Swift" },
     ],
   },
   {
@@ -57,6 +59,13 @@ const groups: {
       { icon: "amazonwebservices.svg", name: "AWS", iconClass: "dark:brightness-0 dark:invert" },
       { icon: "googlecloud.svg", name: "Google Cloud" },
       { icon: "docker.svg", name: "Docker" },
+      { icon: "firebase.svg", name: "Firebase" },
+    ],
+  },
+  {
+    id: "cicd",
+    technologies: [
+      { icon: "bitbucket.svg", name: "Bitbucket Pipelines" },
     ],
   },
   {

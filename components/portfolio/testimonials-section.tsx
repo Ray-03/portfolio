@@ -14,7 +14,6 @@ export function TestimonialsSection({
     quote: rec.quote,
     name: rec.name,
     title: `${rec.role} · ${rec.company}`,
-    date: rec.date,
   }));
 
   return (

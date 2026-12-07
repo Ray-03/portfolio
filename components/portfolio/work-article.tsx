@@ -1,8 +1,38 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import type { WorkContent } from "@/lib/portfolio/types";
+import { WorkArticleMedia } from "@/components/portfolio/work-article-media";
+import type { WorkContent, WorkMedia, WorkSection } from "@/lib/portfolio/types";
+
+function WorkDetail({
+  section,
+  media,
+  nested = false,
+}: {
+  section: WorkSection;
+  media: WorkMedia[];
+  nested?: boolean;
+}) {
+  const Heading = nested ? "h3" : "h2";
+  const headingId = `${section.id}-heading`;
+  return (
+    <section id={section.id} aria-labelledby={headingId} className="scroll-mt-8">
+      <Heading
+        id={headingId}
+        className={section.feature
+          ? "font-heading text-3xl font-medium text-foreground"
+          : "font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase"}
+      >
+        {section.label}
+      </Heading>
+      <WorkArticleMedia images={media.filter((image) => image.section === section.id)} className="mt-4" />
+      <p className="mt-3 max-w-xl text-sm leading-relaxed text-foreground/85">{section.body}</p>
+    </section>
+  );
+}
 
 export function WorkArticle({ content }: { content: WorkContent }) {
+  const features = content.sections.filter((section) => "sections" in section || section.feature);
+
   return (
     <article>
       <Link
@@ -20,15 +50,22 @@ export function WorkArticle({ content }: { content: WorkContent }) {
       <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground/85">
         {content.description}
       </p>
-      {content.productLink && (
-        <a href={content.productLink.href} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-          {content.productLink.label}
-          <ArrowUpRight aria-hidden className="size-4" />
-        </a>
-      )}
-      <p className="mt-6 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-        {content.stackLabel} {content.stack}
+      <WorkArticleMedia images={content.media.filter((image) => !image.section)} />
+      <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+        <span className="font-semibold text-foreground">{content.stackLabel}</span>{" "}
+        {content.stack}
       </p>
+      {features.length > 0 && (
+        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-primary">
+          {features.map((feature) => (
+            <li key={feature.id}>
+              <a href={`#${feature.id}`} className="underline decoration-primary/40 underline-offset-4 hover:decoration-primary">
+                {feature.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       {content.metrics && content.metrics.length > 0 && (
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {content.metrics.map((metric) => (
@@ -47,20 +84,28 @@ export function WorkArticle({ content }: { content: WorkContent }) {
         </div>
       )}
       <div className="mt-14 grid gap-10">
-        {content.sections.map((section) => (
-          <section key={section.id} aria-labelledby={`${section.id}-heading`}>
-            <h2
-              id={`${section.id}-heading`}
-              className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase"
-            >
+        {content.sections.map((section) => "sections" in section ? (
+          <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="scroll-mt-8">
+            <h2 id={`${section.id}-heading`} className="font-heading text-3xl font-medium text-foreground">
               {section.label}
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-foreground/85">
-              {section.body}
-            </p>
+            <div className="mt-5 grid gap-8">
+              {section.sections.map((detail) => (
+                <WorkDetail key={detail.id} section={detail} media={content.media} nested />
+              ))}
+            </div>
           </section>
-        ))}
+        ) : <WorkDetail key={section.id} section={section} media={content.media} />)}
       </div>
+      {content.productLink && (
+        <div className="mt-10 max-w-xl border-t border-border pt-4">
+          <a href={content.productLink.href} className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            {content.productLink.label}
+            <ArrowUpRight aria-hidden className="size-4" />
+          </a>
+          <p className="text-sm leading-relaxed text-muted-foreground">{content.productLink.note}</p>
+        </div>
+      )}
     </article>
   );
 }
