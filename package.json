@@ -18,6 +18,7 @@
     "@tsparticles/engine": "^4.5.4",
     "@tsparticles/react": "^4.5.4",
     "@tsparticles/slim": "^4.5.4",
+    "@vercel/analytics": "^2.0.1",
     "ai": "^6.0.283",
     "framer-motion": "^13.3.0",
     "lucide-react": "^1.46.0",

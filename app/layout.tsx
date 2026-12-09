@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { Analytics } from "@vercel/analytics/next";
 import {
   Cormorant_Garamond,
   IBM_Plex_Mono,
@@ -55,6 +56,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             {children}
           </div>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );

@@ -726,3 +726,10 @@
 - Applied dark-mode inversion to the monochrome GitHub, GitHub Copilot, Cursor, Codex and Vercel marks while leaving their light-mode logos unchanged. Replaced the small Vercel wordmark with its local triangular mark so it remains legible at the grid's icon size.
 - Chromium verified all five SVGs load with `invert(1)` in dark mode and without filters in light mode. TypeScript, targeted ESLint and `git diff --check` passed.
 - Next task: user visual review of Tech Stack icon contrast in both themes.
+
+## Add Vercel Analytics
+
+- Added the Vercel Analytics component to the root layout so it is available across routes.
+- Changed `app/layout.tsx`; the Analytics dependency was already added in `package.json` and `package-lock.json`.
+- TypeScript, targeted ESLint, and `git diff --check` passed.
+- Remaining blockers: none. Next: deploy to Vercel to collect analytics.
