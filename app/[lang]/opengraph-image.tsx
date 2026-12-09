@@ -1,6 +1,10 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/site";
 
+const portfolioRole = siteConfig.title;
+const topics = ["React", "Next.js", "API Integrations", "Data Products"];
+
+export const alt = `${siteConfig.name}, ${portfolioRole}. ${topics.join(", ")}.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,7 +31,7 @@ export default function OpenGraphImage() {
             color: "#9aa3ad",
           }}
         >
-          {siteConfig.title}
+          {portfolioRole}
         </div>
         <div
           style={{
@@ -48,7 +52,7 @@ export default function OpenGraphImage() {
             maxWidth: 900,
           }}
         >
-          React · Next.js · TypeScript · SEO · Indonesia
+          {topics.join(" · ")}
         </div>
       </div>
     ),

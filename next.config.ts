@@ -1,8 +1,19 @@
 import type { NextConfig } from "next";
+import { locales } from "./lib/i18n/config";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return locales.map((locale) => ({
+      source: `/${locale}/work/trainge-seo-i18n`,
+      destination: `/${locale}/work/trainge`,
+      permanent: true,
+    }));
+  },
+  outputFileTracingExcludes: {
+    "/*": ["./model-backups/**/*"],
+  },
   experimental: {
-    optimizePackageImports: ["lucide-react", "react-icons"],
+    optimizePackageImports: ["lucide-react"],
   },
   allowedDevOrigins: [
     "192.168.100.9",
@@ -12,14 +23,6 @@ const nextConfig: NextConfig = {
     "*.ngrok.io",
     "*.trycloudflare.com",
   ],
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
-  },
 };
 
 export default nextConfig;

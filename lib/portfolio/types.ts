@@ -1,61 +1,129 @@
 export type TextLink = {
+  key: string;
+  icon: "linkedin" | "github" | "cv";
   href: string;
   label: string;
   external?: boolean;
+  download?: boolean;
 };
-
-export type Proof = {
-  id: string;
-  figure: string;
-  caption: string;
-};
-
-export type WorkCategory = "frontend" | "fullstack" | "data";
 
 export type WorkSummary = {
   href: string;
   name: string;
   company: string;
-  summary: string;
-  impact: string;
-  stack: string;
-  category: WorkCategory;
+  description: string;
+  logo?: string;
+  preview?: WorkMedia;
+  result?: Metric;
 };
 
-export type WorkFilter = {
-  id: "all" | WorkCategory;
-  label: string;
+export type WorkMedia = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  label?: string;
+  section?: "problem" | "solution" | "room-calendar" | "proof";
 };
+
+export type WorkShowcaseSection =
+  | "problem"
+  | "role"
+  | "solution"
+  | "result"
+  | "proof"
+  | "venue-booking"
+  | "room-calendar"
+  | "body-composition"
+  | "technical-seo";
 
 export type WorkSection = {
   id: string;
   label: string;
   body: string;
+  feature?: true;
+};
+
+export type WorkSectionGroup = {
+  id: string;
+  label: string;
+  sections: WorkSection[];
+};
+
+export type Certification = {
+  name: string;
+  issuer: string;
+  date: string;
+  credentialId?: string;
+  skills?: string[];
+  url?: string;
+  expires?: string;
+};
+
+export type Recommendation = {
+  name: string;
+  role: string;
+  company: string;
+  quote: string;
+  date: string;
+  relationship: string;
+};
+
+export type Interest = {
+  label: string;
+  summary: string;
+  icon?: string;
 };
 
 export type HomeContent = {
   name: string;
   role: string;
-  location: string;
-  tagline: string;
-  hireKicker: string;
-  exploreLabel: string;
   lead: string;
   links: TextLink[];
-  proofTitle: string;
-  proofs: Proof[];
-  workTitle: string;
-  workLead: string;
+  selectedWorkTitle: string;
+  portfolioBuild: { href: string; label: string };
   works: WorkSummary[];
-  workFilters: WorkFilter[];
-  openLabel: string;
-  impactLabel: string;
-  stackLabel: string;
-  classifiedLabel: string;
-  aboutTitle: string;
+  techStackLabel: string;
+  techStackGroups: {
+    frontend: string;
+    seo: string;
+    mobile: string;
+    backend: string;
+    data: string;
+    cloud: string;
+    cicd: string;
+    testing: string;
+    gameDevelopment: string;
+    ai: string;
+  };
+  skillsLabel: string;
+  skills: {
+    id: string;
+    label: string;
+    detail: string;
+    workLink?: { href: string; label: string };
+  }[];
   educationLabel: string;
   education: string;
+  educationGpa?: string;
+  educationActivities?: string;
   credentials: { label: string; value: string }[];
+  certificationLabels: { title: string; validUntil: string; more: string };
+  certifications: Certification[];
+  testimonials: {
+    title: string;
+    description: string;
+    pauseLabel: string;
+    playLabel: string;
+    recommendations: Recommendation[];
+  };
+  interests: Interest[];
+};
+
+export type Metric = {
+  label: string;
+  value: string;
 };
 
 export type WorkContent = {
@@ -63,12 +131,15 @@ export type WorkContent = {
   backLabel: string;
   name: string;
   company: string;
+  productLink?: { href: string; label: string; note: string };
+  media: WorkMedia[];
+  showcase?: WorkMedia;
+  sectionShowcases?: Partial<Record<WorkShowcaseSection, WorkMedia>>;
   description: string;
-  impactLabel: string;
-  impact: string;
   stackLabel: string;
   stack: string;
-  sections: WorkSection[];
+  metrics?: Metric[];
+  sections: (WorkSection | WorkSectionGroup)[];
 };
 
 export type MissingContent = {

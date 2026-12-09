@@ -20,7 +20,7 @@ export const richardData = {
   education: {
     degree: "B.S. in Computer Science",
     school: "Binus University",
-    gpa: "3.71",
+    gpa: "3.71/4.00",
   },
 
   certifications: [
@@ -39,55 +39,104 @@ export const richardData = {
 
   experience: [
     {
-      company: "PropertyLimBrothers",
-      location: "Singapore",
-      project: "Market Capitalization View",
-      description:
-        "Interactive data analytics interface for analyzing Singapore property market trends and pricing.",
-      impact: "Cut user research time by up to 30%.",
-      stack: ["React.js", "Next.js", "Data Analytics"],
-    },
-    {
       company: "Trainge",
       location: "Taiwan",
-      project: "SEO & i18n Architecture",
+      project: "Marketplace Booking, SEO & Release Pipeline",
       description:
-        "SEO architecture overhaul, Google Merchant Center integration, multi-language (i18n) architecture, and a dynamic scheduling calendar system.",
+        "Built month, week, day, and agenda views for booking, with slot-overlap checks in the interface. Set up automated Bitbucket releases with lint and Jest/React Testing Library checks. Worked on technical SEO, Merchant Center feeds, localization, and Zustand state management.",
       impact:
-        "Lighthouse SEO score rose from 60 to 90. Google Merchant indexed products grew 2.5x, from about 1,400 to about 3,500.",
-      stack: ["Next.js", "JSON-LD Structured Data", "i18n Framework", "Tailwind CSS"],
+        "Lighthouse SEO score rose from 60 to 90. The reported Merchant Center product count rose from about 1,400 to 3,500. The product status behind the count is unspecified.",
+      stack: [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "i18next",
+        "Zustand",
+        "JSON-LD",
+        "Bitbucket Pipelines",
+        "Jest",
+        "React Testing Library",
+        "Cypress",
+      ],
     },
     {
       company: "Shopee",
       location: "Indonesia",
-      project: "High-Scale Transaction System & SEO",
+      project: "Lending Admin Tools & Campaign Games",
       description:
-        "Developed and scaled a high-capacity daily transaction system, plus organic search optimization.",
+        "Worked at Shopee for 3 years and 7 months as Junior Engineer, Game Engineer, and Full Stack Engineer. Built and maintained lending admin interfaces for buyer loans, seller loans, and fast escrow. The scope was primarily front end, with some backend contributions.",
       impact:
-        "Handled roughly 14,000 daily operations reliably on Ceph Distributed Storage. SEO score rose from 45 to 92, with organic traffic up 35% within 3 months.",
-      stack: ["Node.js", "Python", "Ceph Distributed Storage", "PostgreSQL", "Elasticsearch"],
+        "The lending system reportedly handled about 14,000 daily operations. The separate Treasure Chest campaign game reached a reported 60 FPS.",
+      stack: ["JavaScript", "TypeScript", "Cocos Creator", "MySQL"],
+    },
+    {
+      company: "PropertyLimBrothers",
+      location: "Singapore",
+      project: "Singapore Property Analytics Dashboard",
+      description:
+        "During five months at PropertyLimBrothers, built interactive charts and heatmaps, shareable URL filters, and virtualized data views. Integrated REST APIs with limited backend support.",
+      impact:
+        "The production dataset contained 600,000+ records. Reported up to 30% less research time. The baseline, period, and sample size are unavailable for public review.",
+      stack: [
+        "React",
+        "TypeScript",
+        "Next.js (SSR/ISR)",
+        "Tailwind CSS",
+        "REST APIs",
+      ],
+    },
+  ],
+
+  personalProjects: [
+    {
+      project: "Wedding Invitation & RSVP",
+      description:
+        "Built the invitation and RSVP interface independently. Used personalized invitation paths, Firebase Authentication checks, and Firestore to track attendance and dietary responses. Full guest flows use personal links, and guest records are private.",
+      stack: [
+        "React",
+        "Tailwind CSS",
+        "Firebase Authentication",
+        "Cloud Firestore",
+        "Vercel",
+      ],
     },
   ],
 
   techStack: {
-    frontend: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-    backend: ["Node.js", "Python"],
-    dataAndInfra: ["PostgreSQL", "Elasticsearch", "Ceph Distributed Storage"],
-    cloud: ["AWS"],
-    practices: ["SEO architecture", "i18n / multi-language systems", "JSON-LD structured data"],
+    frontend: [
+      "JavaScript",
+      "Semantic HTML",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Zustand",
+      "React Query",
+      "Framer Motion",
+    ],
+    mobile: ["Flutter", "Dart"],
+    backend: ["Node.js", "NestJS", "Python", "REST APIs"],
+    dataAndInfra: [
+      "PostgreSQL",
+      "MySQL",
+      "Elasticsearch",
+      "Ceph Distributed Storage",
+      "Amazon DynamoDB",
+      "SAS",
+    ],
+    cloud: ["AWS", "EC2", "S3", "RDS", "GCP", "Cloud Run", "Docker"],
+    testing: ["Cypress (end-to-end)", "Jest (unit testing)"],
+    gameDevelopment: ["Cocos Creator"],
+    practices: [
+      "SEO architecture",
+      "JSON-LD structured data",
+      "i18n / multi-language systems",
+      "Core Web Vitals",
+      "AI-assisted prototyping and debugging, with code review and browser testing",
+      "CI / CD",
+      "Git",
+    ],
   },
-
-  /**
-   * RPG-style skill ratings, 0–100, grounded in shipped work
-   * (not self-grade inflation). Education stays here for detail questions only.
-   */
-  skillStats: [
-    { id: "frontend", level: 92 },
-    { id: "seo", level: 90 },
-    { id: "fullstack", level: 86 },
-    { id: "systems", level: 84 },
-    { id: "cloud", level: 72 },
-  ] as const,
 
   interests: {
     photography: {
@@ -97,7 +146,8 @@ export const richardData = {
     },
     music: {
       label: "Music",
-      summary: "Listens mostly to instrumental and cinematic arrangements while working.",
+      summary:
+        "Listens mostly to instrumental and cinematic arrangements while working.",
     },
     travel: {
       label: "Travel & History",
@@ -125,9 +175,7 @@ export const richardData = {
     {
       question: "What roles is Richard most interested in?",
       answer:
-        "Richard is most interested in Front-End or Full-Stack engineering roles that involve React / Next.js product work, especially where performance, SEO, or system scalability matter.",
+        "Richard is most interested in Full-Stack Engineer roles focused on React / Next.js products, API integration, and data-backed workflows, especially where performance, SEO, or system scalability matter.",
     },
   ],
 } as const;
-
-export type RichardData = typeof richardData;

@@ -1,103 +1,93 @@
-import { CodexArchives } from "@/components/portfolio/codex-archives";
-import { HeroDecree } from "@/components/portfolio/hero-decree";
+import Link from "next/link";
+import { CertificationsSection } from "@/components/portfolio/certifications-section";
+import { InterestsSection } from "@/components/portfolio/interests-section";
+import { LazyAskTerminal } from "@/components/portfolio/lazy-ask-terminal";
+import { PhoneScroll } from "@/components/portfolio/phone-scroll";
+import { SelectedWork } from "@/components/portfolio/selected-work";
+import { TechStack } from "@/components/portfolio/tech-stack";
+import { TestimonialsSection } from "@/components/portfolio/testimonials-section";
+import { isChatEnabled } from "@/lib/chat";
 import type { HomeContent } from "@/lib/portfolio/types";
-
-function indexLabel(index: number) {
-  return String(index + 1).padStart(2, "0");
-}
 
 export function HomeView({ content }: { content: HomeContent }) {
   return (
     <div className="flex flex-col gap-16 sm:gap-20">
-      <HeroDecree
-        name={content.name}
-        role={content.role}
-        location={content.location}
-        tagline={content.tagline}
-        hireKicker={content.hireKicker}
-        exploreLabel={content.exploreLabel}
-        proofs={content.proofs}
-        links={content.links}
-      />
-
-      <section aria-labelledby="proof-heading">
-        <h2
-          id="proof-heading"
-          className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase"
-        >
-          {content.proofTitle}
-        </h2>
-        <ol className="mt-6 divide-y divide-border border-y border-border">
-          {content.proofs.map((proof, index) => (
-            <li
-              key={proof.id}
-              className="grid gap-3 py-6 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-8 sm:py-7"
-            >
-              <span className="font-heading text-4xl leading-none font-medium text-foreground/25">
-                {indexLabel(index)}
-              </span>
-              <div>
-                <p className="font-heading text-2xl leading-snug font-medium tracking-[0.03em] text-primary sm:text-3xl">
-                  {proof.figure}
-                </p>
-                <p className="mt-2 text-sm text-muted-foreground">{proof.caption}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section aria-labelledby="work-heading" className="work-stage">
-        <div className="work-sticky">
-          <h2
-            id="work-heading"
-            className="font-heading text-4xl font-medium tracking-[0.035em] text-foreground sm:text-5xl"
-          >
-            {content.workTitle}
-          </h2>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-foreground/80">
-            {content.workLead}
-          </p>
-        </div>
-        <div className="mt-10 md:mt-0">
-          <CodexArchives
+      <PhoneScroll
+        selectedWork={
+          <SelectedWork
+            title={content.selectedWorkTitle}
             works={content.works}
-            workFilters={content.workFilters}
-            openLabel={content.openLabel}
-            impactLabel={content.impactLabel}
-            stackLabel={content.stackLabel}
-            classifiedLabel={content.classifiedLabel}
+            portfolioBuild={content.portfolioBuild}
           />
-        </div>
-      </section>
-
-      <section aria-labelledby="about-heading">
-        <h2
-          id="about-heading"
-          className="font-heading text-4xl font-medium tracking-[0.035em] text-foreground"
-        >
-          {content.aboutTitle}
-        </h2>
-        <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/85">
-          {content.lead}
-        </p>
-        <div className="mt-8">
-          <p className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-            {content.educationLabel}
-          </p>
-          <p className="mt-2 text-sm text-foreground">{content.education}</p>
-        </div>
-        <dl className="mt-6 grid gap-4">
-          {content.credentials.map((item) => (
-            <div key={item.label}>
-              <dt className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-                {item.label}
-              </dt>
-              <dd className="mt-1 text-sm text-foreground">{item.value}</dd>
+        }
+        techStack={<TechStack title={content.techStackLabel} labels={content.techStackGroups} />}
+        after={isChatEnabled() ? <LazyAskTerminal /> : null}
+        intro={{
+          name: content.name,
+          role: content.role,
+          lead: content.lead,
+          links: content.links,
+        }}
+      >
+        <section aria-labelledby="skills-heading">
+          <h2
+            id="skills-heading"
+            className="font-heading text-3xl font-medium tracking-[0.035em] text-foreground"
+          >
+            {content.skillsLabel}
+          </h2>
+          <dl className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+            {content.skills.map((skill) => (
+              <div key={skill.id}>
+                <dt className="text-sm font-medium text-foreground">{skill.label}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {skill.detail}
+                  {skill.workLink && (
+                    <Link
+                      href={skill.workLink.href}
+                      prefetch={false}
+                      className="mt-1 block w-fit rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+                    >
+                      {skill.workLink.label}
+                    </Link>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <dl className="mt-6 grid gap-x-6 gap-y-4 border-t border-border pt-5 sm:grid-cols-2">
+            <div>
+              <dt className="text-sm font-medium text-foreground">{content.educationLabel}</dt>
+              <dd className="mt-1 text-sm text-muted-foreground">{content.education}</dd>
             </div>
-          ))}
-        </dl>
-      </section>
+            {content.educationGpa && (
+              <div>
+                <dt className="text-sm font-medium text-foreground">GPA</dt>
+                <dd className="mt-1 text-sm text-muted-foreground">{content.educationGpa}</dd>
+              </div>
+            )}
+            {content.educationActivities && (
+              <div>
+                <dt className="text-sm font-medium text-foreground">Activities</dt>
+                <dd className="mt-1 text-sm text-muted-foreground">{content.educationActivities}</dd>
+              </div>
+            )}
+            {content.credentials.map((item) => (
+              <div key={item.label}>
+                <dt className="text-sm font-medium text-foreground">{item.label}</dt>
+                <dd className="mt-1 text-sm text-muted-foreground">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <CertificationsSection
+            label={content.certificationLabels.more}
+            certifications={content.certifications}
+            visibleCount={3}
+          />
+        </section>
+      </PhoneScroll>
+      <TestimonialsSection {...content.testimonials} />
+      <InterestsSection interests={content.interests} />
     </div>
   );
 }

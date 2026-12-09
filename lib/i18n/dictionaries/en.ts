@@ -1,65 +1,319 @@
-import { siteConfig } from "@/lib/site";
-
 export const en = {
   meta: {
-    title: "Richard Rinaldy | React & Next.js Engineer, Indonesia",
+    title: "Richard Rinaldy | Full-Stack Engineer · React & Next.js",
     description:
-      "Richard Rinaldy is a Full-Stack & Front-End engineer in Tangerang. React, Next.js, TypeScript, and measurable SEO across Singapore, Taiwan, and Indonesia.",
+      "Full-stack engineer in Tangerang, Indonesia focused on React/Next.js products, API integrations, and data-rich workflows. Explore work in scheduling, lending tools, property analytics, and more.",
   },
   apps: {
-    portfolio: "Portfolio",
-    chatbot: "Ask AI",
-    interests: "Interests",
-    linkedin: "LinkedIn",
     github: "GitHub",
-    email: "Email",
-    contact: "Contact",
-  },
-  hero: {
-    tagline:
-      `React & Next.js engineer in Tangerang — SEO and scale for Singapore, Taiwan, and Indonesia since ${siteConfig.careerStartYear}.`,
-    scrollHint: "Scroll to enter",
-  },
-  shell: {
-    proof: "Selected proof",
-    about: "About",
-    exploreCodex: "Explore Codex",
-    classified: "Classified",
   },
   about: {
-    role: "Full-Stack & Front-End Software Engineer",
-    lead:
-      "I'm Richard Rinaldy, a Full-Stack Software Engineer in Tangerang. I ship React and Next.js products, scale high-volume systems, and turn SEO into traffic you can measure — work across Singapore, Taiwan, and Indonesia.",
-    hireKicker: "Open to full-time roles",
-    contactEmail: "Email",
+    role: "Full-Stack Engineer · Product-focused",
+    lead: "I build product experiences across the stack, from React and Next.js interfaces to API integrations and data-backed workflows. My work spans scheduling products, lending tools, and property analytics.",
     contactLinkedIn: "LinkedIn",
-    skillsLabel: "Skills",
+    downloadCv: "Download CV",
+    techStackLabel: "Tech Stack",
+    techStackGroups: {
+      frontend: "Front-End",
+      seo: "SEO & Tracking",
+      mobile: "Mobile",
+      backend: "Back-End",
+      data: "Data & Analytics",
+      cloud: "Cloud",
+      cicd: "CI/CD",
+      testing: "Testing",
+      gameDevelopment: "Game development",
+      ai: "AI & Copilot",
+    },
+    skillsLabel: "Engineering Skills",
     educationLabel: "Education",
-    education: "B.S. Computer Science · Binus University · GPA 3.71",
+    education: "B.S. in Computer Science · Binus University",
+    educationGpa: "3.71/4.00",
+    educationActivities:
+      "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
     skills: {
-      frontend: { label: "Front-End", detail: "React · Next.js · TypeScript" },
-      seo: { label: "SEO & i18n", detail: "Lighthouse · Merchant · locales" },
-      fullstack: { label: "Full-Stack", detail: "Node.js · Python" },
-      systems: { label: "Systems", detail: "Scale · storage · search" },
-      cloud: { label: "Cloud", detail: "AWS" },
+      frontend: {
+        label: "Interactive interfaces",
+        detail:
+          "Built Trainge’s calendar views and virtualized dense results in PLB’s property dashboard.",
+      },
+      seo: {
+        label: "Technical SEO & localization",
+        detail:
+          "Worked on locale routing, hreflang, JSON-LD, and Merchant Center product feeds at Trainge.",
+      },
+      fullstack: {
+        label: "API integration",
+        detail:
+          "Integrated REST APIs in PLB’s dashboard and built admin interfaces for Shopee’s lending and escrow workflows.",
+      },
+      systems: {
+        label: "Data & storage",
+        detail:
+          "Work with relational data, search indexes, and distributed storage.",
+      },
+      cloud: {
+        label: "Cloud deployment",
+        detail:
+          "Deploy applications to Cloud Run and work with managed compute, storage, and databases.",
+      },
+      cicd: {
+        label: "CI/CD & version control",
+        detail:
+          "Work with Git, GitHub Actions, and Jenkins for automated builds, testing, and deployment pipelines.",
+      },
+      ai: {
+        label: "AI-assisted development",
+        detail:
+          "I use AI to compare options, define acceptance criteria, and investigate implementation issues. I check the changes against the codebase and verify the behavior in the browser.",
+      },
     },
     credentials: [
-      {
-        label: "Certification",
-        value: "AWS Certified Cloud Practitioner · valid until Feb 2029",
-      },
       {
         label: "Award",
         value: "1st Place — Start On: Hackathon 2021",
       },
     ],
+    certificationLabels: {
+      title: "Certification",
+      validUntil: "Valid until",
+      more: "More certifications",
+    },
+    certifications: [
+      {
+        name: "AWS Certified Cloud Practitioner",
+        issuer: "Amazon Web Services (AWS)",
+        date: "Feb 2026",
+        expires: "Feb 2029",
+        skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
+      },
+      {
+        name: "JuaraVibeCoding 2026",
+        issuer: "Google",
+        date: "Jun 2026",
+        credentialId: "JVC2605-WQHW-LC28",
+        skills: ["Vibe Coding", "User Interface Design"],
+      },
+      {
+        name: "Web Development Fundamentals",
+        issuer: "IBM",
+        date: "Aug 2025",
+        skills: ["Cascading Style Sheets (CSS)", "JavaScript"],
+      },
+      {
+        name: "Frontend Developer (React) Certificate",
+        issuer: "HackerRank",
+        date: "Aug 2025",
+        credentialId: "A210495F2499",
+        skills: ["React.js"],
+      },
+      {
+        name: "Software Engineer Intern Certificate",
+        issuer: "HackerRank",
+        date: "Aug 2025",
+        credentialId: "FBF478C84AAC",
+        skills: [],
+      },
+      {
+        name: "AWS re/Start Graduate",
+        issuer: "Amazon Web Services (AWS)",
+        date: "Jan 2026",
+        skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
+      },
+      {
+        name: "Python",
+        issuer: "Kaggle",
+        date: "Sep 2025",
+        skills: ["Python"],
+      },
+      {
+        name: "Intro to Programming",
+        issuer: "Kaggle",
+        date: "Sep 2025",
+        skills: ["Python (Programming Language)", "NumPy"],
+      },
+      {
+        name: "Software Engineer Intern Certificate",
+        issuer: "HackerRank",
+        date: "Aug 2025",
+        credentialId: "FBF478C84AAC",
+        skills: [],
+      },
+      {
+        name: "Belajar Dasar Data Science",
+        issuer: "Dicoding Indonesia",
+        date: "Dec 2024",
+        expires: "Dec 2027",
+        credentialId: "81P24E748ZOY",
+      },
+      {
+        name: "Relational Database Design",
+        issuer: "Udemy",
+        date: "May 2023",
+        credentialId: "UC-ec074443-40c6-444f-bf1c-b17b84c4f47f",
+      },
+      {
+        name: "Mastering Data Structures & Algorithms using C and C++",
+        issuer: "Udemy",
+        date: "Aug 2023",
+        credentialId: "UC-35208341-3f5b-4c9-8c75-0e2b9b62e653",
+      },
+      {
+        name: "Python Fundamentals Track",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "736cc397039763eeaeaf1a42beac949d34cd3cd3e8",
+      },
+      {
+        name: "Data Types for Data Science in Python",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "1831604291be3ee31885700a10165beec39851ef",
+      },
+      {
+        name: "Data Science for Everyone",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "2c06a0c7319a14c513958942547906309afe17f",
+      },
+      {
+        name: "Introduction to Python",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "1f66d0e6e7e0o5a9e1995318660f32d6507c0c9",
+      },
+      {
+        name: "Intermediate Python",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "4911119052cf7a32cfe2aa0b93b809d069986d4e",
+      },
+      {
+        name: "Python Data Science Toolbox (Part 1)",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "f2c669af0aa20d3c0925a1cb5ece964f210554",
+      },
+      {
+        name: "Python Data Science Toolbox (Part 2)",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "ba34b2e6df2aad1552344115246ef91180f6253",
+      },
+      {
+        name: "Data Science for Business",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "5800cce223fe62e8454a1b08f5ae7add783ab82",
+      },
+      {
+        name: "Introduction to Data Science in Python",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "d3a3c9ba17326a1f5cc900cd161fa564d30be89a",
+      },
+      {
+        name: "Data Manipulation with pandas",
+        issuer: "DataCamp",
+        date: "Sep 2020",
+        credentialId: "7f3bdab52012d99f1ff0fd5929f664610059eec93",
+      },
+    ],
+    testimonials: {
+      title: "What colleagues say",
+      description: "Recommendations from managers and teammates.",
+      pauseLabel: "Pause",
+      playLabel: "Resume",
+    },
+    recommendations: [
+      {
+        name: "Marcus Vip",
+        role: "Chief Technology Officer at PLB",
+        company: "PropertyLimBrothers",
+        quote:
+          "I'm pleased to recommend Richard who served as a Full Stack Developer at PropertyLimBrothers. Although his tenure with us was under six months, he made notable contributions to the Nucleus platform in that time and a left a strong impression on the team.",
+        date: "April 2026",
+        relationship: "Marcus Vip managed Richard directly",
+      },
+      {
+        name: "Zelha Irawan",
+        role: "Product Engineer | Senior Full Stack Developer",
+        company: "PropertyLimBrothers",
+        quote:
+          "Richard consistently takes initiative and proactively looks for ways to contribute, and it really shows in his work. He had a project that was handed over to him when I got assigned to another one, and he handled it with little to no guidance.",
+        date: "April 2025",
+        relationship: "Zelha Irawan worked with Richard on the same team",
+      },
+      {
+        name: "Ebert Lim",
+        role: "Web & Mobile App Developer",
+        company: "PropertyLimBrothers",
+        quote:
+          "I had the absolute pleasure of working alongside Richard, and I can confidently say he is one of the most diligent and reliable team members I have ever worked with.",
+        date: "April 2025",
+        relationship: "Ebert Lim worked with Richard on the same team",
+      },
+      {
+        name: "Rezvy Andrew R",
+        role: "Website Developer | Software Engineer",
+        company: "PropertyLimBrothers",
+        quote:
+          "I had the pleasure of working with Richard, whose strong technical expertise, extensive experience, and positive attitude consistently stood out.",
+        date: "April 2025",
+        relationship: "Rezvy Andrew R worked with Richard on the same team",
+      },
+      {
+        name: "David Sugiarto",
+        role: "Senior Software Engineer",
+        company: "PropertyLimBrothers",
+        quote:
+          "Richard is a hard working developer who is also a detail oriented person. he often ask a critical question while in a product feature brief.",
+        date: "June 2024",
+        relationship: "David Sugiarto worked with Richard on the same team",
+      },
+    ],
+    interests: [
+      {
+        label: "Landscape Photography",
+        summary:
+          "Shoots landscapes with manual camera settings and RAW capture, favoring wide, quiet framing.",
+        icon: "camera",
+      },
+      {
+        label: "Music",
+        summary:
+          "Listens mostly to instrumental and cinematic arrangements while working.",
+        icon: "music",
+      },
+      {
+        label: "Travel & History",
+        summary:
+          "Has traveled through Europe (France, Switzerland) and Asia (South Korea, Japan, Italy), with an interest in the history behind the places visited.",
+        icon: "map-pin",
+      },
+      {
+        label: "Fitness & Custom Tech",
+        summary:
+          "Builds custom desktop PCs (Lian Li cases, be quiet! cooling) and follows a Push-Pull-Legs (PPL) training routine.",
+        icon: "dumbbell",
+      },
+    ],
   },
   chatbot: {
     title: "Ask AI",
-    back: "Home",
-    lead: "Ask Richard's AI assistant about his experience, stack, or interests.",
-    placeholder: "Ask about Richard's work...",
-    send: "Send",
+    lead: "Open a terminal session with Richard's assistant — ask about his work, stack, or interests like ChatGPT.",
+    placeholder: "ask about Richard's work…",
+    send: "enter",
+    host: "visitor@richard-rinaldy",
+    path: "~/ask",
+    prompt: "visitor@richard:~$",
+    boot: [
+      "Ask AI v1.0 — portfolio assistant for Richard Rinaldy",
+      "Grounded in shipped work only. Type a question or run a suggestion.",
+    ],
+    suggestionsLabel: "# suggested commands",
+    thinking: "thinking…",
+    hint: "enter to send · esc to stop streaming",
     suggestions: [
       "What are Richard's main Front-End skills?",
       "How did Richard improve SEO at Trainge?",
@@ -67,115 +321,134 @@ export const en = {
     ],
     error:
       "Something went wrong, and the assistant might not be configured yet. Please reach out to Richard directly by email.",
-  },
-  interests: {
-    title: "Interests",
-    back: "Home",
-    lead: "A few things outside of shipping code.",
-    tabs: {
-      photography: "Photography",
-      music: "Music",
-      travel: "Travel",
-      fitness: "Fitness & Tech",
-    },
-    photography: {
-      intro:
-        "Landscape photography — manual camera settings, RAW capture, and wide, quiet framing.",
-      photos: [
-        {
-          alt: "Mountain ridge at sunrise",
-          src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80",
-        },
-        {
-          alt: "Still alpine lake reflecting the peaks",
-          src: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80",
-        },
-        {
-          alt: "Road cutting through a quiet forest",
-          src: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
-        },
-        {
-          alt: "Layered mountain range at dusk",
-          src: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=80",
-        },
-        {
-          alt: "Sweeping valley under an open sky",
-          src: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80",
-        },
-        {
-          alt: "Golden hour over a mountain lake",
-          src: "https://images.unsplash.com/photo-1470770903676-69b98201ea1c?auto=format&fit=crop&w=1200&q=80",
-        },
-      ],
-      placeholderNote: "Sample shots for now — real frames coming soon.",
-    },
-    music: {
-      intro: "Mostly instrumental and cinematic arrangements while working.",
-      tracks: [
-        { title: "Cinematic focus mix", mood: "Cinematic", href: "" },
-        { title: "Late-night instrumental set", mood: "Instrumental", href: "" },
-        { title: "Ambient build music", mood: "Ambient", href: "" },
-      ],
-      placeholderNote: "Placeholder tracks — real links coming soon.",
-    },
-    travel: {
-      intro:
-        "Trips across Europe and Asia, with a soft spot for the history behind each place.",
-      trips: [
-        {
-          place: "France",
-          region: "Europe",
-          note: "Cities, countryside, and centuries of history.",
-        },
-        {
-          place: "Switzerland",
-          region: "Europe",
-          note: "Alpine towns and quiet mountain views.",
-        },
-        {
-          place: "South Korea",
-          region: "Asia",
-          note: "Modern cities alongside old palaces.",
-        },
-        {
-          place: "Japan",
-          region: "Asia",
-          note: "Temples, seasons, and thoughtful design.",
-        },
-        {
-          place: "Italy",
-          region: "Europe",
-          note: "Ancient history layered into everyday streets.",
-        },
-      ],
-    },
-    fitness: {
-      intro:
-        "Building things off-screen too — one desktop part at a time, one set at a time.",
-      pcBuildTitle: "Custom PC Build",
-      pcBuild: [
-        { label: "Case", value: "Lian Li (exact model to be added)" },
-        {
-          label: "Cooling",
-          value: "be quiet! liquid cooling (exact model to be added)",
-        },
-        {
-          label: "Focus",
-          value: "Quiet, clean-cable builds with reliable thermals.",
-        },
-      ],
-      trainingTitle: "Training Philosophy",
-      trainingBody:
-        "Follows a Push-Pull-Legs (PPL) routine — consistency over intensity, built around steady progress.",
-    },
+    rateLimit:
+      "Too many questions from this network. Wait a minute, then ask about Richard's portfolio again.",
+    rejected:
+      "That request was blocked. Ask about Richard's work, stack, or background only.",
+    disabled:
+      "Ask AI is paused right now. Email or LinkedIn still reach Richard directly.",
+    budget:
+      "Ask AI hit today's site-wide limit. Check back tomorrow, or email Richard directly.",
   },
   portfolio: {
-    title: "Portfolio",
-    back: "Home",
-    lead: "Case studies in React, Next.js, SEO, and high-scale systems — shipped for teams in Singapore, Taiwan, and Indonesia.",
-    openProject: "Open project",
-    impactLabel: "Impact",
-    stackLabel: "Stack",
+    weddingSections: {
+      problem: "Why I built it",
+      role: "Building to a fixed deadline",
+      solution: "Invitations for two sessions",
+      result: "Tracking guest responses",
+      proof: "Invitation preview",
+    },
+    productLinks: {
+      trainge: {
+        label: "Open Trainge Calendar",
+        note: "Access may depend on your region or account.",
+      },
+      "wedding-rsvp": {
+        label: "Open the invitation site",
+        note: "The full RSVP flow requires a personal invitation link.",
+      },
+    },
+    traingeWork: {
+      venueBooking: "Venue Booking",
+      roomCalendar: {
+        label: "Calendar & Scheduling",
+        body: "Personal trainers and gym or venue owners use the calendar to see their schedules. Customers can also see their bookings in the Trainge app. The room view shows overlapping bookings side by side.",
+      },
+      bodyComposition: {
+        label: "Body Composition Tracking",
+        body: "I built charts for weight, muscle mass, and other body composition measurements recorded by a connected scale. I fetched the readings through the existing API and displayed them as a history, so users could compare their latest readings with earlier measurements and spot changes over time.",
+      },
+      technicalSeo: {
+        label: "Technical SEO & Localization",
+        body: "Some pages had duplicate H1 headings or skipped from H1 to H3. I reorganized the headings so each page had a clear title and logically nested sections. I also corrected errors and filled in missing fields in the JSON-LD. I worked on language-specific URLs, hreflang, and the Google Merchant Center product feed.",
+      },
+    },
+    media: {
+      traingeVenue: {
+        alt: "Venue schedule with a date picker, a grid of bookable time slots, and two selected slots in the cart.",
+        caption:
+          "Trainge Venue Booking with sample data. Compare availability and select slots before checkout.",
+      },
+      traingeCourse: {
+        label: "Before · Course Booking",
+        alt: "Trainge course schedule with a date picker and a Book control for a private appointment.",
+        caption:
+          "Customers had to try adding each slot to their cart to find out whether it was still available.",
+      },
+      traingeVenueAfter: {
+        label: "After · Venue Booking",
+        alt: "Trainge venue booking grid with available time slots and two selected slots shown in the cart.",
+        caption:
+          "The venue schedule shows availability before customers add a slot to their cart. Shown with sample bookings.",
+      },
+      traingeRoom: {
+        label: "Room view",
+        alt: "Trainge Room Calendar with bookings side by side on the same time grid.",
+        caption: "The Room Calendar day view with sample bookings.",
+      },
+      traingeAgenda: {
+        label: "Schedule view",
+        alt: "Trainge calendar with a date picker and an agenda of classes and time off grouped by day.",
+        caption: "The agenda lists bookings and blocked time in date order.",
+      },
+      plbMarket: {
+        alt: "Historical property dashboard table showing district prices, demand indicators, and trendlines.",
+        caption:
+          "Archived screenshot of Market Capitalization View. The columns compare prices, demand, and trends by Singapore district.",
+      },
+      portfolio3d: {
+        alt: "Spider-Man emerges from a tilted 3D phone with the Empire State Building visible through the display.",
+        caption:
+          "Desktop showcase captured in Chromium near the end of the scroll-driven turn.",
+      },
+      weddingHero: {
+        alt: "Wedding invitation hero with a pink bouquet and wedding rings, captioned 'She said yes.'",
+        caption:
+          "Love Story — The Promise chapter of the digital wedding invitation.",
+      },
+      weddingCouple: {
+        alt: "The Couple section showing groom John Doe and bride Jane Doe with their individual portraits.",
+        caption: "Introducing the couple with photos and family introductions.",
+      },
+      weddingGallery1: {
+        alt: "Pre-wedding photo of a bridal bouquet held by two hands.",
+        caption: "Pre-wedding gallery — bridal bouquet detail.",
+      },
+      weddingGallery2: {
+        alt: "Pre-wedding photo of the couple embracing on a pebble beach.",
+        caption: "Pre-wedding gallery — couple by the sea.",
+      },
+      weddingGallery3: {
+        alt: "Pre-wedding close-up of the couple holding hands.",
+        caption: "Pre-wedding gallery — holding hands.",
+      },
+      weddingGallery4: {
+        alt: "Pre-wedding photo of the couple walking under confetti with bridesmaids.",
+        caption: "Pre-wedding gallery — confetti celebration.",
+      },
+      weddingGallery5: {
+        alt: "Pre-wedding photo of a uniformed officer walking with the bride.",
+        caption: "Pre-wedding gallery — procession.",
+      },
+      weddingGallery6: {
+        alt: "Pre-wedding photo of the couple under a veil with a building background.",
+        caption: "Pre-wedding gallery — veil portrait.",
+      },
+      weddingCountdown: {
+        alt: "Countdown timer showing days, hours, minutes, and seconds until the wedding.",
+        caption: "The Celebration — counting down to the big day.",
+      },
+      weddingLocation: {
+        alt: "Event location screen with live stream and reception details at Ayana Bali.",
+        caption: "Event Location — live stream and ceremony venue.",
+      },
+      weddingGuestbook: {
+        alt: "Digital guest book with name, message, and RSVP attendance options.",
+        caption: "Guest Book — RSVP confirmation and message form.",
+      },
+    },
+    selectedWork: "Selected work",
+    stackLabel: "Stack:",
     sections: {
       problem: "Problem",
       role: "Role",
@@ -183,81 +456,112 @@ export const en = {
       result: "Result",
       proof: "Proof",
     },
-    categories: {
-      all: "All",
-      frontend: "Front-End",
-      fullstack: "Full-Stack",
-      data: "Data & Analytics",
-    },
-    projects: [
-      {
-        name: "Market Capitalization View",
+    projects: {
+      "propertylimbrothers-market-view": {
+        name: "Singapore Property Analytics Dashboard",
         company: "PropertyLimBrothers · Singapore",
-        tag: "React · Next.js · Analytics",
-        category: "data",
+        featuredMetric: {
+          label: "Property transaction records",
+          value: "600k+",
+        },
         description:
-          "Interactive data analytics interface for Singapore property market trends and pricing.",
-        impact: "Cut user research time by up to 30%.",
-        stack: "React.js, Next.js, Data Analytics",
-        href: "",
-        relatedSkills: ["frontend"],
+          "I built the front end of Market Capitalization View, a dashboard for comparing Singapore property prices and trends across more than 600,000 transaction records.",
+        stack:
+          "React, TypeScript, Next.js (SSR/ISR), Tailwind CSS, REST API integration",
+        metrics: [],
         problem:
-          "Analysts compared Singapore property prices across scattered views, so research took too long. The market view had to stay fast inside the existing React and Next.js product.",
-        role:
-          "Owned the interactive Market Capitalization View: filters, comparison states, and the analyst layout. Defined the metrics with the Singapore team.",
+          "Property analysts needed to compare prices, demand, and historical trends across districts in one workspace.",
+        role: "Over five months at PropertyLimBrothers, I focused on interactive charts, filters, shared URLs, and client-side performance. I integrated existing REST APIs and provided limited backend support.",
         solution:
-          "Built one analytics surface for trends and pricing, kept filters and comparisons in a single view, and shipped the interface in React and Next.js.",
-        result: "Cut user research time by up to 30%.",
+          "I built trend charts and heatmaps, synchronized filters with Next.js query parameters, and virtualized dense results so the browser mounted fewer rows.",
+        result:
+          "Analysts could reuse a filtered view through a shared URL and compare Singapore districts in one dashboard. The 600,000+ figure describes the platform’s dataset.",
         proof:
-          "There is no public URL for this internal product. The figure above is the outcome that can be shared.",
+          "The dashboard has been retired. The archived screenshot shows the original comparison table.",
       },
-      {
-        name: "SEO & i18n Architecture",
+      trainge: {
+        name: "Booking & Scheduling at Trainge",
         company: "Trainge · Taiwan",
-        tag: "Next.js · SEO · i18n",
-        category: "frontend",
         description:
-          "SEO architecture overhaul, Google Merchant Center integration, multi-language (i18n), and a dynamic calendar system.",
-        impact:
-          "Lighthouse SEO 60 → 90; Google Merchant indexed products 2.5× (1,400 → ~3,500).",
-        stack: "Next.js, JSON-LD, i18n, Tailwind CSS",
-        href: "",
-        relatedSkills: ["seo", "frontend"],
+          "I made slot availability visible before checkout and built calendar views for trainers, venue owners, and customers.",
+        stack:
+          "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
+        metrics: [],
         problem:
-          "Search and product feeds were hard to discover across languages. Lighthouse SEO sat at 60, and Merchant Center indexed about 1,400 products.",
-        role:
-          "Owned the SEO architecture, JSON-LD, and i18n routing, and worked with the product team on a dynamic scheduling calendar.",
+          "Customers often found out a time slot was fully booked only when they tried adding it to their cart. They had to go back to the schedule, pick another time, and try again.",
+        role: "As a Front End Engineer at Trainge, I built booking and calendar features, worked on multilingual discovery, and set up Bitbucket Pipelines to run Cypress and unit tests before merge.",
         solution:
-          "Rebuilt metadata and hreflang, added JSON-LD structured data, connected Google Merchant Center, and shipped the calendar in Next.js.",
+          "I added slot availability to the venue booking schedule so customers could compare open times and pick a slot before adding it to their cart.",
         result:
-          "Lighthouse SEO moved from 60 to 90. Indexed products grew from about 1,400 to about 3,500.",
+          "Customers can compare available times in one place and choose a slot without using the cart to check availability.",
         proof:
-          "These are the measured outcomes that can be shared publicly. Further detail is available in conversation.",
+          "The screenshots show the earlier Course Booking flow and the venue schedule with availability visible before checkout.",
       },
-      {
-        name: "High-Scale Transactions & SEO",
+      "shopee-scale-and-seo": {
+        name: "Lending Admin Tools & Campaign Games",
         company: "Shopee · Indonesia",
-        tag: "Node.js · Storage · Search",
-        category: "fullstack",
+        featuredMetric: {
+          label: "Operational scope",
+          value: "Lending & escrow",
+        },
         description:
-          "Built and scaled high-capacity transaction systems with organic search optimization.",
-        impact:
-          "~14,000 daily operations on Ceph Storage; SEO 45 → 92; +35% organic traffic in 3 months.",
-        stack: "Node.js, Python, Ceph, PostgreSQL, Elasticsearch",
-        href: "",
-        relatedSkills: ["fullstack", "systems", "seo"],
+          "I built internal interfaces for lending and escrow operations after working on Shopee’s in-app campaign games.",
+        stack: "JavaScript, TypeScript, Cocos Creator, MySQL",
+        metrics: [
+          { label: "Reported system operations per day", value: "~14,000" },
+          { label: "Reported Treasure Chest frame rate", value: "60 FPS" },
+        ],
         problem:
-          "Daily transactions had to stay reliable at high volume, and organic search was weak. Lighthouse SEO started at 45.",
-        role:
-          "Owned scaling the transaction path and the SEO improvements on the same product surface, with the platform team on storage and search.",
+          "Operations teams used admin tools to support buyer loans, seller loans, and fast escrow.",
+        role: "I progressed from Junior Engineer to Game Engineer to Full Stack Engineer. My lending work was mainly on the front end, with some backend contributions.",
         solution:
-          "Scaled the transaction system on Ceph distributed storage, used PostgreSQL and Elasticsearch where the workload needed them, and applied the same SEO practice on the front end.",
+          "I developed and maintained admin-facing features for the lending operations team. In my earlier Game Engineer role, I built the Treasure Chest campaign mini-game and optimized its rendering and asset loading.",
         result:
-          "About 14,000 daily operations held reliably. SEO moved from 45 to 92, and organic traffic rose 35% within 3 months.",
+          "The lending tools supported day-to-day operations. The reported daily operations figure describes the entire lending system. The reported frame rate refers to the separate campaign game.",
         proof:
-          "This work is not a public personal repository. The figures above are the outcomes that can be shared.",
+          "The lending tools are internal, and the campaign game ran inside the Shopee app.",
       },
-    ],
+      "wedding-rsvp": {
+        name: "Wedding Invitation & RSVP",
+        company: "Personal project",
+        description:
+          "I built the digital invitation for my own wedding, with separate invitations for the morning and evening sessions and one place to track RSVPs.",
+        stack:
+          "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
+        metrics: [],
+        problem:
+          "I couldn't find a digital invitation vendor that fit what we needed. We were inviting different groups to the morning and evening sessions, and vendors typically charged extra for that kind of customization. I decided to build the invitation myself.",
+        role: "The wedding date was fixed. I built the app in two weeks and prioritized the flow that had to work before I sent the links, from opening the right invitation to recording an RSVP. I used AI to generate code, then reviewed the features myself and used black-box testing to check the app from a guest's perspective.",
+        solution:
+          "I gave each guest a personal link that opened the invitation for their morning or evening session. Cloud Firestore stored the guest list and their RSVP responses.",
+        result:
+          "I could see who had accepted and who couldn't attend in one list. Those responses helped me plan the headcount ahead of the wedding.",
+        proof:
+          "The preview shows the invitation design. The guest list and RSVP responses are private.",
+      },
+      "portfolio-3d": {
+        name: "How I Built This Portfolio",
+        company: "Personal project",
+        featuredMetric: { label: "Desktop GLB assets", value: "2.73 MB" },
+        description:
+          "I used AI to compare 3D asset options and investigate rendering issues, then checked the result in the browser.",
+        stack:
+          "Next.js, React Three Fiber, Three.js, Framer Motion, Meshopt, KTX2",
+        metrics: [
+          { label: "Building GLB", value: "0.99 MB" },
+          { label: "GLB requests in mobile test", value: "0" },
+        ],
+        problem:
+          "The 3D phone needed a building with visible depth as the phone turns. A pre-rendered WebP was small, but the composition I wanted needed a perspective that changes with the scene.",
+        role: "I set the visual requirements, compared WebP and GLB approaches with AI, and chose to keep a real 3D building. I directed the iterations around depth, clipping, and what should load on mobile.",
+        solution:
+          "AI helped investigate asset size, framing, and clipping. The shipped scene uses a compressed building GLB with Meshopt geometry and KTX2 textures. I also used AI to compare how to present work with restricted access and chose screenshots and readable case studies for Trainge and PLB.",
+        result:
+          "The building GLB is 993,612 bytes. The three current desktop GLBs total 2,727,672 bytes. The portfolio omits the live 3D scene on mobile.",
+        proof:
+          "In Chromium, the scene rendered at 1440 px with the three GLB requests and the 390 px homepage requested none. I used scroll captures to inspect the framing, including when scrolling back. The byte counts cover model files.",
+      },
+    },
   },
   notFound: {
     kicker: "HTTP 404",
@@ -266,15 +570,25 @@ export const en = {
     home: "Home",
     pathLabel: "GET",
   },
+  phonePreview: {
+    loadingScene: "Loading the 3D scene…",
+    unavailable: "The 3D scene is unavailable.",
+    title: "3D phone preview",
+    viewingAngle: "Viewing angle",
+    front: "Front",
+    side: "Side",
+    back: "Back",
+    description: "3D phone and Spider-Man viewed at {angle} degrees.",
+    loading: "Loading character…",
+  },
   a11y: {
     switchToLight: "Switch to light mode",
     switchToDark: "Switch to dark mode",
     language: "Language",
-    openMenu: "Open menu",
-    closeMenu: "Close menu",
-    close: "Close",
-    theme: "Theme",
     skipToContent: "Skip to content",
+    phoneAnimation: "A 3D phone rotates as Spider-Man emerges from its screen.",
+    sendQuestion: "Send question (Enter)",
+    stopResponse: "Stop response (Esc)",
   },
 };
 

@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
+import { PhoneCharacterCredit } from "@/components/portfolio/phone-character-credit";
 import { SiteShell } from "@/components/portfolio/site-shell";
 import { WorkArticle } from "@/components/portfolio/work-article";
 import { hasLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { composeWork } from "@/lib/portfolio/compose-work";
-import { isWorkSlug, workSlugs } from "@/lib/portfolio/work-slugs";
+import { isWorkSlug, portfolioBuildSlug, workSlugs } from "@/lib/portfolio/work-slugs";
 import {
   buildWorkJsonLd,
   getSiteUrl,
@@ -24,9 +25,10 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/[lang]/work/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!hasLocale(lang) || !isWorkSlug(slug)) return {};
 
@@ -35,6 +37,7 @@ export async function generateMetadata({
   const siteUrl = getSiteUrl();
   const pageUrl = getWorkUrl(lang, slug, siteUrl);
   const title = `${work.name} | ${siteConfig.name}`;
+  const inherited = await parent;
 
   return {
     title,
@@ -49,7 +52,17 @@ export async function generateMetadata({
       title,
       description: work.description,
       locale: ogLocale[lang],
+      alternateLocale: locales
+        .filter((locale) => locale !== lang)
+        .map((locale) => ogLocale[locale]),
       siteName: `${siteConfig.name} Portfolio`,
+      images: inherited.openGraph?.images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: work.description,
+      images: inherited.twitter?.images ?? inherited.openGraph?.images,
     },
   };
 }
@@ -64,7 +77,15 @@ export default async function WorkPage({
   const work = composeWork(dict, lang, slug);
 
   return (
-    <SiteShell>
+    <SiteShell
+      footerCredits={
+        slug === portfolioBuildSlug ? (
+          <p className="basis-full text-xs leading-relaxed">
+            <PhoneCharacterCredit />
+          </p>
+        ) : undefined
+      }
+    >
       <JsonLd
         data={buildWorkJsonLd({
           locale: lang,

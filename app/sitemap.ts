@@ -21,9 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return locales.flatMap((locale) =>
     paths.map((path) => ({
       url: `${getLocaleUrl(locale, siteUrl)}${path}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: path === "" ? (locale === "en" ? 1 : 0.8) : 0.7,
       alternates: { languages: languageAlternates(path, siteUrl) },
     })),
   );

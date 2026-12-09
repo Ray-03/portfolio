@@ -20,16 +20,15 @@ export const localeLabels: Record<Locale, string> = {
   de: "DE",
 };
 
+export const localeNames: Record<Locale, string> = {
+  en: "English",
+  id: "Bahasa Indonesia",
+  zh: "中文",
+  de: "Deutsch",
+};
+
 export function hasLocale(locale: string): locale is Locale {
   return locales.includes(locale as Locale);
-}
-
-export function stripLocalePrefix(pathname: string) {
-  const segments = pathname.split("/").filter(Boolean);
-  if (segments[0] && hasLocale(segments[0])) {
-    segments.shift();
-  }
-  return `/${segments.join("/")}`;
 }
 
 export function replaceLocalePath(pathname: string, nextLocale: Locale) {
