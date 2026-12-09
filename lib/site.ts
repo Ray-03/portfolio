@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Richard Rinaldy",
-  title: "Front-End Engineer",
+  title: "Full-Stack Engineer",
   handle: "Ray-03",
   initials: "RR",
   location: "Tangerang, Indonesia",

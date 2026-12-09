@@ -2,16 +2,16 @@ import type { Dictionary } from "./en";
 
 export const zh: Dictionary = {
   meta: {
-    title: "Richard Rinaldy | 产品工程师 · React 与 Next.js",
+    title: "Richard Rinaldy | 全栈工程师 · React 与 Next.js",
     description:
-      "Richard Rinaldy 的产品工程作品集。案例涵盖预约、多语言 SEO、贷款运营、数据仪表板及 AI 辅助的 3D 开发。",
+      "Richard Rinaldy 的全栈工程师作品集，专注 React/Next.js 产品、API 集成和数据驱动流程，案例涵盖预约、贷款运营与房地产分析。",
   },
   apps: {
     github: "GitHub",
   },
   about: {
-    role: "产品工程师 · 前端方向",
-    lead: "我用 React 和 Next.js 构建预约产品和数据密集型界面。在 Trainge，我帮助用户找到健身服务并预约合适的时段。",
+    role: "全栈工程师 · 产品开发",
+    lead: "我参与构建完整的 Web 产品，工作范围涵盖 React/Next.js 界面、API 集成与数据流程，项目包括预约产品、贷款运营工具和房地产分析。",
     contactLinkedIn: "LinkedIn",
     downloadCv: "下载简历",
     techStackLabel: "技术栈",
@@ -25,24 +25,29 @@ export const zh: Dictionary = {
       cicd: "CI/CD",
       testing: "测试",
       gameDevelopment: "游戏开发",
+      ai: "AI 与 Copilot",
     },
     skillsLabel: "工程能力",
     educationLabel: "教育",
     education: "计算机科学学士 · Binus University",
-    educationGpa: "3.71",
-    educationActivities: "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
+    educationGpa: "3.71/4.00",
+    educationActivities:
+      "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
     skills: {
       frontend: {
         label: "交互式界面",
-        detail: "为 Trainge 开发日历视图，并在 PLB 房产仪表板中使用虚拟渲染展示大量结果。",
+        detail:
+          "为 Trainge 开发日历视图，并在 PLB 房产仪表板中使用虚拟渲染展示大量结果。",
       },
       seo: {
         label: "技术 SEO 与本地化",
-        detail: "参与 Trainge 的多语言路由、hreflang、JSON-LD 和 Merchant Center 商品数据源。",
+        detail:
+          "参与 Trainge 的多语言路由、hreflang、JSON-LD 和 Merchant Center 商品数据源。",
       },
       fullstack: {
         label: "API 集成",
-        detail: "为 PLB 仪表板接入 REST API，并为 Shopee 的贷款和托管业务开发后台界面。",
+        detail:
+          "为 PLB 仪表板接入 REST API，并为 Shopee 的贷款和托管业务开发后台界面。",
       },
       systems: {
         label: "数据与存储",
@@ -52,9 +57,14 @@ export const zh: Dictionary = {
         label: "云部署",
         detail: "在 Cloud Run 上部署应用，并使用托管计算、存储和数据库服务。",
       },
+      cicd: {
+        label: "CI/CD 与版本控制",
+        detail: "使用 Git、GitHub Actions 和 Jenkins 构建自动化构建、测试与部署流水线。",
+      },
       ai: {
         label: "AI 辅助开发",
-        detail: "我用 AI 比较方案、明确验收标准并排查实现问题。随后对照现有代码审查改动，并在浏览器中验证行为。",
+        detail:
+          "我用 AI 比较方案、明确验收标准并排查实现问题。随后对照现有代码审查改动，并在浏览器中验证行为。",
       },
     },
     credentials: [
@@ -230,8 +240,7 @@ export const zh: Dictionary = {
         name: "Ebert Lim",
         role: "Web & Mobile App Developer",
         company: "PropertyLimBrothers",
-        quote:
-          "I had the absolute pleasure of working alongside Richard.",
+        quote: "I had the absolute pleasure of working alongside Richard.",
         date: "April 2025",
         relationship: "Ebert Lim worked with Richard on the same team",
       },
@@ -316,8 +325,14 @@ export const zh: Dictionary = {
       proof: "电子请柬预览",
     },
     productLinks: {
-      trainge: { label: "打开 Trainge 日历", note: "访问可能受地区或账号限制。" },
-      "wedding-rsvp": { label: "打开邀请网站", note: "完整的 RSVP 流程需要个人邀请链接。" },
+      trainge: {
+        label: "打开 Trainge 日历",
+        note: "访问可能受地区或账号限制。",
+      },
+      "wedding-rsvp": {
+        label: "打开邀请网站",
+        note: "完整的 RSVP 流程需要个人邀请链接。",
+      },
     },
     traingeWork: {
       venueBooking: "场地预约",
@@ -337,7 +352,8 @@ export const zh: Dictionary = {
     media: {
       traingeVenue: {
         alt: "场地排程界面包含日期选择器、可预约时段网格和购物车里的两个已选时段。",
-        caption: "Trainge 场地预约界面，使用示例数据。用户可对比各场地的空闲时段，并在结账前选择合适的时段。",
+        caption:
+          "Trainge 场地预约界面，使用示例数据。用户可对比各场地的空闲时段，并在结账前选择合适的时段。",
       },
       traingeCourse: {
         label: "改进前 · 课程预约",
@@ -347,7 +363,8 @@ export const zh: Dictionary = {
       traingeVenueAfter: {
         label: "改进后 · 场地预约",
         alt: "Trainge 场地预约表格显示可预约时段和购物车中已选的两个时段。",
-        caption: "场地排程会在用户将时段加入购物车之前显示可预约时间。图中使用示例数据。",
+        caption:
+          "场地排程会在用户将时段加入购物车之前显示可预约时间。图中使用示例数据。",
       },
       traingeRoom: {
         label: "场地视图",
@@ -361,7 +378,8 @@ export const zh: Dictionary = {
       },
       plbMarket: {
         alt: "历史房产仪表板的表格显示各区价格、需求指标和趋势线。",
-        caption: "Market Capitalization View 的存档截图。各列对比新加坡各区的价格、需求和趋势。",
+        caption:
+          "Market Capitalization View 的存档截图。各列对比新加坡各区的价格、需求和趋势。",
       },
       portfolio3d: {
         alt: "蜘蛛侠从倾斜的 3D 手机中跃出，屏幕里可见帝国大厦。",
@@ -421,77 +439,102 @@ export const zh: Dictionary = {
       result: "结果",
       proof: "证明",
     },
-    projects: [
-      {
+    projects: {
+      "propertylimbrothers-market-view": {
         name: "新加坡房产数据分析仪表板",
         company: "PropertyLimBrothers · 新加坡",
         featuredMetric: { label: "房产交易记录", value: "60 万+" },
-        description: "我开发了 Market Capitalization View 的前端，用 60 多万条交易记录对比新加坡房产价格与趋势。",
-        stack: "React, TypeScript, Next.js (SSR/ISR), Tailwind CSS, REST API 集成",
+        description:
+          "我开发了 Market Capitalization View 的前端，用 60 多万条交易记录对比新加坡房产价格与趋势。",
+        stack:
+          "React, TypeScript, Next.js (SSR/ISR), Tailwind CSS, REST API 集成",
         metrics: [],
         problem: "房产分析人员需要在同一工作界面比较各区价格、需求及历史趋势。",
         role: "在 PropertyLimBrothers 的五个月里，我主要负责交互图表、筛选、可分享链接和浏览器性能，同时接入现有 REST API 并提供少量后端支持。",
-        solution: "我开发了趋势图和热力图，用 Next.js 查询参数同步筛选条件，并通过虚拟渲染减少浏览器需要显示的表格行数。",
-        result: "分析人员可通过链接重新打开筛选后的视图，并在同一仪表板对比各区。60 多万条记录是平台的数据规模。",
+        solution:
+          "我开发了趋势图和热力图，用 Next.js 查询参数同步筛选条件，并通过虚拟渲染减少浏览器需要显示的表格行数。",
+        result:
+          "分析人员可通过链接重新打开筛选后的视图，并在同一仪表板对比各区。60 多万条记录是平台的数据规模。",
         proof: "该仪表板已下线。存档截图展示了原来的对比表格。",
       },
-      {
+      trainge: {
         name: "Trainge 的预约与排程",
         company: "Trainge · 台湾",
-        description: "我让用户在结账前即可查看可用时段，并为教练、场地经营者和顾客开发日历视图。",
-        stack: "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
+        description:
+          "我让用户在结账前即可查看可用时段，并为教练、场地经营者和顾客开发日历视图。",
+        stack:
+          "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
         metrics: [],
-        problem: "用户往往在尝试将时段加入购物车时才发现预约已满，只能返回排程页，选择其他时间再试一次。",
+        problem:
+          "用户往往在尝试将时段加入购物车时才发现预约已满，只能返回排程页，选择其他时间再试一次。",
         role: "作为 Trainge 的前端工程师，我开发预约和日历功能，参与多语言搜索优化，并配置 Bitbucket Pipelines，在合并前运行 Cypress 测试和单元测试。",
-        solution: "我在场地预约排程中显示空闲时段，让用户把时段加入购物车前就能对比并选择合适的时间。",
-        result: "用户可以在同一个排程页面比较并选择空闲时段，无需往返购物车确认是否还能预约。",
-        proof: "两张截图分别展示改进前的课程预约流程，以及结账前即可查看空闲时段的场地预约排程。",
+        solution:
+          "我在场地预约排程中显示空闲时段，让用户把时段加入购物车前就能对比并选择合适的时间。",
+        result:
+          "用户可以在同一个排程页面比较并选择空闲时段，无需往返购物车确认是否还能预约。",
+        proof:
+          "两张截图分别展示改进前的课程预约流程，以及结账前即可查看空闲时段的场地预约排程。",
       },
-      {
+      "shopee-scale-and-seo": {
         name: "贷款后台工具与活动小游戏",
         company: "Shopee · 印度尼西亚",
         featuredMetric: { label: "业务范围", value: "贷款与托管" },
-        description: "在 Shopee，我先参与站内活动游戏，之后为贷款和托管运营开发内部界面。",
+        description:
+          "在 Shopee，我先参与站内活动游戏，之后为贷款和托管运营开发内部界面。",
         stack: "JavaScript, TypeScript, Cocos Creator, MySQL",
         metrics: [
           { label: "报告的系统日处理量", value: "约 14,000" },
           { label: "报告的 Treasure Chest 帧率", value: "60 FPS" },
         ],
-        problem: "内部运营团队使用后台工具处理买家贷款、卖家贷款和快速托管业务。",
+        problem:
+          "内部运营团队使用后台工具处理买家贷款、卖家贷款和快速托管业务。",
         role: "我先后担任初级工程师、游戏工程师和全栈工程师。在贷款业务中，我主要承担前端工作，并参与部分后端开发。",
-        solution: "我为贷款运营团队开发和维护后台功能。此前担任游戏工程师时，我开发了 Treasure Chest 小游戏，并优化渲染与资源加载。",
-        result: "后台工具支持日常贷款运营。报告的日处理量是整个贷款系统的规模。报告的帧率来自独立的活动小游戏。",
+        solution:
+          "我为贷款运营团队开发和维护后台功能。此前担任游戏工程师时，我开发了 Treasure Chest 小游戏，并优化渲染与资源加载。",
+        result:
+          "后台工具支持日常贷款运营。报告的日处理量是整个贷款系统的规模。报告的帧率来自独立的活动小游戏。",
         proof: "贷款后台仅供内部使用，活动小游戏在 Shopee 应用内运行。",
       },
-      {
+      "wedding-rsvp": {
         name: "婚礼邀请与 RSVP",
         company: "个人项目",
-        description: "我为自己的婚礼制作了电子请柬，为上午场和晚间场分开发送邀请，并集中查看宾客的出席回复。",
-        stack: "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
+        description:
+          "我为自己的婚礼制作了电子请柬，为上午场和晚间场分开发送邀请，并集中查看宾客的出席回复。",
+        stack:
+          "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
         metrics: [],
-        problem: "我找不到符合我们需求的电子请柬服务商。我们计划在上午场和晚间场分别邀请不同的宾客，而这类定制通常需要额外付费，于是我决定自己制作请柬。",
+        problem:
+          "我找不到符合我们需求的电子请柬服务商。我们计划在上午场和晚间场分别邀请不同的宾客，而这类定制通常需要额外付费，于是我决定自己制作请柬。",
         role: "婚期已经确定。我用两周完成应用，优先做好发送请柬前必须可用的流程，让宾客能打开正确场次的请柬，并确保回复被记录。我用 AI 生成代码，随后亲自检查功能，并从宾客的角度进行黑盒测试。",
-        solution: "每位宾客都有一个专属链接，可打开对应的上午场或晚间场请柬。Cloud Firestore 保存宾客名单和出席回复。",
-        result: "我可以在同一份名单上看到谁确认出席、谁无法到场。这些回复帮助我在婚礼前估算宾客人数。",
+        solution:
+          "每位宾客都有一个专属链接，可打开对应的上午场或晚间场请柬。Cloud Firestore 保存宾客名单和出席回复。",
+        result:
+          "我可以在同一份名单上看到谁确认出席、谁无法到场。这些回复帮助我在婚礼前估算宾客人数。",
         proof: "预览展示了请柬设计。宾客名单和出席回复均为私密信息。",
       },
-      {
+      "portfolio-3d": {
         name: "我是如何构建这个作品集的",
         company: "个人项目",
         featuredMetric: { label: "桌面端 GLB 文件", value: "2.73 MB" },
-        description: "我用 AI 比较 3D 资源方案并排查渲染问题，再在浏览器中验证结果。",
-        stack: "Next.js, React Three Fiber, Three.js, Framer Motion, Meshopt, KTX2",
+        description:
+          "我用 AI 比较 3D 资源方案并排查渲染问题，再在浏览器中验证结果。",
+        stack:
+          "Next.js, React Three Fiber, Three.js, Framer Motion, Meshopt, KTX2",
         metrics: [
           { label: "建筑 GLB", value: "0.99 MB" },
           { label: "移动端测试的 GLB 请求", value: "0" },
         ],
-        problem: "手机转动时，楼体需要保持立体深度。预渲染 WebP 体积较小，而我希望场景的透视随转动发生变化。",
+        problem:
+          "手机转动时，楼体需要保持立体深度。预渲染 WebP 体积较小，而我希望场景的透视随转动发生变化。",
         role: "我确定视觉要求，用 AI 辅助比较 WebP 与 GLB，最终选择保留 3D 建筑。我明确了迭代目标，包括深度、裁切和移动端加载。",
-        solution: "AI 协助排查资源体积、取景和裁切。最终场景采用 Meshopt 几何压缩与 KTX2 纹理的建筑 GLB。我也用 AI 比较如何展示访问受限的作品，为 Trainge 和 PLB 选择了截图与文字案例。",
-        result: "建筑 GLB 为 993,612 字节，当前桌面端三份 GLB 合计 2,727,672 字节。移动端不加载交互式 3D 场景。",
-        proof: "Chromium 在 1,440 px 下加载三份 GLB 并渲染场景，在 390 px 下未请求 GLB。我通过滚动截图检查取景，包括反向滚动。字节数只统计模型文件。",
+        solution:
+          "AI 协助排查资源体积、取景和裁切。最终场景采用 Meshopt 几何压缩与 KTX2 纹理的建筑 GLB。我也用 AI 比较如何展示访问受限的作品，为 Trainge 和 PLB 选择了截图与文字案例。",
+        result:
+          "建筑 GLB 为 993,612 字节，当前桌面端三份 GLB 合计 2,727,672 字节。移动端不加载交互式 3D 场景。",
+        proof:
+          "Chromium 在 1,440 px 下加载三份 GLB 并渲染场景，在 390 px 下未请求 GLB。我通过滚动截图检查取景，包括反向滚动。字节数只统计模型文件。",
       },
-    ],
+    },
   },
   notFound: {
     kicker: "HTTP 404",

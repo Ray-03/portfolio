@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/site";
 
-const portfolioRole = "Product Engineer · Front-End";
-const topics = ["React", "Next.js", "Booking", "Data Interfaces"];
+const portfolioRole = siteConfig.title;
+const topics = ["React", "Next.js", "API Integrations", "Data Products"];
 
 export const alt = `${siteConfig.name}, ${portfolioRole}. ${topics.join(", ")}.`;
 export const size = { width: 1200, height: 630 };

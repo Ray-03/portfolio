@@ -10,8 +10,6 @@ import { isChatEnabled } from "@/lib/chat";
 import type { HomeContent } from "@/lib/portfolio/types";
 
 export function HomeView({ content }: { content: HomeContent }) {
-  const [featuredCertification, ...otherCertifications] = content.certifications;
-
   return (
     <div className="flex flex-col gap-16 sm:gap-20">
       <PhoneScroll
@@ -62,20 +60,6 @@ export function HomeView({ content }: { content: HomeContent }) {
               <dt className="text-sm font-medium text-foreground">{content.educationLabel}</dt>
               <dd className="mt-1 text-sm text-muted-foreground">{content.education}</dd>
             </div>
-            {featuredCertification && (
-              <div>
-                <dt className="text-sm font-medium text-foreground">{content.certificationLabels.title}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  <p>{featuredCertification.name}</p>
-                  <p>
-                    {[
-                      featuredCertification.date,
-                      featuredCertification.expires && `${content.certificationLabels.validUntil} ${featuredCertification.expires}`,
-                    ].filter(Boolean).join(" · ")}
-                  </p>
-                </dd>
-              </div>
-            )}
             {content.educationGpa && (
               <div>
                 <dt className="text-sm font-medium text-foreground">GPA</dt>
@@ -97,7 +81,8 @@ export function HomeView({ content }: { content: HomeContent }) {
           </dl>
           <CertificationsSection
             label={content.certificationLabels.more}
-            certifications={otherCertifications}
+            certifications={content.certifications}
+            visibleCount={3}
           />
         </section>
       </PhoneScroll>

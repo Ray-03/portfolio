@@ -2,33 +2,22 @@ import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import type { Certification, HomeContent } from "@/lib/portfolio/types";
 import { getWorkPreview } from "@/lib/portfolio/work-media";
-import { portfolioBuildSlug, selectedWorkSlugs, workSlugs, type WorkSlug } from "@/lib/portfolio/work-slugs";
+import {
+  portfolioBuildSlug,
+  selectedWorkSlugs,
+  type WorkSlug,
+} from "@/lib/portfolio/work-slugs";
+import { workProjects } from "@/lib/portfolio/work-projects";
 import { siteConfig } from "@/lib/site";
-
-const workLogos: Partial<Record<WorkSlug, string>> = {
-  "propertylimbrothers-market-view": "/work-logos/propertylimbrothers.jpg",
-  trainge: "/work-logos/trainge.jpg",
-  "shopee-scale-and-seo": "/work-logos/shopee.ico",
-};
 
 export function workPath(locale: Locale, slug: WorkSlug) {
   return `/${locale}/work/${slug}`;
 }
 
-function projects(dict: Dictionary) {
-  if (dict.portfolio.projects.length !== workSlugs.length) {
-    throw new Error(
-      `Expected ${workSlugs.length} portfolio projects, received ${dict.portfolio.projects.length}.`,
-    );
-  }
-  return dict.portfolio.projects;
-}
-
 export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
-  const items = projects(dict);
   const portfolioBuild = {
     href: workPath(locale, portfolioBuildSlug),
-    label: items[workSlugs.indexOf(portfolioBuildSlug)].name,
+    label: dict.portfolio.projects[portfolioBuildSlug].name,
   };
 
   return {
@@ -61,15 +50,15 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
     selectedWorkTitle: dict.portfolio.selectedWork,
     portfolioBuild,
     works: selectedWorkSlugs.map((slug) => {
-      const project = items[workSlugs.indexOf(slug)];
+      const project = dict.portfolio.projects[slug];
       return {
         href: workPath(locale, slug),
         name: project.name,
         company: project.company,
         description: project.description,
-        logo: workLogos[slug],
+        logo: workProjects[slug].logo,
         preview: getWorkPreview(dict, slug),
-        result: project.featuredMetric,
+        result: "featuredMetric" in project ? project.featuredMetric : undefined,
       };
     }),
     techStackLabel: dict.about.techStackLabel,

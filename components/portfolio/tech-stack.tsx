@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { HomeContent } from "@/lib/portfolio/types";
 
 type GroupLabels = HomeContent["techStackGroups"];
-type Technology = { icon: string; name: string; iconClass?: string };
+type Technology = { icon?: string; name: string; iconClass?: string };
 
 const groups: {
   id: keyof GroupLabels;
@@ -16,8 +16,12 @@ const groups: {
       { icon: "javascript.svg", name: "JavaScript" },
       { icon: "typescript.svg", name: "TypeScript" },
       { icon: "tailwindcss.svg", name: "Tailwind CSS" },
+      { icon: "html.svg", name: "HTML" },
+      { icon: "css.svg", name: "CSS" },
+      { icon: "npm.svg", name: "npm" },
+      { icon: "yarn.svg", name: "Yarn" },
+      { icon: "bun.svg", name: "Bun" },
       { icon: "reactquery.svg", name: "React Query" },
-      { icon: "zustand.svg", name: "Zustand" },
       { icon: "framermotion.svg", name: "Framer Motion", iconClass: "dark:invert" },
     ],
   },
@@ -66,8 +70,10 @@ const groups: {
   {
     id: "cicd",
     technologies: [
-      { icon: "bitbucket.svg", name: "Bitbucket Pipelines" },
+      { icon: "git.svg", name: "Git" },
       { icon: "github.svg", name: "GitHub", iconClass: "dark:invert" },
+      { icon: "gitlab.svg", name: "GitLab" },
+      { icon: "bitbucket.svg", name: "Bitbucket Pipelines" },
     ],
   },
   {
@@ -121,14 +127,16 @@ export function TechStack({ title, labels }: { title: string; labels: GroupLabel
                   key={name}
                   className="flex min-w-0 flex-col items-center gap-1.5 text-center text-xs font-medium text-foreground"
                 >
-                  <Image
-                    src={`/tech-stack/${icon}`}
-                    alt=""
-                    width={28}
-                    height={28}
-                    unoptimized
-                    className={`size-7 object-contain ${iconClass ?? ""}`}
-                  />
+                  {icon && (
+                    <Image
+                      src={`/tech-stack/${icon}`}
+                      alt=""
+                      width={28}
+                      height={28}
+                      unoptimized
+                      className={`size-7 object-contain ${iconClass ?? ""}`}
+                    />
+                  )}
                   <span className="wrap-anywhere">{name}</span>
                 </li>
               ))}

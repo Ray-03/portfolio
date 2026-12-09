@@ -2,16 +2,16 @@ import type { Dictionary } from "./en";
 
 export const de: Dictionary = {
   meta: {
-    title: "Richard Rinaldy | Product Engineer · React & Next.js",
+    title: "Richard Rinaldy | Full-Stack Engineer · React & Next.js",
     description:
-      "Portfolio von Richard Rinaldy, Product Engineer in Tangerang. Fallstudien zu Buchung, mehrsprachiger SEO, Kreditverwaltung, Datenanalyse und KI-gestützter 3D-Entwicklung.",
+      "Portfolio von Richard Rinaldy, Full-Stack Engineer in Tangerang. Schwerpunkt auf React/Next.js-Produkten, API-Integrationen und datenreichen Workflows für Buchung, Kreditverwaltung und Immobilienanalyse.",
   },
   apps: {
     github: "GitHub",
   },
   about: {
-    role: "Product Engineer · Frontend",
-    lead: "Ich entwickle Terminplanung und datenreiche Oberflächen mit React und Next.js. Bei Trainge helfe ich Nutzern, Fitnessangebote zu finden und passende Zeiten zu buchen.",
+    role: "Full-Stack Engineer · Produktorientiert",
+    lead: "Ich entwickle Webprodukte über den gesamten Stack hinweg: von React- und Next.js-Oberflächen bis zu API-Integrationen und datenbasierten Abläufen. Meine Arbeit umfasst Terminplanung, Kreditverwaltung und Immobilienanalysen.",
     contactLinkedIn: "LinkedIn",
     downloadCv: "CV herunterladen",
     techStackLabel: "Technologie-Stack",
@@ -25,36 +25,49 @@ export const de: Dictionary = {
       cicd: "CI/CD",
       testing: "Tests",
       gameDevelopment: "Spieleentwicklung",
+      ai: "KI & Copilot",
     },
     skillsLabel: "Technische Kompetenzen",
     educationLabel: "Ausbildung",
     education: "Bachelor in Informatik · Binus University",
-    educationGpa: "3.71",
-    educationActivities: "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
+    educationGpa: "3.71/4.00",
+    educationActivities:
+      "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
     skills: {
       frontend: {
         label: "Interaktive Oberflächen",
-        detail: "Kalenderansichten bei Trainge entwickelt und umfangreiche Ergebnisse im Immobilien-Dashboard von PLB virtualisiert.",
+        detail:
+          "Kalenderansichten bei Trainge entwickelt und umfangreiche Ergebnisse im Immobilien-Dashboard von PLB virtualisiert.",
       },
       seo: {
         label: "Technische SEO & Lokalisierung",
-        detail: "Bei Trainge an Sprachrouting, hreflang, JSON-LD und Produktfeeds für das Merchant Center gearbeitet.",
+        detail:
+          "Bei Trainge an Sprachrouting, hreflang, JSON-LD und Produktfeeds für das Merchant Center gearbeitet.",
       },
       fullstack: {
         label: "API-Integration",
-        detail: "REST-APIs für das PLB-Dashboard integriert und Verwaltungsoberflächen für Kredit- und Treuhandprozesse bei Shopee entwickelt.",
+        detail:
+          "REST-APIs für das PLB-Dashboard integriert und Verwaltungsoberflächen für Kredit- und Treuhandprozesse bei Shopee entwickelt.",
       },
       systems: {
         label: "Daten & Speicher",
-        detail: "Mit relationalen Daten, Suchindizes und verteiltem Speicher arbeiten.",
+        detail:
+          "Mit relationalen Daten, Suchindizes und verteiltem Speicher arbeiten.",
       },
       cloud: {
         label: "Cloud-Deployment",
-        detail: "Anwendungen auf Cloud Run bereitstellen und verwaltete Rechen-, Speicher- und Datenbankdienste nutzen.",
+        detail:
+          "Anwendungen auf Cloud Run bereitstellen und verwaltete Rechen-, Speicher- und Datenbankdienste nutzen.",
+      },
+      cicd: {
+        label: "CI/CD & Versionskontrolle",
+        detail:
+          "Arbeit mit Git, GitHub Actions und Jenkins für automatisierte Builds, Tests und Deployment-Pipelines.",
       },
       ai: {
         label: "KI-gestützte Entwicklung",
-        detail: "Ich nutze KI, um Optionen zu vergleichen, Akzeptanzkriterien zu formulieren und Probleme zu untersuchen. Änderungen gleiche ich mit der Codebasis ab und überprüfe das Verhalten im Browser.",
+        detail:
+          "Ich nutze KI, um Optionen zu vergleichen, Akzeptanzkriterien zu formulieren und Probleme zu untersuchen. Änderungen gleiche ich mit der Codebasis ab und überprüfe das Verhalten im Browser.",
       },
     },
     credentials: [
@@ -230,8 +243,7 @@ export const de: Dictionary = {
         name: "Ebert Lim",
         role: "Web & Mobile App Developer",
         company: "PropertyLimBrothers",
-        quote:
-          "I had the absolute pleasure of working alongside Richard.",
+        quote: "I had the absolute pleasure of working alongside Richard.",
         date: "April 2025",
         relationship: "Ebert Lim worked with Richard on the same team",
       },
@@ -321,8 +333,14 @@ export const de: Dictionary = {
       proof: "Vorschau der Einladung",
     },
     productLinks: {
-      trainge: { label: "Trainge-Kalender öffnen", note: "Der Zugriff kann von Region oder Konto abhängen." },
-      "wedding-rsvp": { label: "Einladungsseite öffnen", note: "Für die vollständige Rückmeldung ist eine persönliche Einladung erforderlich." },
+      trainge: {
+        label: "Trainge-Kalender öffnen",
+        note: "Der Zugriff kann von Region oder Konto abhängen.",
+      },
+      "wedding-rsvp": {
+        label: "Einladungsseite öffnen",
+        note: "Für die vollständige Rückmeldung ist eine persönliche Einladung erforderlich.",
+      },
     },
     traingeWork: {
       venueBooking: "Raumbuchung",
@@ -342,17 +360,20 @@ export const de: Dictionary = {
     media: {
       traingeVenue: {
         alt: "Terminübersicht mit Datumsauswahl, buchbaren Zeitfenstern und zwei ausgewählten Zeiten im Warenkorb.",
-        caption: "Trainge Venue Booking mit Beispieldaten. Nutzer vergleichen verfügbare Zeiten und wählen vor dem Checkout passende Termine.",
+        caption:
+          "Trainge Venue Booking mit Beispieldaten. Nutzer vergleichen verfügbare Zeiten und wählen vor dem Checkout passende Termine.",
       },
       traingeCourse: {
         label: "Vorher · Kursbuchung",
         alt: "Trainge-Kursübersicht mit Datumsauswahl und Buchungsoption für einen Einzeltermin.",
-        caption: "Kunden mussten einzelne Termine zum Warenkorb hinzufügen, um zu erfahren, welche noch verfügbar waren.",
+        caption:
+          "Kunden mussten einzelne Termine zum Warenkorb hinzufügen, um zu erfahren, welche noch verfügbar waren.",
       },
       traingeVenueAfter: {
         label: "Nachher · Raumbuchung",
         alt: "Buchungsübersicht von Trainge mit freien Terminen und zwei ausgewählten Zeiten im Warenkorb.",
-        caption: "Die Terminübersicht zeigt freie Zeiten an, bevor Kunden einen Termin zum Warenkorb hinzufügen. Die Ansicht zeigt Beispieldaten.",
+        caption:
+          "Die Terminübersicht zeigt freie Zeiten an, bevor Kunden einen Termin zum Warenkorb hinzufügen. Die Ansicht zeigt Beispieldaten.",
       },
       traingeRoom: {
         label: "Raumansicht",
@@ -362,23 +383,28 @@ export const de: Dictionary = {
       traingeAgenda: {
         label: "Agendaansicht",
         alt: "Trainge-Kalender mit Datumsauswahl und einer nach Tagen gruppierten Agenda mit Kursen und Abwesenheiten.",
-        caption: "Die Agenda zeigt Buchungen und gesperrte Zeiten chronologisch.",
+        caption:
+          "Die Agenda zeigt Buchungen und gesperrte Zeiten chronologisch.",
       },
       plbMarket: {
         alt: "Historische Immobilientabelle mit Bezirkspreisen, Nachfrageindikatoren und Trendlinien.",
-        caption: "Archivbild der Market Capitalization View. Die Spalten vergleichen Preise, Nachfrage und Trends nach Bezirken in Singapur.",
+        caption:
+          "Archivbild der Market Capitalization View. Die Spalten vergleichen Preise, Nachfrage und Trends nach Bezirken in Singapur.",
       },
       portfolio3d: {
         alt: "Spider-Man kommt aus einem geneigten 3D-Smartphone hervor. Im Display ist das Empire State Building sichtbar.",
-        caption: "Desktop-Ansicht in Chromium gegen Ende der scrollgesteuerten Drehung.",
+        caption:
+          "Desktop-Ansicht in Chromium gegen Ende der scrollgesteuerten Drehung.",
       },
       weddingHero: {
         alt: "Hochzeitseinladung mit rosa Blumenstrauß und Eheringen, beschriftet mit 'She said yes.'",
-        caption: "Love Story — Das Kapitel The Promise der digitalen Hochzeitseinladung.",
+        caption:
+          "Love Story — Das Kapitel The Promise der digitalen Hochzeitseinladung.",
       },
       weddingCouple: {
         alt: "Der Bereich The Couple zeigt Bräutigam John Doe und Braut Jane Doe mit ihren Einzelporträts.",
-        caption: "Das Paar wird mit Fotos und Familienvorstellungen vorgestellt.",
+        caption:
+          "Das Paar wird mit Fotos und Familienvorstellungen vorgestellt.",
       },
       weddingGallery1: {
         alt: "Hochzeitsfoto: Ein Brautstrauß, gehalten von zwei Händen.",
@@ -426,77 +452,109 @@ export const de: Dictionary = {
       result: "Ergebnis",
       proof: "Nachweis",
     },
-    projects: [
-      {
+    projects: {
+      "propertylimbrothers-market-view": {
         name: "Immobilienanalyse-Dashboard für Singapur",
         company: "PropertyLimBrothers · Singapur",
         featuredMetric: { label: "Immobilientransaktionen", value: "600.000+" },
-        description: "Ich entwickelte das Frontend der Market Capitalization View, einem Dashboard für den Vergleich von Preisen und Trends anhand von über 600.000 Immobilientransaktionen.",
-        stack: "React, TypeScript, Next.js (SSR/ISR), Tailwind CSS, REST-API-Integration",
+        description:
+          "Ich entwickelte das Frontend der Market Capitalization View, einem Dashboard für den Vergleich von Preisen und Trends anhand von über 600.000 Immobilientransaktionen.",
+        stack:
+          "React, TypeScript, Next.js (SSR/ISR), Tailwind CSS, REST-API-Integration",
         metrics: [],
-        problem: "Immobilienanalysten brauchten einen gemeinsamen Arbeitsbereich für Preise, Nachfrage und historische Trends mehrerer Bezirke.",
+        problem:
+          "Immobilienanalysten brauchten einen gemeinsamen Arbeitsbereich für Preise, Nachfrage und historische Trends mehrerer Bezirke.",
         role: "In fünf Monaten bei PropertyLimBrothers lag mein Fokus auf interaktiven Diagrammen, Filtern, teilbaren URLs und Browser-Performance. Ich band vorhandene REST-APIs an und unterstützte punktuell das Backend.",
-        solution: "Ich entwickelte Trenddiagramme und Heatmaps. Filter wurden mit Next.js-URL-Parametern synchronisiert. Die Virtualisierung begrenzte die Zahl der gerenderten Zeilen.",
-        result: "Analysten konnten eine gefilterte Ansicht per Link erneut öffnen und Bezirke in einem Dashboard vergleichen. Die 600.000+ beziehen sich auf den Datenbestand der Plattform.",
-        proof: "Das Dashboard wurde eingestellt. Das Archivbild zeigt die ursprüngliche Vergleichstabelle.",
+        solution:
+          "Ich entwickelte Trenddiagramme und Heatmaps. Filter wurden mit Next.js-URL-Parametern synchronisiert. Die Virtualisierung begrenzte die Zahl der gerenderten Zeilen.",
+        result:
+          "Analysten konnten eine gefilterte Ansicht per Link erneut öffnen und Bezirke in einem Dashboard vergleichen. Die 600.000+ beziehen sich auf den Datenbestand der Plattform.",
+        proof:
+          "Das Dashboard wurde eingestellt. Das Archivbild zeigt die ursprüngliche Vergleichstabelle.",
       },
-      {
+      trainge: {
         name: "Buchung & Terminplanung bei Trainge",
         company: "Trainge · Taiwan",
-        description: "Ich machte freie Zeiten vor dem Checkout sichtbar und entwickelte Kalenderansichten für Trainer, Betreiber und Kunden.",
-        stack: "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
+        description:
+          "Ich machte freie Zeiten vor dem Checkout sichtbar und entwickelte Kalenderansichten für Trainer, Betreiber und Kunden.",
+        stack:
+          "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
         metrics: [],
-        problem: "Kunden erfuhren oft erst beim Hinzufügen zum Warenkorb, dass ein Termin ausgebucht war. Sie mussten zur Terminübersicht zurückkehren, eine andere Zeit wählen und es erneut versuchen.",
+        problem:
+          "Kunden erfuhren oft erst beim Hinzufügen zum Warenkorb, dass ein Termin ausgebucht war. Sie mussten zur Terminübersicht zurückkehren, eine andere Zeit wählen und es erneut versuchen.",
         role: "Als Front End Engineer bei Trainge entwickelte ich Buchungs- und Kalenderfunktionen, arbeitete an der mehrsprachigen Suche und richtete Bitbucket Pipelines für Cypress- und Unit-Tests vor dem Merge ein.",
-        solution: "Ich zeigte freie Zeiten direkt in der Buchungsübersicht an, damit Kunden freie Termine vergleichen und auswählen können, bevor sie einen Termin zum Warenkorb hinzufügen.",
-        result: "Kunden können verfügbare Termine an einem Ort vergleichen und auswählen, ohne die Verfügbarkeit im Warenkorb prüfen zu müssen.",
-        proof: "Die Screenshots zeigen die frühere Kursbuchung und die Buchungsübersicht mit freien Zeiten vor dem Checkout.",
+        solution:
+          "Ich zeigte freie Zeiten direkt in der Buchungsübersicht an, damit Kunden freie Termine vergleichen und auswählen können, bevor sie einen Termin zum Warenkorb hinzufügen.",
+        result:
+          "Kunden können verfügbare Termine an einem Ort vergleichen und auswählen, ohne die Verfügbarkeit im Warenkorb prüfen zu müssen.",
+        proof:
+          "Die Screenshots zeigen die frühere Kursbuchung und die Buchungsübersicht mit freien Zeiten vor dem Checkout.",
       },
-      {
+      "shopee-scale-and-seo": {
         name: "Kreditverwaltung & Kampagnenspiele",
         company: "Shopee · Indonesien",
-        featuredMetric: { label: "Einsatzbereich", value: "Kredite & Treuhand" },
-        description: "Nach der Arbeit an Kampagnenspielen in der Shopee-App entwickelte ich interne Oberflächen für die Kredit- und Treuhandabwicklung.",
+        featuredMetric: {
+          label: "Einsatzbereich",
+          value: "Kredite & Treuhand",
+        },
+        description:
+          "Nach der Arbeit an Kampagnenspielen in der Shopee-App entwickelte ich interne Oberflächen für die Kredit- und Treuhandabwicklung.",
         stack: "JavaScript, TypeScript, Cocos Creator, MySQL",
         metrics: [
           { label: "Gemeldete Systemvorgänge pro Tag", value: "ca. 14.000" },
           { label: "Gemeldete Bildrate von Treasure Chest", value: "60 FPS" },
         ],
-        problem: "Interne Teams verwalteten Käuferkredite, Verkäuferkredite und schnelle Treuhandabwicklungen über administrative Werkzeuge.",
+        problem:
+          "Interne Teams verwalteten Käuferkredite, Verkäuferkredite und schnelle Treuhandabwicklungen über administrative Werkzeuge.",
         role: "Ich wechselte von Junior Engineer zu Game Engineer und später zu Full Stack Engineer. Bei der Kreditverwaltung arbeitete ich überwiegend am Frontend und punktuell am Backend.",
-        solution: "Ich entwickelte und pflegte Funktionen für das Kredit-Operations-Team. Zuvor entwickelte ich als Game Engineer das Minispiel Treasure Chest und optimierte Rendering und Laden der Assets.",
-        result: "Die Werkzeuge unterstützten den täglichen Kreditbetrieb. Die gemeldete Vorgangszahl beschreibt das gesamte Kreditsystem. Die Bildrate bezieht sich auf das separate Kampagnenspiel.",
-        proof: "Die Kreditverwaltung ist intern. Das Kampagnenspiel lief innerhalb der Shopee-App.",
+        solution:
+          "Ich entwickelte und pflegte Funktionen für das Kredit-Operations-Team. Zuvor entwickelte ich als Game Engineer das Minispiel Treasure Chest und optimierte Rendering und Laden der Assets.",
+        result:
+          "Die Werkzeuge unterstützten den täglichen Kreditbetrieb. Die gemeldete Vorgangszahl beschreibt das gesamte Kreditsystem. Die Bildrate bezieht sich auf das separate Kampagnenspiel.",
+        proof:
+          "Die Kreditverwaltung ist intern. Das Kampagnenspiel lief innerhalb der Shopee-App.",
       },
-      {
+      "wedding-rsvp": {
         name: "Hochzeitseinladung & Rückmeldung",
         company: "Persönliches Projekt",
-        description: "Für meine eigene Hochzeit entwickelte ich eine digitale Einladung mit getrennten Einladungen für den Vormittag und den Abend. Die Rückmeldungen konnte ich zentral einsehen.",
-        stack: "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
+        description:
+          "Für meine eigene Hochzeit entwickelte ich eine digitale Einladung mit getrennten Einladungen für den Vormittag und den Abend. Die Rückmeldungen konnte ich zentral einsehen.",
+        stack:
+          "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
         metrics: [],
-        problem: "Ich fand keinen Anbieter für digitale Einladungen, der zu unseren Plänen passte. Wir wollten unterschiedliche Gäste zum Vormittags- und zum Abendprogramm einladen. Solche Anpassungen kosteten bei Anbietern in der Regel extra. Deshalb entwickelte ich die Einladung selbst.",
+        problem:
+          "Ich fand keinen Anbieter für digitale Einladungen, der zu unseren Plänen passte. Wir wollten unterschiedliche Gäste zum Vormittags- und zum Abendprogramm einladen. Solche Anpassungen kosteten bei Anbietern in der Regel extra. Deshalb entwickelte ich die Einladung selbst.",
         role: "Der Hochzeitstermin stand fest. Ich entwickelte die Anwendung in zwei Wochen und konzentrierte mich auf den Ablauf, der vor dem Versand funktionieren musste, vom Öffnen der richtigen Einladung bis zum Speichern der Rückmeldung. Ich nutzte KI zur Codegenerierung, prüfte die Funktionen selbst und testete das Verhalten der Anwendung aus Sicht der Gäste mit Blackbox-Tests.",
-        solution: "Jeder Gast erhielt einen persönlichen Link zur Einladung für das Vormittags- oder Abendprogramm. Cloud Firestore speicherte die Gästeliste und die Rückmeldungen.",
-        result: "In einer Liste konnte ich sehen, wer zugesagt hatte und wer verhindert war. Die Antworten halfen mir, die Gästezahl vor der Hochzeit einzuschätzen.",
-        proof: "Die Vorschau zeigt das Design der Einladung. Die Gästeliste und die Rückmeldungen bleiben privat.",
+        solution:
+          "Jeder Gast erhielt einen persönlichen Link zur Einladung für das Vormittags- oder Abendprogramm. Cloud Firestore speicherte die Gästeliste und die Rückmeldungen.",
+        result:
+          "In einer Liste konnte ich sehen, wer zugesagt hatte und wer verhindert war. Die Antworten halfen mir, die Gästezahl vor der Hochzeit einzuschätzen.",
+        proof:
+          "Die Vorschau zeigt das Design der Einladung. Die Gästeliste und die Rückmeldungen bleiben privat.",
       },
-      {
+      "portfolio-3d": {
         name: "Wie ich dieses Portfolio gebaut habe",
         company: "Persönliches Projekt",
         featuredMetric: { label: "Desktop-GLB-Dateien", value: "2,73 MB" },
-        description: "Ich nutzte KI, um Optionen für 3D-Dateien zu vergleichen und Darstellungsprobleme zu untersuchen. Das Ergebnis überprüfte ich im Browser.",
-        stack: "Next.js, React Three Fiber, Three.js, Framer Motion, Meshopt, KTX2",
+        description:
+          "Ich nutzte KI, um Optionen für 3D-Dateien zu vergleichen und Darstellungsprobleme zu untersuchen. Das Ergebnis überprüfte ich im Browser.",
+        stack:
+          "Next.js, React Three Fiber, Three.js, Framer Motion, Meshopt, KTX2",
         metrics: [
           { label: "GLB des Gebäudes", value: "0,99 MB" },
           { label: "GLB-Anfragen im Mobiltest", value: "0" },
         ],
-        problem: "Das Gebäude im Smartphone sollte beim Drehen räumlich wirken. Ein vorgerendertes WebP war klein. Für die gewünschte Ansicht brauchte ich eine Perspektive, die sich mit der Szene verändert.",
+        problem:
+          "Das Gebäude im Smartphone sollte beim Drehen räumlich wirken. Ein vorgerendertes WebP war klein. Für die gewünschte Ansicht brauchte ich eine Perspektive, die sich mit der Szene verändert.",
         role: "Ich legte die visuellen Anforderungen fest, verglich mit KI WebP und GLB und entschied mich für ein 3D-Gebäude. Bei den Iterationen prüfte ich Tiefe, Anschnitt und das Ladeverhalten auf Mobilgeräten.",
-        solution: "KI unterstützte die Untersuchung von Dateigröße, Bildausschnitt und Clipping. Die veröffentlichte Szene verwendet ein komprimiertes Gebäude-GLB mit Meshopt-Geometrie und KTX2-Texturen. Für Projekte mit eingeschränktem Zugang verglich ich mit KI verschiedene Darstellungen und wählte Screenshots und lesbare Fallstudien für Trainge und PLB.",
-        result: "Das Gebäude-GLB hat 993.612 Byte. Die drei aktuellen Desktop-GLBs summieren sich auf 2.727.672 Byte. Mobil wird die interaktive 3D-Szene nicht geladen.",
-        proof: "Chromium zeigte die Szene bei 1.440 px mit drei GLB-Anfragen. Bei 390 px gab es keine GLB-Anfrage. Scroll-Aufnahmen zeigten den Bildausschnitt auch beim Zurückscrollen. Die Byte-Angaben beziehen sich auf die Modelldateien.",
+        solution:
+          "KI unterstützte die Untersuchung von Dateigröße, Bildausschnitt und Clipping. Die veröffentlichte Szene verwendet ein komprimiertes Gebäude-GLB mit Meshopt-Geometrie und KTX2-Texturen. Für Projekte mit eingeschränktem Zugang verglich ich mit KI verschiedene Darstellungen und wählte Screenshots und lesbare Fallstudien für Trainge und PLB.",
+        result:
+          "Das Gebäude-GLB hat 993.612 Byte. Die drei aktuellen Desktop-GLBs summieren sich auf 2.727.672 Byte. Mobil wird die interaktive 3D-Szene nicht geladen.",
+        proof:
+          "Chromium zeigte die Szene bei 1.440 px mit drei GLB-Anfragen. Bei 390 px gab es keine GLB-Anfrage. Scroll-Aufnahmen zeigten den Bildausschnitt auch beim Zurückscrollen. Die Byte-Angaben beziehen sich auf die Modelldateien.",
       },
-    ],
+    },
   },
   notFound: {
     kicker: "HTTP 404",
@@ -513,7 +571,8 @@ export const de: Dictionary = {
     front: "Vorne",
     side: "Seitlich",
     back: "Hinten",
-    description: "3D-Smartphone und Spider-Man aus einem Winkel von {angle} Grad.",
+    description:
+      "3D-Smartphone und Spider-Man aus einem Winkel von {angle} Grad.",
     loading: "Figur wird geladen…",
   },
   a11y: {
@@ -521,7 +580,8 @@ export const de: Dictionary = {
     switchToDark: "Zum dunklen Modus wechseln",
     language: "Sprache",
     skipToContent: "Zum Inhalt springen",
-    phoneAnimation: "Ein 3D-Smartphone dreht sich, während Spider-Man aus dem Display hervortritt.",
+    phoneAnimation:
+      "Ein 3D-Smartphone dreht sich, während Spider-Man aus dem Display hervortritt.",
     sendQuestion: "Frage senden (Enter)",
     stopResponse: "Antwort stoppen (Esc)",
   },

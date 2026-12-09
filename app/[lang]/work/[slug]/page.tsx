@@ -52,7 +52,9 @@ export async function generateMetadata(
       title,
       description: work.description,
       locale: ogLocale[lang],
-      alternateLocale: locales.filter((locale) => locale !== lang).map((locale) => ogLocale[locale]),
+      alternateLocale: locales
+        .filter((locale) => locale !== lang)
+        .map((locale) => ogLocale[locale]),
       siteName: `${siteConfig.name} Portfolio`,
       images: inherited.openGraph?.images,
     },
@@ -76,11 +78,13 @@ export default async function WorkPage({
 
   return (
     <SiteShell
-      fullWidth={slug === "trainge"}
-      staticBackdrop
-      footerCredits={slug === portfolioBuildSlug ? (
-        <p className="basis-full text-xs leading-relaxed"><PhoneCharacterCredit /></p>
-      ) : undefined}
+      footerCredits={
+        slug === portfolioBuildSlug ? (
+          <p className="basis-full text-xs leading-relaxed">
+            <PhoneCharacterCredit />
+          </p>
+        ) : undefined
+      }
     >
       <JsonLd
         data={buildWorkJsonLd({

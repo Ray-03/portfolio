@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { MissingPage } from "@/components/portfolio/missing-page";
 import { SiteShell } from "@/components/portfolio/site-shell";
-import { hasLocale, defaultLocale } from "@/lib/i18n/config";
+import { defaultLocale, hasLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { siteConfig } from "@/lib/site";
 

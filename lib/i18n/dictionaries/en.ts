@@ -1,15 +1,15 @@
 export const en = {
   meta: {
-    title: "Richard Rinaldy | Product Engineer · React & Next.js",
+    title: "Richard Rinaldy | Full-Stack Engineer · React & Next.js",
     description:
-      "Product engineering portfolio of Richard Rinaldy in Tangerang, Indonesia. See work on booking, multilingual SEO, lending tools, data dashboards, and AI-assisted 3D development.",
+      "Full-stack engineer in Tangerang, Indonesia focused on React/Next.js products, API integrations, and data-rich workflows. Explore work in scheduling, lending tools, property analytics, and more.",
   },
   apps: {
     github: "GitHub",
   },
   about: {
-    role: "Product Engineer · Front-End",
-    lead: "I build scheduling products and data-rich interfaces with React and Next.js. At Trainge, I help people discover fitness products and book the right time slot.",
+    role: "Full-Stack Engineer · Product-focused",
+    lead: "I build product experiences across the stack, from React and Next.js interfaces to API integrations and data-backed workflows. My work spans scheduling products, lending tools, and property analytics.",
     contactLinkedIn: "LinkedIn",
     downloadCv: "Download CV",
     techStackLabel: "Tech Stack",
@@ -23,36 +23,49 @@ export const en = {
       cicd: "CI/CD",
       testing: "Testing",
       gameDevelopment: "Game development",
+      ai: "AI & Copilot",
     },
     skillsLabel: "Engineering Skills",
     educationLabel: "Education",
     education: "B.S. in Computer Science · Binus University",
-    educationGpa: "3.71",
-    educationActivities: "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
+    educationGpa: "3.71/4.00",
+    educationActivities:
+      "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
     skills: {
       frontend: {
         label: "Interactive interfaces",
-        detail: "Built Trainge’s calendar views and virtualized dense results in PLB’s property dashboard.",
+        detail:
+          "Built Trainge’s calendar views and virtualized dense results in PLB’s property dashboard.",
       },
       seo: {
         label: "Technical SEO & localization",
-        detail: "Worked on locale routing, hreflang, JSON-LD, and Merchant Center product feeds at Trainge.",
+        detail:
+          "Worked on locale routing, hreflang, JSON-LD, and Merchant Center product feeds at Trainge.",
       },
       fullstack: {
         label: "API integration",
-        detail: "Integrated REST APIs in PLB’s dashboard and built admin interfaces for Shopee’s lending and escrow workflows.",
+        detail:
+          "Integrated REST APIs in PLB’s dashboard and built admin interfaces for Shopee’s lending and escrow workflows.",
       },
       systems: {
         label: "Data & storage",
-        detail: "Work with relational data, search indexes, and distributed storage.",
+        detail:
+          "Work with relational data, search indexes, and distributed storage.",
       },
       cloud: {
         label: "Cloud deployment",
-        detail: "Deploy applications to Cloud Run and work with managed compute, storage, and databases.",
+        detail:
+          "Deploy applications to Cloud Run and work with managed compute, storage, and databases.",
+      },
+      cicd: {
+        label: "CI/CD & version control",
+        detail:
+          "Work with Git, GitHub Actions, and Jenkins for automated builds, testing, and deployment pipelines.",
       },
       ai: {
         label: "AI-assisted development",
-        detail: "I use AI to compare options, define acceptance criteria, and investigate implementation issues. I check the changes against the codebase and verify the behavior in the browser.",
+        detail:
+          "I use AI to compare options, define acceptance criteria, and investigate implementation issues. I check the changes against the codebase and verify the behavior in the browser.",
       },
     },
     credentials: [
@@ -75,17 +88,37 @@ export const en = {
         skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
       },
       {
-        name: "AWS re/Start Graduate",
-        issuer: "Amazon Web Services (AWS)",
-        date: "Jan 2026",
-        skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
-      },
-      {
         name: "JuaraVibeCoding 2026",
         issuer: "Google",
         date: "Jun 2026",
         credentialId: "JVC2605-WQHW-LC28",
         skills: ["Vibe Coding", "User Interface Design"],
+      },
+      {
+        name: "Web Development Fundamentals",
+        issuer: "IBM",
+        date: "Aug 2025",
+        skills: ["Cascading Style Sheets (CSS)", "JavaScript"],
+      },
+      {
+        name: "Frontend Developer (React) Certificate",
+        issuer: "HackerRank",
+        date: "Aug 2025",
+        credentialId: "A210495F2499",
+        skills: ["React.js"],
+      },
+      {
+        name: "Software Engineer Intern Certificate",
+        issuer: "HackerRank",
+        date: "Aug 2025",
+        credentialId: "FBF478C84AAC",
+        skills: [],
+      },
+      {
+        name: "AWS re/Start Graduate",
+        issuer: "Amazon Web Services (AWS)",
+        date: "Jan 2026",
+        skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
       },
       {
         name: "Python",
@@ -100,24 +133,11 @@ export const en = {
         skills: ["Python (Programming Language)", "NumPy"],
       },
       {
-        name: "Web Development Fundamentals",
-        issuer: "IBM",
-        date: "Aug 2025",
-        skills: ["Cascading Style Sheets (CSS)", "JavaScript"],
-      },
-      {
         name: "Software Engineer Intern Certificate",
         issuer: "HackerRank",
         date: "Aug 2025",
         credentialId: "FBF478C84AAC",
         skills: [],
-      },
-      {
-        name: "Frontend Developer (React) Certificate",
-        issuer: "HackerRank",
-        date: "Aug 2025",
-        credentialId: "A210495F2499",
-        skills: ["React.js"],
       },
       {
         name: "Belajar Dasar Data Science",
@@ -319,8 +339,14 @@ export const en = {
       proof: "Invitation preview",
     },
     productLinks: {
-      trainge: { label: "Open Trainge Calendar", note: "Access may depend on your region or account." },
-      "wedding-rsvp": { label: "Open the invitation site", note: "The full RSVP flow requires a personal invitation link." },
+      trainge: {
+        label: "Open Trainge Calendar",
+        note: "Access may depend on your region or account.",
+      },
+      "wedding-rsvp": {
+        label: "Open the invitation site",
+        note: "The full RSVP flow requires a personal invitation link.",
+      },
     },
     traingeWork: {
       venueBooking: "Venue Booking",
@@ -340,17 +366,20 @@ export const en = {
     media: {
       traingeVenue: {
         alt: "Venue schedule with a date picker, a grid of bookable time slots, and two selected slots in the cart.",
-        caption: "Trainge Venue Booking with sample data. Compare availability and select slots before checkout.",
+        caption:
+          "Trainge Venue Booking with sample data. Compare availability and select slots before checkout.",
       },
       traingeCourse: {
         label: "Before · Course Booking",
         alt: "Trainge course schedule with a date picker and a Book control for a private appointment.",
-        caption: "Customers had to try adding each slot to their cart to find out whether it was still available.",
+        caption:
+          "Customers had to try adding each slot to their cart to find out whether it was still available.",
       },
       traingeVenueAfter: {
         label: "After · Venue Booking",
         alt: "Trainge venue booking grid with available time slots and two selected slots shown in the cart.",
-        caption: "The venue schedule shows availability before customers add a slot to their cart. Shown with sample bookings.",
+        caption:
+          "The venue schedule shows availability before customers add a slot to their cart. Shown with sample bookings.",
       },
       traingeRoom: {
         label: "Room view",
@@ -364,15 +393,18 @@ export const en = {
       },
       plbMarket: {
         alt: "Historical property dashboard table showing district prices, demand indicators, and trendlines.",
-        caption: "Archived screenshot of Market Capitalization View. The columns compare prices, demand, and trends by Singapore district.",
+        caption:
+          "Archived screenshot of Market Capitalization View. The columns compare prices, demand, and trends by Singapore district.",
       },
       portfolio3d: {
         alt: "Spider-Man emerges from a tilted 3D phone with the Empire State Building visible through the display.",
-        caption: "Desktop showcase captured in Chromium near the end of the scroll-driven turn.",
+        caption:
+          "Desktop showcase captured in Chromium near the end of the scroll-driven turn.",
       },
       weddingHero: {
         alt: "Wedding invitation hero with a pink bouquet and wedding rings, captioned 'She said yes.'",
-        caption: "Love Story — The Promise chapter of the digital wedding invitation.",
+        caption:
+          "Love Story — The Promise chapter of the digital wedding invitation.",
       },
       weddingCouple: {
         alt: "The Couple section showing groom John Doe and bride Jane Doe with their individual portraits.",
@@ -424,77 +456,112 @@ export const en = {
       result: "Result",
       proof: "Proof",
     },
-    projects: [
-      {
+    projects: {
+      "propertylimbrothers-market-view": {
         name: "Singapore Property Analytics Dashboard",
         company: "PropertyLimBrothers · Singapore",
-        featuredMetric: { label: "Property transaction records", value: "600k+" },
-        description: "I built the front end of Market Capitalization View, a dashboard for comparing Singapore property prices and trends across more than 600,000 transaction records.",
-        stack: "React, TypeScript, Next.js (SSR/ISR), Tailwind CSS, REST API integration",
+        featuredMetric: {
+          label: "Property transaction records",
+          value: "600k+",
+        },
+        description:
+          "I built the front end of Market Capitalization View, a dashboard for comparing Singapore property prices and trends across more than 600,000 transaction records.",
+        stack:
+          "React, TypeScript, Next.js (SSR/ISR), Tailwind CSS, REST API integration",
         metrics: [],
-        problem: "Property analysts needed to compare prices, demand, and historical trends across districts in one workspace.",
+        problem:
+          "Property analysts needed to compare prices, demand, and historical trends across districts in one workspace.",
         role: "Over five months at PropertyLimBrothers, I focused on interactive charts, filters, shared URLs, and client-side performance. I integrated existing REST APIs and provided limited backend support.",
-        solution: "I built trend charts and heatmaps, synchronized filters with Next.js query parameters, and virtualized dense results so the browser mounted fewer rows.",
-        result: "Analysts could reuse a filtered view through a shared URL and compare Singapore districts in one dashboard. The 600,000+ figure describes the platform’s dataset.",
-        proof: "The dashboard has been retired. The archived screenshot shows the original comparison table.",
+        solution:
+          "I built trend charts and heatmaps, synchronized filters with Next.js query parameters, and virtualized dense results so the browser mounted fewer rows.",
+        result:
+          "Analysts could reuse a filtered view through a shared URL and compare Singapore districts in one dashboard. The 600,000+ figure describes the platform’s dataset.",
+        proof:
+          "The dashboard has been retired. The archived screenshot shows the original comparison table.",
       },
-      {
+      trainge: {
         name: "Booking & Scheduling at Trainge",
         company: "Trainge · Taiwan",
-        description: "I made slot availability visible before checkout and built calendar views for trainers, venue owners, and customers.",
-        stack: "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
+        description:
+          "I made slot availability visible before checkout and built calendar views for trainers, venue owners, and customers.",
+        stack:
+          "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
         metrics: [],
-        problem: "Customers often found out a time slot was fully booked only when they tried adding it to their cart. They had to go back to the schedule, pick another time, and try again.",
+        problem:
+          "Customers often found out a time slot was fully booked only when they tried adding it to their cart. They had to go back to the schedule, pick another time, and try again.",
         role: "As a Front End Engineer at Trainge, I built booking and calendar features, worked on multilingual discovery, and set up Bitbucket Pipelines to run Cypress and unit tests before merge.",
-        solution: "I added slot availability to the venue booking schedule so customers could compare open times and pick a slot before adding it to their cart.",
-        result: "Customers can compare available times in one place and choose a slot without using the cart to check availability.",
-        proof: "The screenshots show the earlier Course Booking flow and the venue schedule with availability visible before checkout.",
+        solution:
+          "I added slot availability to the venue booking schedule so customers could compare open times and pick a slot before adding it to their cart.",
+        result:
+          "Customers can compare available times in one place and choose a slot without using the cart to check availability.",
+        proof:
+          "The screenshots show the earlier Course Booking flow and the venue schedule with availability visible before checkout.",
       },
-      {
+      "shopee-scale-and-seo": {
         name: "Lending Admin Tools & Campaign Games",
         company: "Shopee · Indonesia",
-        featuredMetric: { label: "Operational scope", value: "Lending & escrow" },
-        description: "I built internal interfaces for lending and escrow operations after working on Shopee’s in-app campaign games.",
+        featuredMetric: {
+          label: "Operational scope",
+          value: "Lending & escrow",
+        },
+        description:
+          "I built internal interfaces for lending and escrow operations after working on Shopee’s in-app campaign games.",
         stack: "JavaScript, TypeScript, Cocos Creator, MySQL",
         metrics: [
           { label: "Reported system operations per day", value: "~14,000" },
           { label: "Reported Treasure Chest frame rate", value: "60 FPS" },
         ],
-        problem: "Operations teams used admin tools to support buyer loans, seller loans, and fast escrow.",
+        problem:
+          "Operations teams used admin tools to support buyer loans, seller loans, and fast escrow.",
         role: "I progressed from Junior Engineer to Game Engineer to Full Stack Engineer. My lending work was mainly on the front end, with some backend contributions.",
-        solution: "I developed and maintained admin-facing features for the lending operations team. In my earlier Game Engineer role, I built the Treasure Chest campaign mini-game and optimized its rendering and asset loading.",
-        result: "The lending tools supported day-to-day operations. The reported daily operations figure describes the entire lending system. The reported frame rate refers to the separate campaign game.",
-        proof: "The lending tools are internal, and the campaign game ran inside the Shopee app.",
+        solution:
+          "I developed and maintained admin-facing features for the lending operations team. In my earlier Game Engineer role, I built the Treasure Chest campaign mini-game and optimized its rendering and asset loading.",
+        result:
+          "The lending tools supported day-to-day operations. The reported daily operations figure describes the entire lending system. The reported frame rate refers to the separate campaign game.",
+        proof:
+          "The lending tools are internal, and the campaign game ran inside the Shopee app.",
       },
-      {
+      "wedding-rsvp": {
         name: "Wedding Invitation & RSVP",
         company: "Personal project",
-        description: "I built the digital invitation for my own wedding, with separate invitations for the morning and evening sessions and one place to track RSVPs.",
-        stack: "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
+        description:
+          "I built the digital invitation for my own wedding, with separate invitations for the morning and evening sessions and one place to track RSVPs.",
+        stack:
+          "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
         metrics: [],
-        problem: "I couldn't find a digital invitation vendor that fit what we needed. We were inviting different groups to the morning and evening sessions, and vendors typically charged extra for that kind of customization. I decided to build the invitation myself.",
+        problem:
+          "I couldn't find a digital invitation vendor that fit what we needed. We were inviting different groups to the morning and evening sessions, and vendors typically charged extra for that kind of customization. I decided to build the invitation myself.",
         role: "The wedding date was fixed. I built the app in two weeks and prioritized the flow that had to work before I sent the links, from opening the right invitation to recording an RSVP. I used AI to generate code, then reviewed the features myself and used black-box testing to check the app from a guest's perspective.",
-        solution: "I gave each guest a personal link that opened the invitation for their morning or evening session. Cloud Firestore stored the guest list and their RSVP responses.",
-        result: "I could see who had accepted and who couldn't attend in one list. Those responses helped me plan the headcount ahead of the wedding.",
-        proof: "The preview shows the invitation design. The guest list and RSVP responses are private.",
+        solution:
+          "I gave each guest a personal link that opened the invitation for their morning or evening session. Cloud Firestore stored the guest list and their RSVP responses.",
+        result:
+          "I could see who had accepted and who couldn't attend in one list. Those responses helped me plan the headcount ahead of the wedding.",
+        proof:
+          "The preview shows the invitation design. The guest list and RSVP responses are private.",
       },
-      {
+      "portfolio-3d": {
         name: "How I Built This Portfolio",
         company: "Personal project",
         featuredMetric: { label: "Desktop GLB assets", value: "2.73 MB" },
-        description: "I used AI to compare 3D asset options and investigate rendering issues, then checked the result in the browser.",
-        stack: "Next.js, React Three Fiber, Three.js, Framer Motion, Meshopt, KTX2",
+        description:
+          "I used AI to compare 3D asset options and investigate rendering issues, then checked the result in the browser.",
+        stack:
+          "Next.js, React Three Fiber, Three.js, Framer Motion, Meshopt, KTX2",
         metrics: [
           { label: "Building GLB", value: "0.99 MB" },
           { label: "GLB requests in mobile test", value: "0" },
         ],
-        problem: "The 3D phone needed a building with visible depth as the phone turns. A pre-rendered WebP was small, but the composition I wanted needed a perspective that changes with the scene.",
+        problem:
+          "The 3D phone needed a building with visible depth as the phone turns. A pre-rendered WebP was small, but the composition I wanted needed a perspective that changes with the scene.",
         role: "I set the visual requirements, compared WebP and GLB approaches with AI, and chose to keep a real 3D building. I directed the iterations around depth, clipping, and what should load on mobile.",
-        solution: "AI helped investigate asset size, framing, and clipping. The shipped scene uses a compressed building GLB with Meshopt geometry and KTX2 textures. I also used AI to compare how to present work with restricted access and chose screenshots and readable case studies for Trainge and PLB.",
-        result: "The building GLB is 993,612 bytes. The three current desktop GLBs total 2,727,672 bytes. The portfolio omits the live 3D scene on mobile.",
-        proof: "In Chromium, the scene rendered at 1440 px with the three GLB requests and the 390 px homepage requested none. I used scroll captures to inspect the framing, including when scrolling back. The byte counts cover model files.",
+        solution:
+          "AI helped investigate asset size, framing, and clipping. The shipped scene uses a compressed building GLB with Meshopt geometry and KTX2 textures. I also used AI to compare how to present work with restricted access and chose screenshots and readable case studies for Trainge and PLB.",
+        result:
+          "The building GLB is 993,612 bytes. The three current desktop GLBs total 2,727,672 bytes. The portfolio omits the live 3D scene on mobile.",
+        proof:
+          "In Chromium, the scene rendered at 1440 px with the three GLB requests and the 390 px homepage requested none. I used scroll captures to inspect the framing, including when scrolling back. The byte counts cover model files.",
       },
-    ],
+    },
   },
   notFound: {
     kicker: "HTTP 404",

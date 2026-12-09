@@ -1,7 +1,4 @@
-/**
- * Stable work identities. `portfolio.projects` in every dictionary follows this
- * order. Keep redirects for renamed public slugs.
- */
+/** Canonical project slugs shared by routes, metadata, media, and locale data. */
 export const workSlugs = [
   "propertylimbrothers-market-view",
   "trainge",
@@ -20,11 +17,6 @@ export const selectedWorkSlugs = [
   "propertylimbrothers-market-view",
   "wedding-rsvp",
 ] as const satisfies readonly WorkSlug[];
-
-export const workProductUrls = {
-  trainge: "https://trainge.com/en/calendar",
-  "wedding-rsvp": "https://richard-wedding-rsvp.vercel.app/",
-} as const satisfies Partial<Record<WorkSlug, string>>;
 
 export function isWorkSlug(value: string): value is WorkSlug {
   return (workSlugs as readonly string[]).includes(value);

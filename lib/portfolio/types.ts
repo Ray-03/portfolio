@@ -27,6 +27,17 @@ export type WorkMedia = {
   section?: "problem" | "solution" | "room-calendar" | "proof";
 };
 
+export type WorkShowcaseSection =
+  | "problem"
+  | "role"
+  | "solution"
+  | "result"
+  | "proof"
+  | "venue-booking"
+  | "room-calendar"
+  | "body-composition"
+  | "technical-seo";
+
 export type WorkSection = {
   id: string;
   label: string;
@@ -84,6 +95,7 @@ export type HomeContent = {
     cicd: string;
     testing: string;
     gameDevelopment: string;
+    ai: string;
   };
   skillsLabel: string;
   skills: {
@@ -121,6 +133,8 @@ export type WorkContent = {
   company: string;
   productLink?: { href: string; label: string; note: string };
   media: WorkMedia[];
+  showcase?: WorkMedia;
+  sectionShowcases?: Partial<Record<WorkShowcaseSection, WorkMedia>>;
   description: string;
   stackLabel: string;
   stack: string;

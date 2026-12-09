@@ -2,16 +2,16 @@ import type { Dictionary } from "./en";
 
 export const id: Dictionary = {
   meta: {
-    title: "Richard Rinaldy | Product Engineer · React & Next.js",
+    title: "Richard Rinaldy | Full-Stack Engineer · React & Next.js",
     description:
-      "Portofolio Richard Rinaldy, Product Engineer di Tangerang. Lihat karya tentang booking, SEO multibahasa, operasional lending, dashboard data, dan pengembangan 3D dengan bantuan AI.",
+      "Portofolio Richard Rinaldy, Full-Stack Engineer di Tangerang. Fokus pada produk React/Next.js, integrasi API, dan alur kerja berbasis data untuk penjadwalan, lending, serta analitik properti.",
   },
   apps: {
     github: "GitHub",
   },
   about: {
-    role: "Product Engineer · Front-End",
-    lead: "Saya membangun produk penjadwalan dan antarmuka berbasis data dengan React dan Next.js. Di Trainge, saya membantu pengguna menemukan pilihan olahraga dan memesan jadwal yang sesuai.",
+    role: "Full-Stack Engineer · Berfokus pada Produk",
+    lead: "Saya membangun produk web dari antarmuka React/Next.js hingga integrasi API dan alur kerja berbasis data. Pengalaman saya mencakup produk penjadwalan, tools operasional lending, dan analitik properti.",
     contactLinkedIn: "LinkedIn",
     downloadCv: "Unduh CV",
     techStackLabel: "Tech Stack",
@@ -25,36 +25,49 @@ export const id: Dictionary = {
       cicd: "CI/CD",
       testing: "Pengujian",
       gameDevelopment: "Pengembangan game",
+      ai: "AI & Copilot",
     },
     skillsLabel: "Keahlian Teknis",
     educationLabel: "Pendidikan",
     education: "S1 Ilmu Komputer · Binus University",
-    educationGpa: "3.71",
-    educationActivities: "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
+    educationGpa: "3.71/4.00",
+    educationActivities:
+      "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
     skills: {
       frontend: {
         label: "Antarmuka interaktif",
-        detail: "Membangun tampilan kalender Trainge dan memvirtualisasi hasil yang padat di dashboard properti PLB.",
+        detail:
+          "Membangun tampilan kalender Trainge dan memvirtualisasi hasil yang padat di dashboard properti PLB.",
       },
       seo: {
         label: "SEO teknis & lokalisasi",
-        detail: "Mengerjakan routing bahasa, hreflang, JSON-LD, dan product feed Merchant Center di Trainge.",
+        detail:
+          "Mengerjakan routing bahasa, hreflang, JSON-LD, dan product feed Merchant Center di Trainge.",
       },
       fullstack: {
         label: "Integrasi API",
-        detail: "Mengintegrasikan REST API untuk dashboard PLB dan membangun antarmuka admin untuk lending dan escrow di Shopee.",
+        detail:
+          "Mengintegrasikan REST API untuk dashboard PLB dan membangun antarmuka admin untuk lending dan escrow di Shopee.",
       },
       systems: {
         label: "Data & penyimpanan",
-        detail: "Menangani data relasional, indeks pencarian, dan penyimpanan terdistribusi.",
+        detail:
+          "Menangani data relasional, indeks pencarian, dan penyimpanan terdistribusi.",
       },
       cloud: {
         label: "Deployment cloud",
-        detail: "Men-deploy aplikasi ke Cloud Run dan menggunakan layanan komputasi, penyimpanan, dan basis data terkelola.",
+        detail:
+          "Men-deploy aplikasi ke Cloud Run dan menggunakan layanan komputasi, penyimpanan, dan basis data terkelola.",
+      },
+      cicd: {
+        label: "CI/CD & kontrol versi",
+        detail:
+          "Bekerja dengan Git, GitHub Actions, dan Jenkins untuk pipeline build, pengujian, dan deployment otomatis.",
       },
       ai: {
         label: "Pengembangan dengan AI",
-        detail: "Saya memakai AI untuk membandingkan opsi, menentukan kriteria penerimaan, dan menyelidiki masalah implementasi. Saya cek perubahan terhadap kode yang ada dan uji perilakunya di browser.",
+        detail:
+          "Saya memakai AI untuk membandingkan opsi, menentukan kriteria penerimaan, dan menyelidiki masalah implementasi. Saya cek perubahan terhadap kode yang ada dan uji perilakunya di browser.",
       },
     },
     credentials: [
@@ -77,17 +90,37 @@ export const id: Dictionary = {
         skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
       },
       {
-        name: "AWS re/Start Graduate",
-        issuer: "Amazon Web Services (AWS)",
-        date: "Jan 2026",
-        skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
-      },
-      {
         name: "JuaraVibeCoding 2026",
         issuer: "Google",
         date: "Jun 2026",
         credentialId: "JVC2605-WQHW-LC28",
         skills: ["Vibe Coding", "User Interface Design"],
+      },
+      {
+        name: "Web Development Fundamentals",
+        issuer: "IBM",
+        date: "Aug 2025",
+        skills: ["Cascading Style Sheets (CSS)", "JavaScript"],
+      },
+      {
+        name: "Frontend Developer (React) Certificate",
+        issuer: "HackerRank",
+        date: "Aug 2025",
+        credentialId: "A210495F2499",
+        skills: ["React.js"],
+      },
+      {
+        name: "Software Engineer Intern Certificate",
+        issuer: "HackerRank",
+        date: "Aug 2025",
+        credentialId: "FBF478C84AAC",
+        skills: [],
+      },
+      {
+        name: "AWS re/Start Graduate",
+        issuer: "Amazon Web Services (AWS)",
+        date: "Jan 2026",
+        skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
       },
       {
         name: "Python",
@@ -102,24 +135,11 @@ export const id: Dictionary = {
         skills: ["Python (Programming Language)", "NumPy"],
       },
       {
-        name: "Web Development Fundamentals",
-        issuer: "IBM",
-        date: "Aug 2025",
-        skills: ["Cascading Style Sheets (CSS)", "JavaScript"],
-      },
-      {
         name: "Software Engineer Intern Certificate",
         issuer: "HackerRank",
         date: "Aug 2025",
         credentialId: "FBF478C84AAC",
         skills: [],
-      },
-      {
-        name: "Frontend Developer (React) Certificate",
-        issuer: "HackerRank",
-        date: "Aug 2025",
-        credentialId: "A210495F2499",
-        skills: ["React.js"],
       },
       {
         name: "Belajar Dasar Data Science",
@@ -230,8 +250,7 @@ export const id: Dictionary = {
         name: "Ebert Lim",
         role: "Web & Mobile App Developer",
         company: "PropertyLimBrothers",
-        quote:
-          "I had the absolute pleasure of working alongside Richard.",
+        quote: "I had the absolute pleasure of working alongside Richard.",
         date: "April 2025",
         relationship: "Ebert Lim worked with Richard on the same team",
       },
@@ -321,8 +340,14 @@ export const id: Dictionary = {
       proof: "Pratinjau undangan",
     },
     productLinks: {
-      trainge: { label: "Buka Kalender Trainge", note: "Akses bisa bergantung pada wilayah atau akun." },
-      "wedding-rsvp": { label: "Buka situs undangan", note: "Alur RSVP lengkap memerlukan tautan undangan personal." },
+      trainge: {
+        label: "Buka Kalender Trainge",
+        note: "Akses bisa bergantung pada wilayah atau akun.",
+      },
+      "wedding-rsvp": {
+        label: "Buka situs undangan",
+        note: "Alur RSVP lengkap memerlukan tautan undangan personal.",
+      },
     },
     traingeWork: {
       venueBooking: "Booking Venue",
@@ -342,17 +367,20 @@ export const id: Dictionary = {
     media: {
       traingeVenue: {
         alt: "Jadwal venue dengan pemilih tanggal, tabel slot yang bisa dipesan, dan dua slot terpilih di keranjang.",
-        caption: "Venue Booking Trainge dengan data contoh. Pengguna bisa membandingkan ketersediaan venue dan memilih slot sebelum checkout.",
+        caption:
+          "Venue Booking Trainge dengan data contoh. Pengguna bisa membandingkan ketersediaan venue dan memilih slot sebelum checkout.",
       },
       traingeCourse: {
         label: "Sebelum · Booking Kelas",
         alt: "Jadwal kelas Trainge dengan pemilih tanggal dan tombol Book untuk sesi privat.",
-        caption: "Pengguna perlu mencoba memasukkan slot satu per satu ke keranjang untuk tahu mana yang masih tersedia.",
+        caption:
+          "Pengguna perlu mencoba memasukkan slot satu per satu ke keranjang untuk tahu mana yang masih tersedia.",
       },
       traingeVenueAfter: {
         label: "Sesudah · Booking Venue",
         alt: "Tabel booking venue Trainge dengan slot yang tersedia dan dua slot terpilih di keranjang.",
-        caption: "Jadwal venue menunjukkan ketersediaan sebelum pengguna menambahkan slot ke keranjang. Gambar memakai data contoh.",
+        caption:
+          "Jadwal venue menunjukkan ketersediaan sebelum pengguna menambahkan slot ke keranjang. Gambar memakai data contoh.",
       },
       traingeRoom: {
         label: "Tampilan ruangan",
@@ -362,19 +390,23 @@ export const id: Dictionary = {
       traingeAgenda: {
         label: "Tampilan agenda",
         alt: "Kalender Trainge dengan pemilih tanggal serta agenda kelas dan waktu libur yang dikelompokkan per hari.",
-        caption: "Agenda menampilkan booking dan waktu yang diblokir berdasarkan tanggal.",
+        caption:
+          "Agenda menampilkan booking dan waktu yang diblokir berdasarkan tanggal.",
       },
       plbMarket: {
         alt: "Tabel dashboard properti historis berisi harga per distrik, indikator permintaan, dan garis tren.",
-        caption: "Arsip Market Capitalization View. Kolomnya membandingkan harga, permintaan, dan tren per distrik di Singapura.",
+        caption:
+          "Arsip Market Capitalization View. Kolomnya membandingkan harga, permintaan, dan tren per distrik di Singapura.",
       },
       portfolio3d: {
         alt: "Spider-Man keluar dari HP 3D yang miring dengan Empire State Building terlihat di layar.",
-        caption: "Adegan desktop direkam di Chromium menjelang akhir rotasi yang mengikuti scroll.",
+        caption:
+          "Adegan desktop direkam di Chromium menjelang akhir rotasi yang mengikuti scroll.",
       },
       weddingHero: {
         alt: "Undangan pernikahan dengan bosque bunga mawar pink dan cincin pernikahan, bertuliskan 'She said yes.'",
-        caption: "Love Story — Bab The Promise dari undangan pernikahan digital.",
+        caption:
+          "Love Story — Bab The Promise dari undangan pernikahan digital.",
       },
       weddingCouple: {
         alt: "Bagian The Couple yang memperlihatkan pria John Doe dan wanita Jane Doe dengan potret individu masing-masing.",
@@ -426,77 +458,118 @@ export const id: Dictionary = {
       result: "Hasil",
       proof: "Bukti",
     },
-    projects: [
-      {
+    projects: {
+      "propertylimbrothers-market-view": {
         name: "Dashboard Analitik Properti Singapura",
         company: "PropertyLimBrothers · Singapura",
-        featuredMetric: { label: "Catatan transaksi properti", value: "600 ribu+" },
-        description: "Saya membangun front-end Market Capitalization View, dashboard untuk membandingkan harga dan tren properti Singapura dengan lebih dari 600.000 catatan transaksi.",
-        stack: "React, TypeScript, Next.js (SSR/ISR), Tailwind CSS, integrasi REST API",
+        featuredMetric: {
+          label: "Catatan transaksi properti",
+          value: "600 ribu+",
+        },
+        description:
+          "Saya membangun front-end Market Capitalization View, dashboard untuk membandingkan harga dan tren properti Singapura dengan lebih dari 600.000 catatan transaksi.",
+        stack:
+          "React, TypeScript, Next.js (SSR/ISR), Tailwind CSS, integrasi REST API",
         metrics: [],
-        problem: "Analis properti membutuhkan satu tempat untuk membandingkan harga, permintaan, dan tren historis antardistrik.",
+        problem:
+          "Analis properti membutuhkan satu tempat untuk membandingkan harga, permintaan, dan tren historis antardistrik.",
         role: "Selama lima bulan di PropertyLimBrothers, saya fokus pada grafik interaktif, filter, URL yang bisa dibagikan, dan performa di browser. Saya mengintegrasikan REST API yang tersedia dan membantu sebagian pekerjaan backend.",
-        solution: "Saya membuat grafik tren dan heatmap, menyinkronkan filter dengan parameter URL Next.js, dan memakai virtualisasi agar browser hanya merender baris yang dibutuhkan.",
-        result: "Analis bisa membuka ulang tampilan yang sudah difilter lewat tautan dan membandingkan berbagai distrik dalam satu dashboard. Angka 600.000+ menggambarkan skala data platform.",
-        proof: "Dashboard sudah dinonaktifkan. Screenshot arsip memperlihatkan tabel perbandingan aslinya.",
+        solution:
+          "Saya membuat grafik tren dan heatmap, menyinkronkan filter dengan parameter URL Next.js, dan memakai virtualisasi agar browser hanya merender baris yang dibutuhkan.",
+        result:
+          "Analis bisa membuka ulang tampilan yang sudah difilter lewat tautan dan membandingkan berbagai distrik dalam satu dashboard. Angka 600.000+ menggambarkan skala data platform.",
+        proof:
+          "Dashboard sudah dinonaktifkan. Screenshot arsip memperlihatkan tabel perbandingan aslinya.",
       },
-      {
+      trainge: {
         name: "Booking & Penjadwalan di Trainge",
         company: "Trainge · Taiwan",
-        description: "Saya menampilkan ketersediaan slot sebelum checkout dan membangun tampilan kalender untuk trainer, pemilik venue, dan pelanggan.",
-        stack: "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
+        description:
+          "Saya menampilkan ketersediaan slot sebelum checkout dan membangun tampilan kalender untuk trainer, pemilik venue, dan pelanggan.",
+        stack:
+          "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
         metrics: [],
-        problem: "Pengguna sering baru tahu slot sudah penuh saat mencoba menambahkannya ke keranjang. Mereka harus balik ke jadwal, pilih waktu lain, lalu mencoba lagi.",
+        problem:
+          "Pengguna sering baru tahu slot sudah penuh saat mencoba menambahkannya ke keranjang. Mereka harus balik ke jadwal, pilih waktu lain, lalu mencoba lagi.",
         role: "Sebagai Front End Engineer di Trainge, saya membangun fitur booking dan kalender, mengerjakan pencarian multibahasa, serta menyiapkan Bitbucket Pipelines untuk menjalankan Cypress dan unit test sebelum merge.",
-        solution: "Saya menampilkan ketersediaan slot di jadwal booking venue agar pengguna bisa membandingkan waktu yang masih kosong dan memilih slot sebelum menambahkannya ke keranjang.",
-        result: "Pengguna bisa membandingkan waktu yang tersedia di satu tempat dan memilih slot tanpa bolak-balik ke keranjang untuk mengecek ketersediaan.",
-        proof: "Kedua screenshot memperlihatkan alur Booking Kelas sebelumnya dan jadwal venue yang menampilkan ketersediaan sebelum checkout.",
+        solution:
+          "Saya menampilkan ketersediaan slot di jadwal booking venue agar pengguna bisa membandingkan waktu yang masih kosong dan memilih slot sebelum menambahkannya ke keranjang.",
+        result:
+          "Pengguna bisa membandingkan waktu yang tersedia di satu tempat dan memilih slot tanpa bolak-balik ke keranjang untuk mengecek ketersediaan.",
+        proof:
+          "Kedua screenshot memperlihatkan alur Booking Kelas sebelumnya dan jadwal venue yang menampilkan ketersediaan sebelum checkout.",
       },
-      {
+      "shopee-scale-and-seo": {
         name: "Alat Admin Lending & Game Kampanye",
         company: "Shopee · Indonesia",
-        featuredMetric: { label: "Cakupan operasional", value: "Lending & escrow" },
-        description: "Saya membangun antarmuka internal untuk operasi lending dan escrow setelah mengerjakan game kampanye di aplikasi Shopee.",
+        featuredMetric: {
+          label: "Cakupan operasional",
+          value: "Lending & escrow",
+        },
+        description:
+          "Saya membangun antarmuka internal untuk operasi lending dan escrow setelah mengerjakan game kampanye di aplikasi Shopee.",
         stack: "JavaScript, TypeScript, Cocos Creator, MySQL",
         metrics: [
-          { label: "Operasi sistem per hari yang dilaporkan", value: "~14.000" },
-          { label: "Frame rate Treasure Chest yang dilaporkan", value: "60 FPS" },
+          {
+            label: "Operasi sistem per hari yang dilaporkan",
+            value: "~14.000",
+          },
+          {
+            label: "Frame rate Treasure Chest yang dilaporkan",
+            value: "60 FPS",
+          },
         ],
-        problem: "Tim operasional memakai alat admin untuk mendukung pinjaman pembeli, pinjaman penjual, dan fast escrow.",
+        problem:
+          "Tim operasional memakai alat admin untuk mendukung pinjaman pembeli, pinjaman penjual, dan fast escrow.",
         role: "Saya beralih dari Junior Engineer ke Game Engineer lalu Full Stack Engineer. Di lending, pekerjaan saya terutama di front-end dengan sebagian kontribusi backend.",
-        solution: "Saya mengembangkan dan memelihara fitur admin untuk tim operasional lending. Sebelumnya, sebagai Game Engineer, saya membangun mini-game Treasure Chest dan mengoptimalkan rendering serta pemuatan asetnya.",
-        result: "Alat lending mendukung pekerjaan harian tim. Angka operasi harian yang dilaporkan menggambarkan beban sistem lending secara keseluruhan. Frame rate yang dilaporkan berasal dari game kampanye yang terpisah.",
-        proof: "Alat lending bersifat internal. Game kampanye berjalan di dalam aplikasi Shopee.",
+        solution:
+          "Saya mengembangkan dan memelihara fitur admin untuk tim operasional lending. Sebelumnya, sebagai Game Engineer, saya membangun mini-game Treasure Chest dan mengoptimalkan rendering serta pemuatan asetnya.",
+        result:
+          "Alat lending mendukung pekerjaan harian tim. Angka operasi harian yang dilaporkan menggambarkan beban sistem lending secara keseluruhan. Frame rate yang dilaporkan berasal dari game kampanye yang terpisah.",
+        proof:
+          "Alat lending bersifat internal. Game kampanye berjalan di dalam aplikasi Shopee.",
       },
-      {
+      "wedding-rsvp": {
         name: "Undangan Pernikahan & RSVP",
         company: "Proyek pribadi",
-        description: "Saya membuat undangan digital untuk pernikahan saya sendiri, dengan undangan terpisah untuk sesi pagi dan malam serta satu tempat untuk memantau RSVP.",
-        stack: "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
+        description:
+          "Saya membuat undangan digital untuk pernikahan saya sendiri, dengan undangan terpisah untuk sesi pagi dan malam serta satu tempat untuk memantau RSVP.",
+        stack:
+          "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
         metrics: [],
-        problem: "Saya tidak menemukan vendor undangan digital yang sesuai dengan kebutuhan kami. Kami mengundang kelompok tamu yang berbeda untuk sesi pagi dan malam, dan penyesuaian seperti itu biasanya dikenakan biaya tambahan. Itu yang mendorong saya membuat undangan sendiri.",
+        problem:
+          "Saya tidak menemukan vendor undangan digital yang sesuai dengan kebutuhan kami. Kami mengundang kelompok tamu yang berbeda untuk sesi pagi dan malam, dan penyesuaian seperti itu biasanya dikenakan biaya tambahan. Itu yang mendorong saya membuat undangan sendiri.",
         role: "Tanggal pernikahan sudah ditetapkan. Saya membangun aplikasi dalam dua minggu dan memprioritaskan alur yang harus siap sebelum undangan dibagikan, mulai dari membuka undangan yang tepat hingga mencatat jawaban RSVP. AI membantu menghasilkan kode. Saya sendiri meninjau fiturnya dan menguji perilaku aplikasi dari sudut pandang pengguna dengan black-box testing.",
-        solution: "Saya membuat tautan personal yang membuka undangan pagi atau malam sesuai sesi masing-masing tamu. Cloud Firestore menyimpan daftar tamu dan jawaban RSVP mereka.",
-        result: "Dari satu daftar, saya bisa melihat siapa yang mengonfirmasi hadir dan siapa yang berhalangan. Jawaban tersebut membantu saya menyiapkan jumlah tamu menjelang acara.",
-        proof: "Pratinjau ini menampilkan desain undangan. Daftar tamu dan jawaban RSVP bersifat pribadi.",
+        solution:
+          "Saya membuat tautan personal yang membuka undangan pagi atau malam sesuai sesi masing-masing tamu. Cloud Firestore menyimpan daftar tamu dan jawaban RSVP mereka.",
+        result:
+          "Dari satu daftar, saya bisa melihat siapa yang mengonfirmasi hadir dan siapa yang berhalangan. Jawaban tersebut membantu saya menyiapkan jumlah tamu menjelang acara.",
+        proof:
+          "Pratinjau ini menampilkan desain undangan. Daftar tamu dan jawaban RSVP bersifat pribadi.",
       },
-      {
+      "portfolio-3d": {
         name: "Cara Saya Membangun Portofolio Ini",
         company: "Proyek pribadi",
         featuredMetric: { label: "Aset GLB desktop", value: "2,73 MB" },
-        description: "Saya memakai AI untuk membandingkan pilihan aset 3D dan menyelidiki masalah rendering, lalu memeriksa hasilnya di browser.",
-        stack: "Next.js, React Three Fiber, Three.js, Framer Motion, Meshopt, KTX2",
+        description:
+          "Saya memakai AI untuk membandingkan pilihan aset 3D dan menyelidiki masalah rendering, lalu memeriksa hasilnya di browser.",
+        stack:
+          "Next.js, React Three Fiber, Three.js, Framer Motion, Meshopt, KTX2",
         metrics: [
           { label: "GLB gedung", value: "0,99 MB" },
           { label: "Request GLB saat uji mobile", value: "0" },
         ],
-        problem: "Gedung perlu tetap terlihat punya kedalaman saat HP berputar. WebP hasil render berukuran kecil, sementara komposisi yang saya inginkan membutuhkan perspektif yang berubah bersama adegan.",
+        problem:
+          "Gedung perlu tetap terlihat punya kedalaman saat HP berputar. WebP hasil render berukuran kecil, sementara komposisi yang saya inginkan membutuhkan perspektif yang berubah bersama adegan.",
         role: "Saya menentukan kebutuhan visual, membandingkan WebP dan GLB dengan bantuan AI, lalu memilih gedung 3D. Saya mengarahkan iterasi pada kedalaman, clipping, dan pemuatan aset di mobile.",
-        solution: "AI membantu menyelidiki ukuran aset, framing, dan clipping. Adegan menggunakan GLB gedung terkompresi dengan geometri Meshopt dan tekstur KTX2. Saya juga memakai AI untuk membandingkan cara menampilkan karya yang aksesnya terbatas, lalu memilih screenshot dan studi kasus untuk Trainge serta PLB.",
-        result: "GLB gedung berukuran 993.612 byte. Tiga GLB desktop berjumlah 2.727.672 byte. Di mobile, adegan 3D interaktif tidak dimuat.",
-        proof: "Di Chromium, adegan pada lebar 1.440 px berhasil tampil dengan tiga request GLB. Pada lebar 390 px, tidak ada request GLB. Saya memeriksa framing melalui cuplikan scroll, termasuk saat scroll balik. Angka ukuran mencakup file model.",
+        solution:
+          "AI membantu menyelidiki ukuran aset, framing, dan clipping. Adegan menggunakan GLB gedung terkompresi dengan geometri Meshopt dan tekstur KTX2. Saya juga memakai AI untuk membandingkan cara menampilkan karya yang aksesnya terbatas, lalu memilih screenshot dan studi kasus untuk Trainge serta PLB.",
+        result:
+          "GLB gedung berukuran 993.612 byte. Tiga GLB desktop berjumlah 2.727.672 byte. Di mobile, adegan 3D interaktif tidak dimuat.",
+        proof:
+          "Di Chromium, adegan pada lebar 1.440 px berhasil tampil dengan tiga request GLB. Pada lebar 390 px, tidak ada request GLB. Saya memeriksa framing melalui cuplikan scroll, termasuk saat scroll balik. Angka ukuran mencakup file model.",
       },
-    ],
+    },
   },
   notFound: {
     kicker: "HTTP 404",

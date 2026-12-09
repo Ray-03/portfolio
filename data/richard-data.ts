@@ -20,7 +20,7 @@ export const richardData = {
   education: {
     degree: "B.S. in Computer Science",
     school: "Binus University",
-    gpa: "3.71",
+    gpa: "3.71/4.00",
   },
 
   certifications: [
@@ -46,7 +46,18 @@ export const richardData = {
         "Built month, week, day, and agenda views for booking, with slot-overlap checks in the interface. Set up automated Bitbucket releases with lint and Jest/React Testing Library checks. Worked on technical SEO, Merchant Center feeds, localization, and Zustand state management.",
       impact:
         "Lighthouse SEO score rose from 60 to 90. The reported Merchant Center product count rose from about 1,400 to 3,500. The product status behind the count is unspecified.",
-      stack: ["React", "Next.js", "TypeScript", "i18next", "Zustand", "JSON-LD", "Bitbucket Pipelines", "Jest", "React Testing Library", "Cypress"],
+      stack: [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "i18next",
+        "Zustand",
+        "JSON-LD",
+        "Bitbucket Pipelines",
+        "Jest",
+        "React Testing Library",
+        "Cypress",
+      ],
     },
     {
       company: "Shopee",
@@ -64,16 +75,30 @@ export const richardData = {
       project: "Singapore Property Analytics Dashboard",
       description:
         "During five months at PropertyLimBrothers, built interactive charts and heatmaps, shareable URL filters, and virtualized data views. Integrated REST APIs with limited backend support.",
-      impact: "The production dataset contained 600,000+ records. Reported up to 30% less research time. The baseline, period, and sample size are unavailable for public review.",
-      stack: ["React", "TypeScript", "Next.js (SSR/ISR)", "Tailwind CSS", "REST APIs"],
+      impact:
+        "The production dataset contained 600,000+ records. Reported up to 30% less research time. The baseline, period, and sample size are unavailable for public review.",
+      stack: [
+        "React",
+        "TypeScript",
+        "Next.js (SSR/ISR)",
+        "Tailwind CSS",
+        "REST APIs",
+      ],
     },
   ],
 
   personalProjects: [
     {
       project: "Wedding Invitation & RSVP",
-      description: "Built the invitation and RSVP interface independently. Used personalized invitation paths, Firebase Authentication checks, and Firestore to track attendance and dietary responses. Full guest flows use personal links, and guest records are private.",
-      stack: ["React", "Tailwind CSS", "Firebase Authentication", "Cloud Firestore", "Vercel"],
+      description:
+        "Built the invitation and RSVP interface independently. Used personalized invitation paths, Firebase Authentication checks, and Firestore to track attendance and dietary responses. Full guest flows use personal links, and guest records are private.",
+      stack: [
+        "React",
+        "Tailwind CSS",
+        "Firebase Authentication",
+        "Cloud Firestore",
+        "Vercel",
+      ],
     },
   ],
 
@@ -121,7 +146,8 @@ export const richardData = {
     },
     music: {
       label: "Music",
-      summary: "Listens mostly to instrumental and cinematic arrangements while working.",
+      summary:
+        "Listens mostly to instrumental and cinematic arrangements while working.",
     },
     travel: {
       label: "Travel & History",
@@ -149,7 +175,7 @@ export const richardData = {
     {
       question: "What roles is Richard most interested in?",
       answer:
-        "Richard is most interested in Front-End or Full-Stack engineering roles that involve React / Next.js product work, especially where performance, SEO, or system scalability matter.",
+        "Richard is most interested in Full-Stack Engineer roles focused on React / Next.js products, API integration, and data-backed workflows, especially where performance, SEO, or system scalability matter.",
     },
   ],
 } as const;

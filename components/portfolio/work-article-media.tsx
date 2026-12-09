@@ -10,11 +10,11 @@ export function WorkArticleMedia({
 }) {
   if (images.length === 0) return null;
   return (
-    <div className={`grid gap-5 ${className}`}>
+    <div className={`grid w-full min-w-0 gap-5 ${className}`}>
       {images.map((image) => (
         <figure
           key={image.src}
-          className="w-fit max-w-full"
+          className="w-full min-w-0 max-w-full"
         >
           {image.label && <p className="mb-2 text-sm font-semibold text-foreground">{image.label}</p>}
           <Image

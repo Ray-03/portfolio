@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Any path under /[lang]/… that isn’t the home page. */
 export default function UnmatchedLangRoute() {
   notFound();
 }

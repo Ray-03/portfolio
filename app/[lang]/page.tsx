@@ -16,7 +16,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <SiteShell
-      fullWidth
       footerCredits={
         <p id="asset-credits" className="basis-full text-xs leading-relaxed">
           <PhoneCharacterCredit />
