@@ -18,7 +18,7 @@ import { usePhoneModelLoader } from "./phone-model-loader";
 import { PHONE_LIGHT_LAYERS } from "./phone-oob";
 import { PhoneCharacter } from "./phone-oob-character";
 
-const PHONE_URL = "/models/phone.glb";
+const PHONE_URL = "/models/phone.glb?v=b28669a71576";
 
 export type PhoneSequenceProps = {
   progress: MotionValue<number>;

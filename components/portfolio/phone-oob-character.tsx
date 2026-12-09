@@ -6,7 +6,7 @@ import { MathUtils } from "three";
 import { usePhoneModelLoader } from "./phone-model-loader";
 import { PhoneOob, type PhoneDisplayProps, type PhoneOobFit } from "./phone-oob";
 
-const SOURCE = "/models/spiderman-opt-low.glb";
+const SOURCE = "/models/spiderman-opt-low.glb?v=92c39150c2e3";
 
 const fit: PhoneOobFit = {
   // The pose is baked into the meshes. The waist position is in GLB scene space.
