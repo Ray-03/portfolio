@@ -1,5 +1,14 @@
 # Current status — 2026-12-09
 
+## Group certifications by publisher
+
+- Certifications render as one masonry card per issuer. The first three publisher groups show initially; “More certifications” reveals the remaining groups in the same masonry, and “Show less” collapses them again. Supplied verification links open in a new tab. DataCamp titles are corrected to “Understanding Data Science,” “Introduction to Functions in Python,” “Python Toolbox,” “Python Data Fundamentals,” and “Data Types in Python.”
+- Removed the duplicate HackerRank Software Engineer Intern entry from the English and Indonesian certification data.
+- Chromium at 1440 px verified the initial three publisher groups and the expanded 8-group/21-certificate masonry, all 21 provided verification URLs, the updated titles, and no horizontal overflow. At 390 px the masonry switches to one column with no horizontal overflow.
+- TypeScript, targeted ESLint, `git diff --check`, and an isolated development-server browser check passed. The temporary server/configuration were removed, and the existing server on port 3000 was left untouched.
+- Changed `components/portfolio/certifications-section.tsx`, `components/portfolio/home-view.tsx`, and the localized certification data in `lib/i18n/dictionaries/`.
+- Remaining blockers: none. Next: none.
+
 ## Add a PLB project preview
 
 - Reused the existing 844×464 PLB market-view image as both the Selected Work preview and the case-study media, keeping its localized alt text and caption.
