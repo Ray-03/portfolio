@@ -71,13 +71,12 @@ export function HeroDecree({
           <motion.p variants={rise} className="mt-5 max-w-xl text-sm text-foreground/90">
             {role}
           </motion.p>
-          <motion.p
+          <p
             id="about-heading"
-            variants={rise}
             className="mt-4 max-w-xl scroll-mt-8 text-sm leading-relaxed text-foreground/85"
           >
             {lead}
-          </motion.p>
+          </p>
         </div>
         <motion.div
           variants={rise}

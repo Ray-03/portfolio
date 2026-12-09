@@ -6,7 +6,7 @@ let loader: GLTFLoader | undefined;
 
 function getPhoneModelLoader(renderer: WebGLRenderer) {
   if (!loader) {
-    const ktx2 = new KTX2Loader().setTranscoderPath("/basis/").detectSupport(renderer);
+    const ktx2 = new KTX2Loader().setTranscoderPath("/basis/v1/").detectSupport(renderer);
     loader = new GLTFLoader()
       .setMeshoptDecoder(MeshoptDecoder())
       .setKTX2Loader(ktx2);

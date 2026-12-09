@@ -5,6 +5,7 @@ import {
   getWorkArticleMedia,
   getWorkPreview,
   getWorkSectionShowcases,
+  getWorkShowcaseStack,
 } from "@/lib/portfolio/work-media";
 import type { WorkSlug } from "@/lib/portfolio/work-slugs";
 import { workProjects } from "@/lib/portfolio/work-projects";
@@ -43,6 +44,7 @@ export function composeWork(
     media,
     showcase: getWorkPreview(dict, slug) ?? media.find((image) => !image.section),
     sectionShowcases: getWorkSectionShowcases(dict, slug),
+    showcaseStack: getWorkShowcaseStack(dict, slug),
     description: project.description,
     stackLabel: dict.portfolio.stackLabel,
     stack: project.stack,

@@ -50,3 +50,23 @@ export function getWorkSectionShowcases(
   }
   return localized;
 }
+
+export function getWorkShowcaseStack(
+  dict: Dictionary,
+  slug: WorkSlug,
+): {
+  before: WorkMedia;
+  after: WorkMedia;
+  calendar: WorkMedia;
+  agenda: WorkMedia;
+} | undefined {
+  const stack = mediaBySlug[slug].showcaseStack;
+  if (!stack) return undefined;
+
+  return {
+    before: localizeMedia(dict, stack.before),
+    after: localizeMedia(dict, stack.after),
+    calendar: localizeMedia(dict, stack.calendar),
+    agenda: localizeMedia(dict, stack.agenda),
+  };
+}

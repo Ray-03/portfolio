@@ -80,9 +80,10 @@ export function HomeView({ content }: { content: HomeContent }) {
             ))}
           </dl>
           <CertificationsSection
-            label={content.certificationLabels.more}
+            title={content.certificationLabels.title}
             certifications={content.certifications}
-            visibleCount={3}
+            moreLabel={content.certificationLabels.more}
+            lessLabel={content.certificationLabels.less}
           />
         </section>
       </PhoneScroll>

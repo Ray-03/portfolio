@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { I18nProvider } from "@/components/i18n/i18n-provider";
+import { LocaleFontScope } from "@/components/i18n/locale-font-scope";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import {
   hasLocale,
@@ -78,6 +79,22 @@ export default async function LangLayout({
 
   const dict = await getDictionary(lang);
 
+  const content = (
+    <div
+      lang={localeHtmlLang[lang]}
+      className="relative flex min-h-svh flex-col font-sans [--site-gutter:1.25rem] sm:[--site-gutter:2rem] xl:[--site-gutter:3rem] 2xl:[--site-gutter:4rem]"
+    >
+      <SiteHeader locale={lang} />
+      <div
+        id="main-content"
+        tabIndex={-1}
+        className="flex flex-1 flex-col outline-none"
+      >
+        {children}
+      </div>
+    </div>
+  );
+
   return (
     <I18nProvider key={lang} locale={lang} dict={dict}>
       <a
@@ -86,19 +103,7 @@ export default async function LangLayout({
       >
         {dict.a11y.skipToContent}
       </a>
-      <div
-        lang={localeHtmlLang[lang]}
-        className="relative flex min-h-svh flex-col [--site-gutter:1.25rem] sm:[--site-gutter:2rem] xl:[--site-gutter:3rem] 2xl:[--site-gutter:4rem]"
-      >
-        <SiteHeader locale={lang} />
-        <div
-          id="main-content"
-          tabIndex={-1}
-          className="flex flex-1 flex-col outline-none"
-        >
-          {children}
-        </div>
-      </div>
+      <LocaleFontScope locale={lang}>{content}</LocaleFontScope>
     </I18nProvider>
   );
 }

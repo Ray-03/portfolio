@@ -1,5 +1,64 @@
 # Current status — 2026-12-09
 
+## Move project links to the top of work articles
+
+- Moved the optional product-site link and its note directly below the work title and description, before the article media and sections. This puts the Trainge calendar and Wedding RSVP invitation links near the top and applies to any work article with a product link.
+- Chromium verified both external links appear before the article sections and remain visible at 390 px without horizontal overflow. TypeScript, targeted ESLint, and `git diff --check` passed.
+- Changed `components/portfolio/work-article.tsx`.
+- Remaining blockers: none. Next: none.
+
+## Group certifications by publisher
+
+- Certifications render as one masonry card per issuer. The first three publisher groups show initially; “More certifications” reveals the remaining groups in the same masonry, and “Show less” collapses them again. Supplied verification links open in a new tab. DataCamp titles are corrected to “Understanding Data Science,” “Introduction to Functions in Python,” “Python Toolbox,” “Python Data Fundamentals,” and “Data Types in Python.”
+- Removed the duplicate HackerRank Software Engineer Intern entry from the English and Indonesian certification data.
+- Chromium at 1440 px verified the initial three publisher groups and the expanded 8-group/21-certificate masonry, all 21 provided verification URLs, the updated titles, and no horizontal overflow. At 390 px the masonry switches to one column with no horizontal overflow.
+- TypeScript, targeted ESLint, `git diff --check`, and an isolated development-server browser check passed. The temporary server/configuration were removed, and the existing server on port 3000 was left untouched.
+- Changed `components/portfolio/certifications-section.tsx`, `components/portfolio/home-view.tsx`, and the localized certification data in `lib/i18n/dictionaries/`.
+- Remaining blockers: none. Next: none.
+
+## Keep Trainge desktop media in the scroll stack
+
+- The right-side desktop stack now sequences Trainge's Before, After, Room Calendar, and Agenda screenshots as the article scrolls. The Problem, Solution, and Calendar & Scheduling copy stays in the left column; its duplicate inline screenshots are hidden only at desktop widths. Mobile retains all four inline images.
+- Chromium verified the Room Calendar card while its section was in view and the Agenda card on continued scrolling at 1440×900. At 390×844, the aside is hidden, inline image counts remain 1/1/2, and there is no horizontal overflow. Wedding RSVP retains its existing showcase behavior.
+- TypeScript, targeted ESLint, `git diff --check`, and an isolated production build passed. Browser checks used port 3001 and `.next-trainge-verify`; the temporary output was removed and the existing server on port 3000 was left untouched.
+- Changed `components/portfolio/work-article-scroll-stack.tsx`, `components/portfolio/work-article.tsx`, `lib/portfolio/compose-work.ts`, `lib/portfolio/types.ts`, and the Trainge work-media registry and types.
+- Remaining blockers: none. Next: verify the stack on the production origin after deployment.
+
+## Add a PLB project preview
+
+- Reused the existing 844×464 PLB market-view image as both the Selected Work preview and the case-study media, keeping its localized alt text and caption.
+- TypeScript, targeted ESLint, and a production build passed. Chromium confirmed the homepage preview loaded; on the case-study page, the desktop showcase and mobile inline image display in their respective layouts without a duplicate visible image.
+- The production build and browser check used a temporary `.next-plb-verify` output and port 3001. That output was removed, and the existing server on port 3000 was left running.
+
+## Arrange Selected Work as a desktop masonry layout
+
+- Selected Work now uses two masonry columns only when its own content area reaches 44rem; narrower split views stay in one column. Cards keep their natural heights instead of stretching to match the row.
+- The project description now uses the full card text width, with a round arrow action below it and aligned to the card's right edge. Preview image sizes follow the narrower desktop cards.
+- Chromium verified two columns at a 727 px content width, one column at 681 px and 390 px, correct arrow placement, and no mobile horizontal overflow. TypeScript, ESLint, and an isolated production build passed.
+- The temporary `.next-selected-work-verify` output was removed after browser testing; the production server on port 3000 remains untouched.
+
+## Reduce initial CSS and LCP delay
+
+- The clean Lighthouse report identified `#about-heading` as the LCP element and two large global CSS chunks. Inspection found each large chunk contained about 303 `@font-face` declarations for a Chinese font family.
+- Scoped Noto Sans SC and Noto Serif SC to a dynamically loaded Chinese-locale font boundary. In the isolated production build, `/en` loaded only 10.6 KB of CSS and did not request either Chinese font stylesheet; `/zh` requested both, and Chromium confirmed Noto Sans SC was available. This preserves the Chinese typography while removing roughly 204 KB of CSS transfer from non-Chinese routes.
+- Removed the entrance animation from the measured LCP paragraph so it is visible immediately. Chromium reported opacity `1` and no transform on the rendered element.
+- Enabled responsive Next.js image optimization for work previews. At a 375 px mobile viewport, Chromium loaded optimized previews at 10.7 KB and 3.4 KB, and observed no horizontal overflow on the English or Chinese homepage.
+- TypeScript, targeted ESLint, `git diff --check`, and an isolated production build passed. Browser checks used the isolated build on port 3001; the existing server on port 3000 was left untouched.
+- A new Lighthouse run has not been captured yet. After rebuilding the normal `.next` output, rerun Lighthouse in Incognito to confirm the new LCP and score; TBT was already 142 ms in the clean report.
+
+## Keep the shared header and background across page navigation
+
+- Moved `AnimusBackdrop` from the page-level `SiteShell` into the root layout. The background now remains mounted across localized pages and the shared header remains mounted within the locale layout while page content changes.
+- Kept the page-level footer and route-specific credit content in `SiteShell`.
+- TypeScript, targeted ESLint, and `git diff --check` passed. Chromium client navigation from `/en` to `/en/work/trainge` preserved the same header, vignette and particle nodes, with one header and one vignette after navigation.
+
+## Cache heavy 3D assets
+
+- Added one-year immutable HTTP caching for the three active GLBs and the Basis transcoder. GLB URLs carry short content hashes; the transcoder lives under `/basis/v1/` so changed assets can use a new cache key.
+- Changed `next.config.ts`, the phone model loader and asset references, moved the two Basis files into `public/basis/v1/`, and documented the cache-versioning rule in `public/basis/README.md`.
+- The local server returned HTTP 200 and `Cache-Control: public, max-age=31536000, immutable` for all five assets. After a second homepage reload, Chromium reported `transferSize: 0` for each asset, confirming browser-cache reuse. TypeScript, targeted ESLint, and `git diff --check` passed.
+- Production cache headers remain unverified until deployment. Next: verify the same headers and repeat-load behavior on the production origin.
+
 ## Change the Wedding RSVP showcase as sections scroll
 
 - The Wedding RSVP desktop aside now selects localized media based on the article section nearest the viewport focus: invitation for Problem, couple introduction for Role, event location for Solution, guestbook for Result, and invitation for Proof. Scrolling in reverse restores the matching image. Other case studies retain their existing static showcase.
@@ -674,3 +733,10 @@
 - Applied dark-mode inversion to the monochrome GitHub, GitHub Copilot, Cursor, Codex and Vercel marks while leaving their light-mode logos unchanged. Replaced the small Vercel wordmark with its local triangular mark so it remains legible at the grid's icon size.
 - Chromium verified all five SVGs load with `invert(1)` in dark mode and without filters in light mode. TypeScript, targeted ESLint and `git diff --check` passed.
 - Next task: user visual review of Tech Stack icon contrast in both themes.
+
+## Add Vercel Analytics
+
+- Added the Vercel Analytics component to the root layout so it is available across routes.
+- Changed `app/layout.tsx`; the Analytics dependency was already added in `package.json` and `package-lock.json`.
+- TypeScript, targeted ESLint, and `git diff --check` passed.
+- Remaining blockers: none. Next: deploy to Vercel to collect analytics.
