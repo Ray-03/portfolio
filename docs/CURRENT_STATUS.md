@@ -974,3 +974,9 @@ TypeScript, ESLint for both changed components, the production build and `git di
 
 - Browser coverage is limited to headless Chromium with emulated viewport sizes. At 667 × 375 the phone shrinks to fit beneath the About copy.
 - Await the user's visual review of Stage 1.1 before beginning Stage 2 layout and HTML parallax.
+
+## Tech Stack icon contrast — implemented
+
+- Applied dark-mode inversion to the monochrome GitHub, GitHub Copilot, Cursor, Codex and Vercel marks while leaving their light-mode logos unchanged. Replaced the small Vercel wordmark with its local triangular mark so it remains legible at the grid's icon size.
+- Chromium verified all five SVGs load with `invert(1)` in dark mode and without filters in light mode. TypeScript, targeted ESLint and `git diff --check` passed.
+- Next task: user visual review of Tech Stack icon contrast in both themes.

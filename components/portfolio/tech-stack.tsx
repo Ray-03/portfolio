@@ -60,12 +60,22 @@ const groups: {
       { icon: "googlecloud.svg", name: "Google Cloud" },
       { icon: "docker.svg", name: "Docker" },
       { icon: "firebase.svg", name: "Firebase" },
+      { icon: "vercel.svg", name: "Vercel", iconClass: "dark:invert" },
     ],
   },
   {
     id: "cicd",
     technologies: [
       { icon: "bitbucket.svg", name: "Bitbucket Pipelines" },
+      { icon: "github.svg", name: "GitHub", iconClass: "dark:invert" },
+    ],
+  },
+  {
+    id: "ai",
+    technologies: [
+      { icon: "github-copilot.svg", name: "GitHub Copilot", iconClass: "dark:invert" },
+      { icon: "cursor.svg", name: "Cursor", iconClass: "dark:invert" },
+      { icon: "codex.svg", name: "Codex", iconClass: "dark:invert" },
     ],
   },
   {
