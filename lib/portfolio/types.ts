@@ -140,6 +140,12 @@ export type WorkContent = {
   media: WorkMedia[];
   showcase?: WorkMedia;
   sectionShowcases?: Partial<Record<WorkShowcaseSection, WorkMedia>>;
+  showcaseStack?: {
+    before: WorkMedia;
+    after: WorkMedia;
+    calendar: WorkMedia;
+    agenda: WorkMedia;
+  };
   description: string;
   stackLabel: string;
   stack: string;

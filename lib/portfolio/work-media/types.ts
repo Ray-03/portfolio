@@ -12,4 +12,10 @@ export type WorkMediaConfig = {
   preview?: WorkMediaAsset;
   article: WorkMediaAsset[];
   sectionShowcases?: Partial<Record<WorkShowcaseSection, WorkMediaAsset>>;
+  showcaseStack?: {
+    before: WorkMediaAsset;
+    after: WorkMediaAsset;
+    calendar: WorkMediaAsset;
+    agenda: WorkMediaAsset;
+  };
 };

@@ -9,6 +9,14 @@
 - Changed `components/portfolio/certifications-section.tsx`, `components/portfolio/home-view.tsx`, and the localized certification data in `lib/i18n/dictionaries/`.
 - Remaining blockers: none. Next: none.
 
+## Keep Trainge desktop media in the scroll stack
+
+- The right-side desktop stack now sequences Trainge's Before, After, Room Calendar, and Agenda screenshots as the article scrolls. The Problem, Solution, and Calendar & Scheduling copy stays in the left column; its duplicate inline screenshots are hidden only at desktop widths. Mobile retains all four inline images.
+- Chromium verified the Room Calendar card while its section was in view and the Agenda card on continued scrolling at 1440×900. At 390×844, the aside is hidden, inline image counts remain 1/1/2, and there is no horizontal overflow. Wedding RSVP retains its existing showcase behavior.
+- TypeScript, targeted ESLint, `git diff --check`, and an isolated production build passed. Browser checks used port 3001 and `.next-trainge-verify`; the temporary output was removed and the existing server on port 3000 was left untouched.
+- Changed `components/portfolio/work-article-scroll-stack.tsx`, `components/portfolio/work-article.tsx`, `lib/portfolio/compose-work.ts`, `lib/portfolio/types.ts`, and the Trainge work-media registry and types.
+- Remaining blockers: none. Next: verify the stack on the production origin after deployment.
+
 ## Add a PLB project preview
 
 - Reused the existing 844×464 PLB market-view image as both the Selected Work preview and the case-study media, keeping its localized alt text and caption.

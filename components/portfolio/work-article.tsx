@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { WorkArticleMedia } from "@/components/portfolio/work-article-media";
+import { WorkArticleScrollStack } from "@/components/portfolio/work-article-scroll-stack";
 import { WorkArticleShowcase } from "@/components/portfolio/work-article-showcase";
 import type { WorkContent, WorkMedia, WorkSection } from "@/lib/portfolio/types";
 
@@ -8,13 +9,16 @@ function WorkDetail({
   section,
   media,
   nested = false,
+  hideMediaOnDesktop = false,
 }: {
   section: WorkSection;
   media: WorkMedia[];
   nested?: boolean;
+  hideMediaOnDesktop?: boolean;
 }) {
   const Heading = nested ? "h3" : "h2";
   const headingId = `${section.id}-heading`;
+  const sectionMedia = media.filter((image) => image.section === section.id);
   return (
     <section
       id={section.id}
@@ -32,8 +36,8 @@ function WorkDetail({
         {section.label}
       </Heading>
       <WorkArticleMedia
-        images={media.filter((image) => image.section === section.id)}
-        className="mt-4"
+        images={sectionMedia}
+        className={hideMediaOnDesktop ? "mt-4 lg:hidden" : "mt-4"}
       />
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/85">
         {section.body}
@@ -44,6 +48,11 @@ function WorkDetail({
 
 export function WorkArticle({ content }: { content: WorkContent }) {
   const features = content.sections.filter((section) => "sections" in section || section.feature);
+  const isShowcaseStackSection = (section: WorkSection) =>
+    Boolean(
+      content.showcaseStack &&
+      Object.values(content.showcaseStack).some((image) => image.section === section.id),
+    );
   const inlineShowcase = content.media.find(
     (image) => image.src === content.showcase?.src && !image.section,
   );
@@ -135,12 +144,18 @@ export function WorkArticle({ content }: { content: WorkContent }) {
                     section={detail}
                     media={content.media}
                     nested
+                    hideMediaOnDesktop={isShowcaseStackSection(detail)}
                   />
                 ))}
               </div>
             </section>
           ) : (
-            <WorkDetail key={section.id} section={section} media={content.media} />
+            <WorkDetail
+              key={section.id}
+              section={section}
+              media={content.media}
+              hideMediaOnDesktop={isShowcaseStackSection(section)}
+            />
           ))}
         </div>
         {content.productLink && (
@@ -160,16 +175,25 @@ export function WorkArticle({ content }: { content: WorkContent }) {
       </div>
       {content.showcase && (
         <aside aria-label={`${content.name} preview`} className="hidden min-w-0 lg:block">
-          <div className="sticky top-28 pt-8">
-            {content.sectionShowcases ? (
-              <WorkArticleShowcase
-                fallback={content.showcase}
-                sectionShowcases={content.sectionShowcases}
-              />
-            ) : (
-              <WorkArticleMedia images={[content.showcase]} className="mt-0" />
-            )}
-          </div>
+          {content.showcaseStack ? (
+            <WorkArticleScrollStack
+              before={content.showcaseStack.before}
+              after={content.showcaseStack.after}
+              calendar={content.showcaseStack.calendar}
+              agenda={content.showcaseStack.agenda}
+            />
+          ) : (
+            <div className="sticky top-28 pt-8">
+              {content.sectionShowcases ? (
+                <WorkArticleShowcase
+                  fallback={content.showcase}
+                  sectionShowcases={content.sectionShowcases}
+                />
+              ) : (
+                <WorkArticleMedia images={[content.showcase]} className="mt-0" />
+              )}
+            </div>
+          )}
         </aside>
       )}
     </article>
