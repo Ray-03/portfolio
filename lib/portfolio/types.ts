@@ -109,7 +109,12 @@ export type HomeContent = {
   educationGpa?: string;
   educationActivities?: string;
   credentials: { label: string; value: string }[];
-  certificationLabels: { title: string; validUntil: string; more: string };
+  certificationLabels: {
+    title: string;
+    validUntil: string;
+    more: string;
+    less: string;
+  };
   certifications: Certification[];
   testimonials: {
     title: string;
@@ -135,6 +140,12 @@ export type WorkContent = {
   media: WorkMedia[];
   showcase?: WorkMedia;
   sectionShowcases?: Partial<Record<WorkShowcaseSection, WorkMedia>>;
+  showcaseStack?: {
+    before: WorkMedia;
+    after: WorkMedia;
+    calendar: WorkMedia;
+    agenda: WorkMedia;
+  };
   description: string;
   stackLabel: string;
   stack: string;

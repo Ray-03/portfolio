@@ -15,12 +15,17 @@ Basis Universal texture data may be used in two different file formats:
 For further documentation about the Basis compressor and transcoder, refer to
 the [Basis GitHub repository](https://github.com/BinomialLLC/basis_universal).
 
-The folder contains two files required for transcoding `.basis` or `.ktx2` textures:
+The versioned folder contains two files required for transcoding `.basis` or `.ktx2` textures:
 
 * `basis_transcoder.js` — JavaScript wrapper for the WebAssembly transcoder.
 * `basis_transcoder.wasm` — WebAssembly transcoder.
 
 Both are dependencies of `KTX2Loader`:
+
+The active transcoder files are served from `/basis/v1/` with immutable HTTP
+caching. When updating either file, create a new versioned directory and update
+the loader path in `components/portfolio/phone-model-loader.ts` and the matching
+cache rule in `next.config.ts`.
 
 ```js
 const ktx2Loader = new KTX2Loader();

@@ -10,7 +10,7 @@ import {
 import type { GLTFLoader } from "three-stdlib";
 import type { PhoneSceneBackdrop } from "./phone-oob";
 
-const BACKDROP_URL = "/models/empire_state_building-opt-balanced.glb";
+const BACKDROP_URL = "/models/empire_state_building-opt-balanced.glb?v=6ddfa39e717e";
 const JOIN_OVERLAP = 0.035;
 const TOP_CORNER_INSET = 0.12;
 const BEZEL_DEPTH_CLEARANCE = 0.1;
