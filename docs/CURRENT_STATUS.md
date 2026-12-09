@@ -1,5 +1,12 @@
 # Current status — 2026-12-09
 
+## Move project links to the top of work articles
+
+- Moved the optional product-site link and its note directly below the work title and description, before the article media and sections. This puts the Trainge calendar and Wedding RSVP invitation links near the top and applies to any work article with a product link.
+- Chromium verified both external links appear before the article sections and remain visible at 390 px without horizontal overflow. TypeScript, targeted ESLint, and `git diff --check` passed.
+- Changed `components/portfolio/work-article.tsx`.
+- Remaining blockers: none. Next: none.
+
 ## Group certifications by publisher
 
 - Certifications render as one masonry card per issuer. The first three publisher groups show initially; “More certifications” reveals the remaining groups in the same masonry, and “Show less” collapses them again. Supplied verification links open in a new tab. DataCamp titles are corrected to “Understanding Data Science,” “Introduction to Functions in Python,” “Python Toolbox,” “Python Data Fundamentals,” and “Data Types in Python.”

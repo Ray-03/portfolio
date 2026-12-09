@@ -81,6 +81,20 @@ export function WorkArticle({ content }: { content: WorkContent }) {
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/85">
           {content.description}
         </p>
+        {content.productLink && (
+          <div className="mt-6 max-w-xl border-t border-border pt-4">
+            <a
+              href={content.productLink.href}
+              className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {content.productLink.label}
+              <ArrowUpRight aria-hidden className="size-4" />
+            </a>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {content.productLink.note}
+            </p>
+          </div>
+        )}
         {inlineShowcase ? (
           <div className="lg:hidden">
             <WorkArticleMedia images={[inlineShowcase]} />
@@ -158,20 +172,6 @@ export function WorkArticle({ content }: { content: WorkContent }) {
             />
           ))}
         </div>
-        {content.productLink && (
-          <div className="mt-10 max-w-xl border-t border-border pt-4">
-            <a
-              href={content.productLink.href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              {content.productLink.label}
-              <ArrowUpRight aria-hidden className="size-4" />
-            </a>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {content.productLink.note}
-            </p>
-          </div>
-        )}
       </div>
       {content.showcase && (
         <aside aria-label={`${content.name} preview`} className="hidden min-w-0 lg:block">
