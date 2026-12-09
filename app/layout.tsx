@@ -8,6 +8,7 @@ import {
   Noto_Serif_SC,
 } from "next/font/google";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/theme-provider";
 import { defaultLocale, hasLocale, localeHtmlLang } from "@/lib/i18n/config";
 import "./globals.css";
@@ -67,6 +68,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     >
       <body className="min-h-full overflow-x-clip font-sans" suppressHydrationWarning>
         <ThemeProvider>{children}</ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
