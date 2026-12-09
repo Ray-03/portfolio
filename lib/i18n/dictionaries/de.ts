@@ -315,37 +315,6 @@ export const de: Dictionary = {
       },
     ],
   },
-  chatbot: {
-    title: "KI fragen",
-    lead: "Öffne eine Terminal-Sitzung mit Richards Assistenten — frag nach Arbeit, Stack oder Interessen wie bei ChatGPT.",
-    placeholder: "frag nach Richards Arbeit…",
-    send: "enter",
-    host: "visitor@richard-rinaldy",
-    path: "~/ask",
-    prompt: "visitor@richard:~$",
-    boot: [
-      "Ask AI v1.0 — Portfolio-Assistent für Richard Rinaldy",
-      "Antworten basieren nur auf gelieferter Arbeit. Tippe eine Frage oder starte einen Vorschlag.",
-    ],
-    suggestionsLabel: "# vorgeschlagene Befehle",
-    thinking: "denkt…",
-    hint: "enter zum Senden · esc zum Stoppen des Streams",
-    suggestions: [
-      "Was sind Richards wichtigste Front-End-Fähigkeiten?",
-      "Wie hat Richard die SEO bei Trainge verbessert?",
-      "Welche Hobbys hat Richard außerhalb des Codings?",
-    ],
-    error:
-      "Etwas ist schiefgelaufen — der Assistent ist eventuell noch nicht konfiguriert. Bitte kontaktiere Richard direkt per E-Mail.",
-    rateLimit:
-      "Zu viele Anfragen aus diesem Netzwerk. Warte eine Minute und frag erneut zu Richards Portfolio.",
-    rejected:
-      "Anfrage blockiert. Frag nur nach Richards Arbeit, Stack oder Hintergrund.",
-    disabled:
-      "Ask AI ist gerade pausiert. Per E-Mail oder LinkedIn erreichst du Richard weiterhin.",
-    budget:
-      "Ask AI hat das heutige Site-Limit erreicht. Schau morgen wieder vorbei oder schreib Richard per E-Mail.",
-  },
   portfolio: {
     weddingSections: {
       problem: "Warum ich die Einladung selbst entwickelt habe",
@@ -604,7 +573,5 @@ export const de: Dictionary = {
     skipToContent: "Zum Inhalt springen",
     phoneAnimation:
       "Ein 3D-Smartphone dreht sich, während Spider-Man aus dem Display hervortritt.",
-    sendQuestion: "Frage senden (Enter)",
-    stopResponse: "Antwort stoppen (Esc)",
   },
 };

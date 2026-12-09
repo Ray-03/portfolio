@@ -1,5 +1,12 @@
 # Current status — 2026-12-09
 
+## Remove Ask AI and BotID
+
+- Removed the Ask AI terminal, `POST /api/chat`, chat-specific data and helpers, BotID, and unused AI SDK and Markdown dependencies. Removed the localized chat copy, terminal CSS, sample chat environment settings, and the unused local Google AI key. No API route is present in the production build.
+- TypeScript, targeted ESLint, the production build, and `git diff --check` passed. Full `npm run lint` still fails on existing lint errors in the vendored `public/basis/v1/basis_transcoder.js`.
+- Changed `app/api/chat/route.ts`, the Ask AI and terminal components, `data/chatbot-prompt.ts`, `data/richard-data.ts`, `lib/chat/`, `components/portfolio/home-view.tsx`, `components/portfolio/phone-scroll.tsx`, `app/globals.css`, all locale dictionaries, `.env.example`, `package.json`, and `package-lock.json`.
+- Remaining blocker: remove `GOOGLE_GENERATIVE_AI_API_KEY` from Vercel project environment variables if configured, then deploy to remove the endpoint from production. Next: deploy when ready.
+
 ## Move project links to the top of work articles
 
 - Moved the optional product-site link and its note directly below the work title and description, before the article media and sections. This puts the Trainge calendar and Wedding RSVP invitation links near the top and applies to any work article with a product link.

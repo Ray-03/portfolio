@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { CertificationsSection } from "@/components/portfolio/certifications-section";
 import { InterestsSection } from "@/components/portfolio/interests-section";
-import { LazyAskTerminal } from "@/components/portfolio/lazy-ask-terminal";
 import { PhoneScroll } from "@/components/portfolio/phone-scroll";
 import { SelectedWork } from "@/components/portfolio/selected-work";
 import { TechStack } from "@/components/portfolio/tech-stack";
 import { TestimonialsSection } from "@/components/portfolio/testimonials-section";
-import { isChatEnabled } from "@/lib/chat";
 import type { HomeContent } from "@/lib/portfolio/types";
 
 export function HomeView({ content }: { content: HomeContent }) {
@@ -21,7 +19,6 @@ export function HomeView({ content }: { content: HomeContent }) {
           />
         }
         techStack={<TechStack title={content.techStackLabel} labels={content.techStackGroups} />}
-        after={isChatEnabled() ? <LazyAskTerminal /> : null}
         intro={{
           name: content.name,
           role: content.role,

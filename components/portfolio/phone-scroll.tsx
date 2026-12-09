@@ -56,13 +56,11 @@ class PhoneSceneBoundary extends Component<
 }
 
 export function PhoneScroll({
-  after,
   children,
   intro,
   selectedWork,
   techStack,
 }: {
-  after?: ReactNode;
   selectedWork: ReactNode;
   children: ReactNode;
   intro: HeroProfile;
@@ -180,7 +178,6 @@ export function PhoneScroll({
           </div>
         </div>
       </div>
-      {after && <div className="mt-16 sm:mt-20">{after}</div>}
     </div>
   );
 }

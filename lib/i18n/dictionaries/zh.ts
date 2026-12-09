@@ -312,32 +312,6 @@ export const zh: Dictionary = {
       },
     ],
   },
-  chatbot: {
-    title: "问问 AI",
-    lead: "打开终端会话，像 ChatGPT 一样询问 Richard 的工作、技术栈或兴趣。",
-    placeholder: "问问 Richard 的工作…",
-    send: "enter",
-    host: "visitor@richard-rinaldy",
-    path: "~/ask",
-    prompt: "visitor@richard:~$",
-    boot: [
-      "Ask AI v1.0 — Richard Rinaldy 的作品集助手",
-      "回答仅基于已交付的作品数据。输入问题或运行建议命令。",
-    ],
-    suggestionsLabel: "# 建议命令",
-    thinking: "思考中…",
-    hint: "enter 发送 · esc 停止流式输出",
-    suggestions: [
-      "Richard 在前端方面的主要技能是什么？",
-      "Richard 在 Trainge 是如何提升 SEO 的？",
-      "Richard 编程之外的兴趣爱好有哪些？",
-    ],
-    error: "出了点问题，这个助手可能还没配置好。请直接通过邮件联系 Richard。",
-    rateLimit: "来自此网络的提问过多。请稍等一分钟后再询问 Richard 的作品集。",
-    rejected: "该请求已被拦截。请只询问 Richard 的工作、技术栈或背景。",
-    disabled: "Ask AI 暂时关闭。仍可通过邮件或 LinkedIn 联系 Richard。",
-    budget: "Ask AI 已达今日全站上限。请明天再试，或直接发邮件联系 Richard。",
-  },
   portfolio: {
     weddingSections: {
       problem: "为什么自己做请柬",
@@ -582,7 +556,5 @@ export const zh: Dictionary = {
     language: "语言",
     skipToContent: "跳到正文",
     phoneAnimation: "3D 手机旋转时，蜘蛛侠从屏幕中探出。",
-    sendQuestion: "发送问题（Enter）",
-    stopResponse: "停止回复（Esc）",
   },
 };

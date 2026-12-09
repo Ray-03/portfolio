@@ -314,37 +314,6 @@ export const en = {
       },
     ],
   },
-  chatbot: {
-    title: "Ask AI",
-    lead: "Open a terminal session with Richard's assistant — ask about his work, stack, or interests like ChatGPT.",
-    placeholder: "ask about Richard's work…",
-    send: "enter",
-    host: "visitor@richard-rinaldy",
-    path: "~/ask",
-    prompt: "visitor@richard:~$",
-    boot: [
-      "Ask AI v1.0 — portfolio assistant for Richard Rinaldy",
-      "Grounded in shipped work only. Type a question or run a suggestion.",
-    ],
-    suggestionsLabel: "# suggested commands",
-    thinking: "thinking…",
-    hint: "enter to send · esc to stop streaming",
-    suggestions: [
-      "What are Richard's main Front-End skills?",
-      "How did Richard improve SEO at Trainge?",
-      "What are Richard's hobbies outside coding?",
-    ],
-    error:
-      "Something went wrong, and the assistant might not be configured yet. Please reach out to Richard directly by email.",
-    rateLimit:
-      "Too many questions from this network. Wait a minute, then ask about Richard's portfolio again.",
-    rejected:
-      "That request was blocked. Ask about Richard's work, stack, or background only.",
-    disabled:
-      "Ask AI is paused right now. Email or LinkedIn still reach Richard directly.",
-    budget:
-      "Ask AI hit today's site-wide limit. Check back tomorrow, or email Richard directly.",
-  },
   portfolio: {
     weddingSections: {
       problem: "Why I built it",
@@ -602,8 +571,6 @@ export const en = {
     language: "Language",
     skipToContent: "Skip to content",
     phoneAnimation: "A 3D phone rotates as Spider-Man emerges from its screen.",
-    sendQuestion: "Send question (Enter)",
-    stopResponse: "Stop response (Esc)",
   },
 };
 
