@@ -19,3 +19,10 @@ For work on the scroll-driven smartphone experience, read `docs/PROJECT_CONTEXT.
 - Distinguish observed reference behavior, user requirements, hypotheses, and verified results.
 - For visual changes, test actual browser rendering when available. Compilation is not visual acceptance. Report any unverified checks.
 - Update `docs/CURRENT_STATUS.md` after each approved implementation task with evidence, changed files, checks, remaining blockers and next task. Do not mark a stage user-approved without explicit approval.
+
+## Formatting and validation
+
+- Follow the existing style in each file. When Prettier is installed in the active checkout, format the files that need it individually. Keep repository-wide formatting in a separate commit.
+- Fix the cause of a failing test. Update assertions when the requested behavior changes, and explain why in the change summary.
+- For application code changes, lint the affected files with `npm run lint -- <paths>` and run `npm test` for the production build and smoke tests. Report the checks you ran and their results.
+- Push with the Husky pre-push hook active so a failing build or test blocks the push.
