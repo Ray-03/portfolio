@@ -316,6 +316,8 @@ export const id: Dictionary = {
     ],
   },
   portfolio: {
+    closeScreenshotLabel: "Tutup screenshot",
+    originalImageLabel: "Lihat screenshot ukuran asli",
     weddingSections: {
       problem: "Kenapa saya membuatnya",
       role: "Membangun dengan tenggat tetap",
@@ -323,10 +325,17 @@ export const id: Dictionary = {
       result: "Memantau konfirmasi tamu",
       proof: "Pratinjau undangan",
     },
+    traingeSections: {
+      problem: "Situasi",
+      role: "Tugas & Peran",
+      solution: "Tindakan",
+      result: "Hasil",
+      proof: "Validasi",
+    },
     productLinks: {
       trainge: {
-        label: "Buka Kalender Trainge",
-        note: "Akses bisa bergantung pada wilayah atau akun.",
+        label: "Kunjungi Trainge",
+        note: "Situs resmi Trainge Taiwan (aksara Tionghoa tradisional).",
       },
       "wedding-rsvp": {
         label: "Buka situs undangan",
@@ -334,18 +343,75 @@ export const id: Dictionary = {
       },
     },
     traingeWork: {
-      venueBooking: "Booking Venue",
+      roleSummary:
+        "Di sisi pengembangan produk, saya memimpin pengembangan front end penjadwalan agar pelanggan bisa mengecek ketersediaan kelas, trainer, dan venue sebelum checkout. Saya juga membuat grafik untuk melacak berat badan dan massa otot dari data timbangan yang terhubung.",
+      venueBooking: "Ketersediaan Sebelum Checkout",
       roomCalendar: {
-        label: "Kalender & Penjadwalan",
-        body: "Personal trainer dan pemilik gym atau lapangan memakai kalender untuk melihat jadwal mereka. Pelanggan juga bisa melihat booking di aplikasi Trainge. Tampilan ruangan memperlihatkan booking yang tumpang tindih secara berdampingan.",
+        label: "Kalender & Manajemen Jadwal",
+        linkLabel: "Buka Kalender Trainge",
+        story: {
+          situation:
+            "Trainge melayani pelanggan, personal trainer, gym, dan beragam jenis venue, tetapi pengecekan jadwal masih bisa mengharuskan pengguna bertanya secara manual. Aturan booking yang sama juga tidak cocok untuk semua ruang dan aktivitas.",
+          task:
+            "Tugas saya adalah membangun kalender yang memperlihatkan jadwal trainer dan venue sekaligus mengikuti kapasitas ruang serta aturan apakah jadwal boleh bertumpuk.",
+          action:
+            "Saya membuat tampilan bulanan, mingguan, harian, dan agenda. Kapasitas dan bentrok menyesuaikan sumber dayanya: lapangan padel hanya menerima satu booking pada satu waktu, sedangkan ruang yoga dapat dipakai beberapa sesi bersamaan selama kapasitasnya cukup.",
+          result:
+            "Kalender memberi pelanggan, trainer, dan manager satu tampilan bersama untuk melihat jadwal serta ketersediaan, dengan aturan bentrok yang mengikuti kapasitas tiap ruang.",
+        },
       },
       bodyComposition: {
         label: "Pelacakan Komposisi Tubuh",
-        body: "Saya membangun grafik untuk menampilkan berat badan, massa otot, dan metrik komposisi tubuh lain yang dicatat oleh timbangan terhubung. Saya mengambil hasil pengukuran lewat API yang sudah ada dan menampilkannya sebagai riwayat, sehingga pengguna bisa membandingkan hasil terbaru dengan pengukuran sebelumnya dan melihat perubahannya dari waktu ke waktu.",
+        story: {
+          situation:
+            "Pelanggan ingin memantau perubahan berat badan, massa otot, dan metrik tubuh lainnya, tetapi mengisi setiap hasil pengukuran secara manual terasa merepotkan. Data dari timbangan terhubung sudah tersedia melalui API.",
+          task:
+            "Tugas saya adalah menyajikan data pengukuran yang sudah ada sebagai riwayat yang mudah dibaca dan dibandingkan dari waktu ke waktu.",
+          action:
+            "Saya mengambil data melalui API yang tersedia saat pelanggan membuka fitur, lalu membuat grafik riwayat berat badan, massa otot, dan metrik komposisi tubuh lainnya.",
+          result:
+            "Pelanggan dapat membandingkan riwayat pengukuran lewat grafik tanpa harus memasukkan setiap hasil secara manual.",
+        },
+      },
+      selfTraining: {
+        label: "Latihan Mandiri & Log Latihan",
+        linkLabel: "Buka fitur Latihan Mandiri di Trainge",
+        story: {
+          situation:
+            "Pengguna yang berlatih sendiri membutuhkan cara untuk menemukan gerakan yang melatih otot sasaran dan menyimpan catatan setiap sesi.",
+          task:
+            "Saya bertanggung jawab atas alur frontend Latihan Mandiri, mulai dari pemilihan gerakan hingga pencatatan dan penyimpanan sesi latihan.",
+          action:
+            "Saya membuat ilustrasi tubuh interaktif tampak depan dan belakang. Pengguna dapat mengetuk kelompok otot untuk menyaring gerakan, lalu melihat otot yang dilatih oleh tiap gerakan. Saya juga membuat formulir untuk menambahkan set, mengisi beban dan repetisi, serta menyimpan sesi latihan.",
+          result:
+            "Pengguna dapat memilih gerakan berdasarkan kelompok otot, mencatat setiap set, dan melihat kembali sesi latihan yang sudah disimpan.",
+        },
+      },
+      developerExperience: {
+        label: "Alur Kerja Developer",
+        story: {
+          situation:
+            "Sebelum Trainge punya aturan format dan linting bersama, developer yang menggunakan bantuan AI kadang tanpa sengaja mengubah format kode lama, misalnya mengganti tanda kutip ganda menjadi tanda kutip tunggal. File tersebut ikut muncul di code review meski perilaku kodenya tetap sama.",
+          task:
+            "Saya berinisiatif memperbaiki alur kerja tim dengan menyeragamkan format dan pengecekan kode agar review fokus pada perubahan yang bermakna. Saya juga ingin error build terdeteksi sebelum perubahan masuk ke branch bersama.",
+          action:
+            "Saya mengatur Prettier untuk menyeragamkan format kode dan menyiapkan aturan lint untuk memeriksa kualitas kode. Saya juga menambahkan hook pre-push dengan Husky yang menjalankan build secara lokal dan menghentikan push jika build gagal.",
+          result:
+            "Format yang konsisten mengurangi jumlah file yang muncul di code review hanya karena perbedaan format. Reviewer bisa fokus pada perubahan yang bermakna, dan developer langsung tahu jika build gagal sehingga bisa memperbaikinya secara lokal sebelum push.",
+        },
       },
       technicalSeo: {
         label: "SEO Teknis & Lokalisasi",
-        body: "Beberapa halaman punya H1 ganda atau langsung lompat dari H1 ke H3. Saya menata ulang heading agar judul utama jelas dan subbagian mengikuti hierarki yang sesuai. Saya juga memperbaiki kesalahan dan melengkapi properti yang belum ada di JSON-LD. Saya mengerjakan URL per bahasa, hreflang, dan feed produk Google Merchant Center.",
+        story: {
+          situation:
+            "Trainge ingin ditemukan oleh orang di Taiwan lewat pencarian layanan seperti kelas yoga, termasuk pencarian berbahasa Inggris, bukan hanya oleh orang yang sudah tahu nama brand. Masalah teknisnya mencakup H1 ganda, hierarki heading yang melompat, dan structured data yang belum lengkap. Perubahan SEO juga perlu waktu karena Google harus crawl situs yang sudah live.",
+          task:
+            "Tugas saya adalah memperbaiki fondasi SEO teknis dan multibahasa, lalu memvalidasi hal-hal yang dapat diperiksa sebelum rilis tanpa menjanjikan posisi tertentu di hasil pencarian.",
+          action:
+            "Saya memperbaiki hierarki heading dan JSON-LD, serta mengerjakan URL per bahasa, hreflang, internal linking, aturan robots index/follow, sitemap, dan feed Google Merchant Center. Saya menjalankan Cypress end-to-end dan memeriksa JSON-LD serta sitemap di staging; indexasi tetap harus diverifikasi setelah deployment dan Google melakukan crawl.",
+          result:
+            "Fondasi teknis dan lokalisasi untuk discoverability multibahasa sudah diperbaiki. Saya tidak dapat memastikan dampaknya pada peringkat atau traffic karena tidak lagi memiliki akses ke data Google Search Console.",
+        },
       },
     },
     media: {
@@ -358,13 +424,13 @@ export const id: Dictionary = {
         label: "Sebelum · Booking Kelas",
         alt: "Jadwal kelas Trainge dengan pemilih tanggal dan tombol Book untuk sesi privat.",
         caption:
-          "Pengguna perlu mencoba memasukkan slot satu per satu ke keranjang untuk tahu mana yang masih tersedia.",
+          "Pengguna baru mengetahui slot tidak tersedia setelah memasukkannya ke keranjang dan mencoba checkout.",
       },
       traingeVenueAfter: {
         label: "Sesudah · Booking Venue",
         alt: "Tabel booking venue Trainge dengan slot yang tersedia dan dua slot terpilih di keranjang.",
         caption:
-          "Jadwal venue menunjukkan ketersediaan sebelum pengguna menambahkan slot ke keranjang. Gambar memakai data contoh.",
+          "Contoh jadwal venue menampilkan ketersediaan sebelum pengguna memilih slot dan melanjutkan ke checkout. Gambar memakai data contoh.",
       },
       traingeRoom: {
         label: "Tampilan ruangan",
@@ -376,6 +442,16 @@ export const id: Dictionary = {
         alt: "Kalender Trainge dengan pemilih tanggal serta agenda kelas dan waktu libur yang dikelompokkan per hari.",
         caption:
           "Agenda menampilkan booking dan waktu yang diblokir berdasarkan tanggal.",
+      },
+      traingeSelfTrainingSelection: {
+        label: "Pemilihan gerakan",
+        alt: "Ilustrasi tubuh tampak depan dan belakang dengan punggung atas disorot dan daftar otot yang dilatih oleh gerakan terpilih.",
+        caption: "Ketuk kelompok otot untuk menyaring gerakan dan melihat otot yang dilatih oleh setiap gerakan.",
+      },
+      traingeSelfTrainingPlan: {
+        label: "Rencana latihan",
+        alt: "Rencana latihan dengan daftar gerakan, kolom beban dan repetisi, serta tombol tambah set.",
+        caption: "Tambahkan set dan catat beban serta repetisi untuk setiap gerakan sebelum menyimpan sesi latihan.",
       },
       plbMarket: {
         alt: "Tabel dashboard properti historis berisi harga per distrik, indikator permintaan, dan garis tren.",
@@ -469,19 +545,19 @@ export const id: Dictionary = {
         name: "Booking & Penjadwalan di Trainge",
         company: "Trainge · Taiwan",
         description:
-          "Saya menampilkan ketersediaan slot sebelum checkout dan membangun tampilan kalender untuk trainer, pemilik venue, dan pelanggan.",
+          "Sebagai Front End Engineer di Trainge, saya berfokus pada SEO teknis dan turut mengerjakan performa front end. Saya memperbaiki URL per bahasa, hreflang, dan structured data agar pengguna di Taiwan lebih mudah menemukan Trainge saat mencari layanan seperti kelas yoga.",
         stack:
           "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
         metrics: [],
         problem:
-          "Pengguna sering baru tahu slot sudah penuh saat mencoba menambahkannya ke keranjang. Mereka harus balik ke jadwal, pilih waktu lain, lalu mencoba lagi.",
-        role: "Sebagai Front End Engineer di Trainge, saya membangun fitur booking dan kalender, mengerjakan pencarian multibahasa, serta menyiapkan Bitbucket Pipelines untuk menjalankan Cypress dan unit test sebelum merge.",
+          "Pelanggan bisa memilih kelas, sesi trainer, atau slot venue dan memasukkannya ke keranjang, tetapi baru saat checkout mereka tahu slotnya sudah diambil. Mereka harus kembali ke jadwal dan menyusun ulang pilihan. Pelanggan dan manager gym atau venue juga membutuhkan informasi yang jelas tentang jadwal trainer, kapasitas ruang, dan sesi yang waktunya bertumpuk.",
+        role: "Saya bertanggung jawab atas implementasi front end untuk menampilkan ketersediaan kelas, trainer, dan venue sebelum checkout. Saya membuat MVP, meninjaunya bersama senior front-end engineer dan owner, menyempurnakannya berdasarkan masukan reviewer dan designer, serta mengoordinasikan kebutuhan API dengan tim backend.",
         solution:
-          "Saya menampilkan ketersediaan slot di jadwal booking venue agar pengguna bisa membandingkan waktu yang masih kosong dan memilih slot sebelum menambahkannya ke keranjang.",
+          "Saya memindahkan informasi ketersediaan ke jadwal: pelanggan dapat membandingkan slot kelas, trainer, atau venue sebelum checkout, melihat slot yang tidak tersedia dalam warna abu-abu, dan memilih beberapa kelas sekaligus tanpa mencoba satu per satu lewat keranjang.",
         result:
-          "Pengguna bisa membandingkan waktu yang tersedia di satu tempat dan memilih slot tanpa bolak-balik ke keranjang untuk mengecek ketersediaan.",
+          "Pelanggan bisa mengecek ketersediaan sebelum checkout, bukan menjadikan keranjang sebagai alat pengecekan slot.",
         proof:
-          "Kedua screenshot memperlihatkan alur Booking Kelas sebelumnya dan jadwal venue yang menampilkan ketersediaan sebelum checkout.",
+          "Screenshot sebelum dan sesudah memperlihatkan alur Booking Kelas lama dan contoh jadwal venue. Keduanya menggunakan data contoh. Saya menjalankan pengujian end-to-end dengan Cypress sebelum deployment.",
       },
       "shopee-scale-and-seo": {
         name: "Alat Admin Lending & Game Kampanye",

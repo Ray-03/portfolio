@@ -316,6 +316,8 @@ export const de: Dictionary = {
     ],
   },
   portfolio: {
+    closeScreenshotLabel: "Screenshot schließen",
+    originalImageLabel: "Screenshot in Originalgröße ansehen",
     weddingSections: {
       problem: "Warum ich die Einladung selbst entwickelt habe",
       role: "Entwicklung mit festem Termin",
@@ -323,10 +325,17 @@ export const de: Dictionary = {
       result: "Rückmeldungen im Überblick",
       proof: "Vorschau der Einladung",
     },
+    traingeSections: {
+      problem: "Ausgangslage",
+      role: "Aufgabe & Rolle",
+      solution: "Vorgehen",
+      result: "Ergebnis",
+      proof: "Validierung",
+    },
     productLinks: {
       trainge: {
-        label: "Trainge-Kalender öffnen",
-        note: "Der Zugriff kann von Region oder Konto abhängen.",
+        label: "Trainge besuchen",
+        note: "Offizielle Website für Taiwan in traditionellem Chinesisch.",
       },
       "wedding-rsvp": {
         label: "Einladungsseite öffnen",
@@ -334,18 +343,75 @@ export const de: Dictionary = {
       },
     },
     traingeWork: {
-      venueBooking: "Raumbuchung",
+      roleSummary:
+        "In der Produktentwicklung leitete ich die Frontend-Arbeit an der Terminplanung. So konnten Kunden vor dem Checkout sehen, welche Kurs-, Trainer- und Raumtermine verfügbar waren. Außerdem entwickelte ich Diagramme, die Gewicht und Muskelmasse anhand der Messwerte einer vernetzten Waage im Zeitverlauf zeigen.",
+      venueBooking: "Verfügbarkeit vor dem Checkout",
       roomCalendar: {
-        label: "Kalender & Terminplanung",
-        body: "Personal Trainer und Betreiber von Fitnessstudios oder Sportstätten nutzen den Kalender für ihre Termine. Kunden sehen ihre Buchungen in der Trainge-App. Die Raumansicht stellt überlappende Buchungen nebeneinander dar.",
+        label: "Kalender & Terminverwaltung",
+        linkLabel: "Trainge-Kalender öffnen",
+        story: {
+          situation:
+            "Trainge bediente Kunden, Trainer, Fitnessstudios und unterschiedliche Sportstätten. Die Verfügbarkeit zu prüfen konnte dennoch manuelle Rückfragen erfordern, und eine einheitliche Buchungsregel passte nicht zu jedem Raum und jeder Aktivität.",
+          task:
+            "Meine Aufgabe war es, Kalenderansichten zu entwickeln, die Trainer- und Raumpläne sichtbar machen und dabei Kapazitäten sowie erlaubte Überschneidungen berücksichtigen.",
+          action:
+            "Ich entwickelte Monats-, Wochen-, Tages- und Agendaansichten. Kapazität und Überschneidungen richteten sich nach der Ressource: Ein Padel-Platz erlaubt jeweils eine Buchung, während in einem Yogaraum mehrere Einheiten gleichzeitig stattfinden können, sofern die Kapazität reicht.",
+          result:
+            "Der Kalender bietet Kunden, Trainern und Managern eine gemeinsame Übersicht über Termine und Verfügbarkeiten; Überschneidungen richten sich nach der Kapazität des jeweiligen Raums.",
+        },
       },
       bodyComposition: {
         label: "Verlauf der Körperzusammensetzung",
-        body: "Ich entwickelte Diagramme für Gewicht, Muskelmasse und weitere Messwerte zur Körperzusammensetzung, die eine vernetzte Waage erfasste. Über die bestehende API lud ich die Messwerte und stellte sie als Verlauf dar. So konnten Nutzer aktuelle und frühere Messungen vergleichen und Veränderungen erkennen.",
+        story: {
+          situation:
+            "Kunden wollten Veränderungen bei Gewicht, Muskelmasse und anderen Körperwerten verfolgen, doch jede Messung manuell einzutragen war umständlich. Messwerte einer verbundenen Waage waren bereits über eine vorhandene API verfügbar.",
+          task:
+            "Meine Aufgabe war es, die vorhandenen Messwerte als übersichtlichen Verlauf darzustellen, damit Kunden ihre Werte im Zeitverlauf vergleichen können.",
+          action:
+            "Beim Öffnen der Funktion rief ich Messwerte über die bestehende API ab und erstellte Verlaufsdiagramme für Gewicht, Muskelmasse und weitere Körperwerte.",
+          result:
+            "Kunden können historische Messwerte in Diagrammen vergleichen, statt jede Messung manuell einzugeben.",
+        },
+      },
+      selfTraining: {
+        label: "Eigenständiges Training & Trainingsprotokoll",
+        linkLabel: "Eigenständiges Training bei Trainge öffnen",
+        story: {
+          situation:
+            "Wer eigenständig trainiert, braucht eine Möglichkeit, passende Übungen für bestimmte Muskelgruppen zu finden und jede Trainingseinheit festzuhalten.",
+          task:
+            "Ich war für die Umsetzung im Frontend verantwortlich, von der Übungsauswahl bis zum Erfassen und Speichern der Trainingseinheit.",
+          action:
+            "Ich entwickelte eine interaktive Vorder- und Rückansicht des Körpers. Durch Antippen einer Muskelgruppe können Nutzer die Übungen filtern und sehen bei jeder Übung, welche Muskeln sie beansprucht. Außerdem entwickelte ich das Formular, mit dem sie Sätze hinzufügen, Gewicht und Wiederholungen erfassen und die Einheit speichern können.",
+          result:
+            "Nutzer können Übungen nach Muskelgruppe auswählen, jeden Satz dokumentieren und gespeicherte Trainingseinheiten später wieder aufrufen.",
+        },
+      },
+      developerExperience: {
+        label: "Entwicklungsworkflow",
+        story: {
+          situation:
+            "Bevor Trainge gemeinsame Formatierungs- und Linting-Regeln hatte, entstanden bei der Arbeit mit KI-Unterstützung gelegentlich unbeabsichtigte Formatänderungen, etwa der Wechsel von doppelten zu einfachen Anführungszeichen im bestehenden Code. Dadurch tauchten Dateien im Code-Review auf, obwohl sich ihr Verhalten nicht geändert hatte.",
+          task:
+            "Ich ergriff die Initiative, die Formatierung und Codeprüfungen zu vereinheitlichen, damit sich Reviews auf wesentliche Änderungen konzentrieren konnten. Zudem wollte ich Build-Fehler erkennen, bevor Änderungen in einen gemeinsamen Branch gelangten.",
+          action:
+            "Ich konfigurierte Prettier für die Codeformatierung und richtete Linting-Regeln zur Prüfung der Codequalität ein. Mit Husky ergänzte ich einen Pre-Push-Hook, der lokal einen Build ausführte und den Push bei einem Build-Fehler stoppte.",
+          result:
+            "Dank einheitlicher Formatierung tauchten weniger Dateien allein wegen Formatunterschieden im Review auf. Das Team konnte sich auf wesentliche Änderungen konzentrieren und Build-Fehler nach sofortiger Rückmeldung noch vor dem Push lokal beheben.",
+        },
       },
       technicalSeo: {
         label: "Technische SEO & Lokalisierung",
-        body: "Einige Seiten hatten mehrere H1-Überschriften oder sprangen von H1 direkt zu H3. Ich ordnete die Überschriften neu, damit der Seitentitel klar erkennbar und die Unterabschnitte logisch gegliedert waren. Ich korrigierte Fehler in JSON-LD und ergänzte fehlende Felder. Ich arbeitete auch an sprachspezifischen URLs, hreflang und dem Produktfeed für Google Merchant Center.",
+        story: {
+          situation:
+            "Menschen in Taiwan sollten Trainge über Suchanfragen nach Angeboten wie Yogakursen finden können, auch auf Englisch, statt den Markennamen bereits zu kennen. Technische Probleme waren doppelte H1-Überschriften, übersprungene Ebenen und unvollständige strukturierte Daten. SEO-Änderungen werden außerdem erst sichtbar, wenn Google die Live-Seite erneut crawlt.",
+          task:
+            "Meine Aufgabe war es, die technische SEO- und Mehrsprachenbasis zu verbessern und die vor dem Launch prüfbaren Teile zu validieren, ohne ein bestimmtes Ranking zu versprechen.",
+          action:
+            "Ich korrigierte die Überschriftenhierarchie und vervollständigte JSON-LD. Außerdem arbeitete ich an sprachspezifischen URLs, hreflang, internen Links, robots-Index-/Follow-Regeln, Sitemap und dem Google-Merchant-Center-Produktfeed. Ich führte Cypress-End-to-End-Tests aus und prüfte JSON-LD sowie Sitemap im Staging; die Indexierung ließ sich erst nach dem Deployment und einem erneuten Google-Crawl prüfen.",
+          result:
+            "Die technischen und mehrsprachigen Grundlagen für markenunabhängige Suchanfragen wurden geschaffen. Auf Google-Search-Console-Daten kann ich nicht mehr zugreifen, daher kann ich keine Ranking- oder Traffic-Änderung bestätigen.",
+        },
       },
     },
     media: {
@@ -358,13 +424,13 @@ export const de: Dictionary = {
         label: "Vorher · Kursbuchung",
         alt: "Trainge-Kursübersicht mit Datumsauswahl und Buchungsoption für einen Einzeltermin.",
         caption:
-          "Kunden mussten einzelne Termine zum Warenkorb hinzufügen, um zu erfahren, welche noch verfügbar waren.",
+          "Kunden erfuhren erst nach dem Hinzufügen zum Warenkorb und dem Checkout-Versuch, dass ein Termin nicht verfügbar war.",
       },
       traingeVenueAfter: {
         label: "Nachher · Raumbuchung",
         alt: "Buchungsübersicht von Trainge mit freien Terminen und zwei ausgewählten Zeiten im Warenkorb.",
         caption:
-          "Die Terminübersicht zeigt freie Zeiten an, bevor Kunden einen Termin zum Warenkorb hinzufügen. Die Ansicht zeigt Beispieldaten.",
+          "Eine Beispielansicht zeigt freie Zeiten, bevor Kunden einen Termin auswählen und zum Checkout gehen. Die Ansicht zeigt Beispieldaten.",
       },
       traingeRoom: {
         label: "Raumansicht",
@@ -376,6 +442,16 @@ export const de: Dictionary = {
         alt: "Trainge-Kalender mit Datumsauswahl und einer nach Tagen gruppierten Agenda mit Kursen und Abwesenheiten.",
         caption:
           "Die Agenda zeigt Buchungen und gesperrte Zeiten chronologisch.",
+      },
+      traingeSelfTrainingSelection: {
+        label: "Übungsauswahl",
+        alt: "Vorder- und Rückansicht des Körpers mit markiertem oberem Rücken und einer ausgewählten Übung samt Zielmuskeln.",
+        caption: "Durch Antippen einer Muskelgruppe lässt sich die Übungsliste filtern. Jede Übung zeigt die beanspruchten Muskeln.",
+      },
+      traingeSelfTrainingPlan: {
+        label: "Trainingsplan",
+        alt: "Trainingsplan mit Übungen, Eingabefeldern für Gewicht und Wiederholungen und einer Schaltfläche zum Hinzufügen eines Satzes.",
+        caption: "Vor dem Speichern der Einheit lassen sich Sätze, Gewicht und Wiederholungen pro Übung erfassen.",
       },
       plbMarket: {
         alt: "Historische Immobilientabelle mit Bezirkspreisen, Nachfrageindikatoren und Trendlinien.",
@@ -467,19 +543,19 @@ export const de: Dictionary = {
         name: "Buchung & Terminplanung bei Trainge",
         company: "Trainge · Taiwan",
         description:
-          "Ich machte freie Zeiten vor dem Checkout sichtbar und entwickelte Kalenderansichten für Trainer, Betreiber und Kunden.",
+          "Als Front End Engineer bei Trainge lag mein Schwerpunkt auf technischer SEO. Ich arbeitete auch an der Frontend-Performance und verbesserte sprachspezifische URLs, hreflang und strukturierte Daten, damit Menschen in Taiwan Trainge über Suchanfragen wie „Yogakurse“ finden können.",
         stack:
           "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
         metrics: [],
         problem:
-          "Kunden erfuhren oft erst beim Hinzufügen zum Warenkorb, dass ein Termin ausgebucht war. Sie mussten zur Terminübersicht zurückkehren, eine andere Zeit wählen und es erneut versuchen.",
-        role: "Als Front End Engineer bei Trainge entwickelte ich Buchungs- und Kalenderfunktionen, arbeitete an der mehrsprachigen Suche und richtete Bitbucket Pipelines für Cypress- und Unit-Tests vor dem Merge ein.",
+          "Kunden konnten einen Kurs-, Trainer- oder Raumtermin in den Warenkorb legen und erfuhren oft erst beim Checkout, dass er inzwischen vergeben war. Sie mussten zur Übersicht zurückkehren und ihre Auswahl neu zusammenstellen. Kunden und Manager in Fitnessstudios oder Sportstätten brauchten zudem einen verlässlichen Überblick über Trainerpläne, Raumkapazitäten und parallele Termine.",
+        role: "Ich verantwortete die Frontend-Umsetzung, damit Kunden freie Kurs-, Trainer- und Raumtermine vor dem Checkout sehen konnten. Ich entwickelte ein MVP, besprach es mit einem Senior Front-End Engineer und dem Owner, überarbeitete es anhand von Review- und Designfeedback und stimmte die API-Anforderungen mit dem Backend-Team ab.",
         solution:
-          "Ich zeigte freie Zeiten direkt in der Buchungsübersicht an, damit Kunden freie Termine vergleichen und auswählen können, bevor sie einen Termin zum Warenkorb hinzufügen.",
+          "Ich zeigte Verfügbarkeiten direkt im Terminplan: Kunden konnten freie Kurs-, Trainer- oder Raumtermine vor dem Checkout vergleichen, nicht verfügbare Zeiten waren grau markiert und mehrere Kurstermine ließen sich gemeinsam auswählen. So mussten sie nicht jeden Termin einzeln im Warenkorb testen.",
         result:
-          "Kunden können verfügbare Termine an einem Ort vergleichen und auswählen, ohne die Verfügbarkeit im Warenkorb prüfen zu müssen.",
+          "Kunden können die Verfügbarkeit vor dem Checkout prüfen, statt den Warenkorb als Terminprüfung zu verwenden.",
         proof:
-          "Die Screenshots zeigen die frühere Kursbuchung und die Buchungsübersicht mit freien Zeiten vor dem Checkout.",
+          "Die Vorher-Nachher-Screenshots zeigen den alten Kursbuchungsablauf und einen beispielhaften Raumplan. Beide verwenden Beispieldaten. Vor dem Deployment führte ich Cypress-End-to-End-Tests aus.",
       },
       "shopee-scale-and-seo": {
         name: "Kreditverwaltung & Kampagnenspiele",

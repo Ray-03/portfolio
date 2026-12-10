@@ -26,11 +26,18 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return locales.map((locale) => ({
-      source: `/${locale}/work/trainge-seo-i18n`,
-      destination: `/${locale}/work/trainge`,
-      permanent: true,
-    }));
+    return [
+      ...locales.map((locale) => ({
+        source: `/${locale}/work/trainge-seo-i18n`,
+        destination: `/${locale}/work/trainge`,
+        permanent: true,
+      })),
+      {
+        source: "/work-media/trainge/problem/trainge-course.webp",
+        destination: "/work-media/trainge/course-booking/trainge-course.webp",
+        permanent: true,
+      },
+    ];
   },
   outputFileTracingExcludes: {
     "/*": ["./model-backups/**/*"],

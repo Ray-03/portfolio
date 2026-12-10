@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { WorkScreenshotPreview } from "@/components/portfolio/work-screenshot-preview";
 import type { WorkMedia, WorkShowcaseSection } from "@/lib/portfolio/types";
 
 export function WorkArticleShowcase({
@@ -52,8 +53,9 @@ export function WorkArticleShowcase({
 
   return (
     <figure className="grid min-w-0 gap-3">
-      <div
-        className={`relative w-full min-w-0 ${isPortrait ? "mx-auto aspect-3/4 max-w-sm" : "aspect-4/3"}`}
+      <WorkScreenshotPreview
+        media={media}
+        className={`w-full min-w-0 ${isPortrait ? "mx-auto aspect-3/4 max-w-sm" : "aspect-4/3"}`}
       >
         <Image
           key={media.src}
@@ -65,7 +67,7 @@ export function WorkArticleShowcase({
           unoptimized
           className="rounded-lg border border-border object-contain"
         />
-      </div>
+      </WorkScreenshotPreview>
       <figcaption className="text-sm leading-relaxed text-muted-foreground">
         {media.caption}
       </figcaption>

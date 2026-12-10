@@ -315,6 +315,8 @@ export const en = {
     ],
   },
   portfolio: {
+    closeScreenshotLabel: "Close screenshot",
+    originalImageLabel: "View full-size screenshot",
     weddingSections: {
       problem: "Why I built it",
       role: "Building to a fixed deadline",
@@ -322,10 +324,17 @@ export const en = {
       result: "Tracking guest responses",
       proof: "Invitation preview",
     },
+    traingeSections: {
+      problem: "Situation",
+      role: "Task & role",
+      solution: "Actions",
+      result: "Results",
+      proof: "Validation",
+    },
     productLinks: {
       trainge: {
-        label: "Open Trainge Calendar",
-        note: "Access may depend on your region or account.",
+        label: "Visit Trainge",
+        note: "Official Taiwan site in Traditional Chinese.",
       },
       "wedding-rsvp": {
         label: "Open the invitation site",
@@ -333,18 +342,75 @@ export const en = {
       },
     },
     traingeWork: {
-      venueBooking: "Venue Booking",
+      roleSummary:
+        "On the product side, I led front-end development for scheduling so customers could check class, trainer, and venue availability before checkout. I also built charts that let customers track weight and muscle mass using readings from a connected scale.",
+      venueBooking: "Availability Before Checkout",
       roomCalendar: {
-        label: "Calendar & Scheduling",
-        body: "Personal trainers and gym or venue owners use the calendar to see their schedules. Customers can also see their bookings in the Trainge app. The room view shows overlapping bookings side by side.",
+        label: "Calendar & Schedule Management",
+        linkLabel: "Open Trainge Calendar",
+        story: {
+          situation:
+            "The product served customers, trainers, gyms, and different kinds of venues, but checking schedules could still mean asking someone manually. A single fixed booking rule would not fit every space or activity.",
+          task:
+            "My task was to build calendar views that make trainer and venue schedules visible while respecting each room's capacity and whether overlapping sessions are allowed.",
+          action:
+            "I built month, week, day, and agenda views. I made capacity and overlap behavior depend on the resource: one booking at a time for a padel court, but simultaneous yoga sessions in a room when its capacity allows.",
+          result:
+            "The calendar gives customers, trainers, and managers a shared way to see schedules and availability, with overlap rules that match each space's capacity.",
+        },
       },
       bodyComposition: {
         label: "Body Composition Tracking",
-        body: "I built charts for weight, muscle mass, and other body composition measurements recorded by a connected scale. I fetched the readings through the existing API and displayed them as a history, so users could compare their latest readings with earlier measurements and spot changes over time.",
+        story: {
+          situation:
+            "Customers wanted to track changes in weight, muscle mass, and other body measurements, but entering every reading manually made it inconvenient. Readings from a connected scale were available through an existing API.",
+          task:
+            "My task was to present those existing measurements as an easy-to-read history so customers could compare progress over time.",
+          action:
+            "I fetched measurements from the existing API when a customer opened the feature and built charts for weight, muscle mass, and other body-composition measures.",
+          result:
+            "Customers can compare historical readings in charts instead of entering every measurement themselves.",
+        },
+      },
+      selfTraining: {
+        label: "Self-Training & Workout Log",
+        linkLabel: "Open Trainge Self-Training",
+        story: {
+          situation:
+            "Users training on their own needed a way to find exercises for the muscles they wanted to train and keep a record of each session.",
+          task:
+            "I owned the front-end flow for self-training, from exercise selection to logging and saving a workout.",
+          action:
+            "I built an interactive front and back body map that lets users tap a muscle group to filter exercises. Each exercise shows the muscles it targets. I also implemented the form for adding sets, entering weight and repetitions, and saving the session.",
+          result:
+            "Users can choose exercises by muscle group, record each set, and revisit their saved workouts.",
+        },
+      },
+      developerExperience: {
+        label: "Developer Experience",
+        story: {
+          situation:
+            "Before Trainge had shared formatting and linting rules, developers sometimes introduced incidental formatting changes while working with AI assistance, such as switching from double to single quotes in existing code. Those files then showed up in code reviews even though their behavior was unchanged.",
+          task:
+            "I took the initiative to standardize formatting and code checks so reviews could focus on meaningful changes. I also wanted build failures to surface before changes reached a shared branch.",
+          action:
+            "I configured Prettier for formatting and set up linting rules for code quality. I added a Husky pre-push hook that ran the build locally and blocked the push if the build failed.",
+          result:
+            "Consistent formatting meant fewer files appeared in reviews solely because of formatting differences. Reviewers could focus on changes that mattered, and developers got immediate feedback on build failures while they could still fix them locally.",
+        },
       },
       technicalSeo: {
         label: "Technical SEO & Localization",
-        body: "Some pages had duplicate H1 headings or skipped from H1 to H3. I reorganized the headings so each page had a clear title and logically nested sections. I also corrected errors and filled in missing fields in the JSON-LD. I worked on language-specific URLs, hreflang, and the Google Merchant Center product feed.",
+        story: {
+          situation:
+            "Trainge wanted people in Taiwan to find its services through searches such as yoga classes, including English-language searches, instead of relying on users already knowing the brand. Technical issues included duplicate H1s, skipped heading levels, and incomplete structured data. Search results also take time to reflect fixes because Google must crawl the live site.",
+          task:
+            "My task was to improve the site's technical SEO and multilingual foundations, then validate the parts that could be checked before release without claiming a particular ranking.",
+          action:
+            "I corrected heading hierarchy and JSON-LD, and worked on localized URLs, hreflang, internal links, robots index/follow directives, the sitemap, and the Google Merchant Center product feed. I ran Cypress end-to-end tests and checked JSON-LD and the sitemap on staging; live indexation still required deployment and a later Google crawl.",
+          result:
+            "The technical and localization foundations for non-branded, multilingual discovery were in place. I cannot confirm the resulting ranking or traffic impact because I no longer have access to Search Console data.",
+        },
       },
     },
     media: {
@@ -357,13 +423,13 @@ export const en = {
         label: "Before · Course Booking",
         alt: "Trainge course schedule with a date picker and a Book control for a private appointment.",
         caption:
-          "Customers had to try adding each slot to their cart to find out whether it was still available.",
+          "Customers only found out a slot was unavailable after adding it to the cart and trying to check out.",
       },
       traingeVenueAfter: {
         label: "After · Venue Booking",
         alt: "Trainge venue booking grid with available time slots and two selected slots shown in the cart.",
         caption:
-          "The venue schedule shows availability before customers add a slot to their cart. Shown with sample bookings.",
+          "An example venue schedule shows availability before customers select a slot and proceed to checkout. Shown with sample data.",
       },
       traingeRoom: {
         label: "Room view",
@@ -374,6 +440,16 @@ export const en = {
         label: "Schedule view",
         alt: "Trainge calendar with a date picker and an agenda of classes and time off grouped by day.",
         caption: "The agenda lists bookings and blocked time in date order.",
+      },
+      traingeSelfTrainingSelection: {
+        label: "Exercise selection",
+        alt: "Front and back body diagrams with the upper back highlighted and a selected exercise listing its target muscles.",
+        caption: "Tap a muscle group to filter the exercise list and see which muscles each movement trains.",
+      },
+      traingeSelfTrainingPlan: {
+        label: "Workout plan",
+        alt: "Training plan with exercise rows, weight and rep inputs, and an Add Set button.",
+        caption: "Add sets and record weight and reps for each exercise before saving the workout.",
       },
       plbMarket: {
         alt: "Historical property dashboard table showing district prices, demand indicators, and trendlines.",
@@ -467,19 +543,19 @@ export const en = {
         name: "Booking & Scheduling at Trainge",
         company: "Trainge · Taiwan",
         description:
-          "I made slot availability visible before checkout and built calendar views for trainers, venue owners, and customers.",
+          "As a Front End Engineer at Trainge, I focused primarily on technical SEO and also worked on front-end performance. I improved localized URLs, hreflang, and structured data to help people in Taiwan find Trainge when searching for services such as yoga classes.",
         stack:
           "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
         metrics: [],
         problem:
-          "Customers often found out a time slot was fully booked only when they tried adding it to their cart. They had to go back to the schedule, pick another time, and try again.",
-        role: "As a Front End Engineer at Trainge, I built booking and calendar features, worked on multilingual discovery, and set up Bitbucket Pipelines to run Cypress and unit tests before merge.",
+          "A customer could choose a class, trainer, or venue slot, add it to the cart, and only discover at checkout that it had already been taken. They then had to return to the schedule and rebuild their selection. Customers and gym or venue managers also needed a reliable view of trainer schedules, room capacity, and overlapping sessions.",
+        role: "I owned the front-end work for showing class, trainer, and venue availability before checkout. I developed an MVP, reviewed it with a senior front-end engineer and the owner, refined it with reviewer and designer feedback, and coordinated API requirements with the backend team.",
         solution:
-          "I added slot availability to the venue booking schedule so customers could compare open times and pick a slot before adding it to their cart.",
+          "I moved availability into the schedule: customers could compare open class, trainer, or venue slots before checkout, see unavailable slots grayed out, and select multiple course slots together instead of trying them one at a time in the cart.",
         result:
-          "Customers can compare available times in one place and choose a slot without using the cart to check availability.",
+          "Customers can check availability before checkout instead of using the cart as a slot checker.",
         proof:
-          "The screenshots show the earlier Course Booking flow and the venue schedule with availability visible before checkout.",
+          "The before-and-after screenshots show the old Course Booking flow and an example venue schedule. Both use sample data. I ran Cypress end-to-end tests before deployment.",
       },
       "shopee-scale-and-seo": {
         name: "Lending Admin Tools & Campaign Games",

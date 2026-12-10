@@ -24,7 +24,7 @@ export type WorkMedia = {
   alt: string;
   caption: string;
   label?: string;
-  section?: "problem" | "solution" | "room-calendar" | "proof";
+  section?: "problem" | "solution" | "room-calendar" | "proof" | "self-training-action";
 };
 
 export type WorkShowcaseSection =
@@ -43,12 +43,14 @@ export type WorkSection = {
   label: string;
   body: string;
   feature?: true;
+  mediaSection?: string;
 };
 
 export type WorkSectionGroup = {
   id: string;
   label: string;
   sections: WorkSection[];
+  productLink?: { href: string; label: string };
 };
 
 export type Certification = {
@@ -146,6 +148,7 @@ export type WorkContent = {
     agenda: WorkMedia;
   };
   description: string;
+  roleSummary?: string;
   stackLabel: string;
   stack: string;
   metrics?: Metric[];

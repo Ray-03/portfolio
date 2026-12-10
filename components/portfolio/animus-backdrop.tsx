@@ -115,7 +115,7 @@ export function AnimusBackdrop() {
           <ArchiveNetwork />
         </ParticlesProvider>
       </div>
-      <div aria-hidden className="pointer-events-none fixed inset-0 z-30">
+      <div aria-hidden className="animus-texture pointer-events-none fixed inset-0 z-30">
         <div className="animus-grain absolute inset-0" />
         <div className="animus-scanlines absolute inset-0" />
       </div>
