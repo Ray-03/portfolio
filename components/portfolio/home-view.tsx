@@ -31,27 +31,36 @@ export function HomeView({ content }: { content: HomeContent }) {
             id="skills-heading"
             className="font-heading text-3xl font-medium tracking-[0.035em] text-foreground"
           >
-            {content.skillsLabel}
+            {content.expertiseLabel}
           </h2>
-          <dl className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
-            {content.skills.map((skill) => (
-              <div key={skill.id}>
-                <dt className="text-sm font-medium text-foreground">{skill.label}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {skill.detail}
-                  {skill.workLink && (
-                    <Link
-                      href={skill.workLink.href}
-                      prefetch={false}
-                      className="mt-1 block w-fit rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
-                    >
-                      {skill.workLink.label}
-                    </Link>
-                  )}
+          <dl className="mt-5 grid gap-x-8 gap-y-6 lg:grid-cols-2">
+            {content.expertise.map((item) => (
+              <div key={item.id}>
+                <dt className="text-base leading-snug font-semibold wrap-break-word text-foreground">
+                  {item.label}
+                </dt>
+                <dd className="mt-1 max-w-prose text-base leading-[1.6] text-foreground">
+                  {item.detail}
                 </dd>
               </div>
             ))}
           </dl>
+          <div className="mt-6">
+            <Link
+              href={content.portfolioBuild.href}
+              prefetch={false}
+              aria-describedby="portfolio-build-description"
+              className="inline-block rounded-sm font-medium text-primary underline decoration-primary/50 underline-offset-4 hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {content.portfolioBuild.label}
+            </Link>
+            <p
+              id="portfolio-build-description"
+              className="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground"
+            >
+              {content.portfolioBuild.description}
+            </p>
+          </div>
           <dl className="mt-6 grid gap-x-6 gap-y-4 border-t border-border pt-5 sm:grid-cols-2">
             <div>
               <dt className="text-sm font-medium text-foreground">{content.educationLabel}</dt>

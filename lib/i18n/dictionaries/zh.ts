@@ -27,45 +27,45 @@ export const zh: Dictionary = {
       gameDevelopment: "游戏开发",
       ai: "AI 与 Copilot",
     },
-    skillsLabel: "工程能力",
+    expertiseLabel: "工程专长",
     educationLabel: "教育",
     education: "计算机科学学士 · Binus University",
     educationGpa: "3.71/4.00",
     educationActivities:
       "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
-    skills: {
+    expertise: {
       frontend: {
-        label: "交互式界面",
+        label: "前端架构与性能",
         detail:
-          "为 Trainge 开发日历视图，并在 PLB 房产仪表板中使用虚拟渲染展示大量结果。",
-      },
-      seo: {
-        label: "技术 SEO 与本地化",
-        detail:
-          "参与 Trainge 的多语言路由、hreflang、JSON-LD 和 Merchant Center 商品数据源。",
+          "构建高性能、可交互的 Web 界面，支持大量数据的处理和展示，同时注重渲染效率、可维护性和用户体验。",
       },
       fullstack: {
-        label: "API 集成",
+        label: "全栈开发",
         detail:
-          "为 PLB 仪表板接入 REST API，并为 Shopee 的贷款和托管业务开发后台界面。",
+          "端到端开发产品功能，将前端应用与后端服务及 REST API 集成，支持复杂的业务流程。",
+      },
+      seo: {
+        label: "技术 SEO 与国际化",
+        detail:
+          "通过结构化数据、多语言路由、规范网址和技术 SEO 策略，让网站更容易被搜索引擎发现。",
       },
       systems: {
-        label: "数据与存储",
-        detail: "处理关系型数据、搜索索引和分布式存储。",
+        label: "数据库与搜索系统",
+        detail: "使用关系型数据库、搜索引擎和分布式存储，为数据密集型应用提供支持。",
       },
       cloud: {
-        label: "云部署",
-        detail: "在 Cloud Run 上部署应用，并使用托管计算、存储和数据库服务。",
+        label: "云服务与应用部署",
+        detail: "将应用部署到云端，并集成托管的计算、存储和数据库服务。",
       },
       cicd: {
-        label: "CI/CD 与版本控制",
-        detail: "使用 Git、GitHub Actions 和 Jenkins 构建自动化构建、测试与部署流水线。",
+        label: "CI/CD 与工程流程",
+        detail: "通过自动化构建、测试和部署流水线，提高软件交付的可靠性与可维护性。",
       },
-      ai: {
-        label: "AI 辅助开发",
-        detail:
-          "我用 AI 比较方案、明确验收标准并排查实现问题。随后对照现有代码审查改动，并在浏览器中验证行为。",
-      },
+    },
+    portfolioBuild: {
+      label: "作品集开发幕后",
+      description:
+        "从技术角度解读这个作品集的开发过程，涵盖前端架构、交互式 3D 体验、资源优化和性能取舍。",
     },
     credentials: [
       {

@@ -15,11 +15,6 @@ export function workPath(locale: Locale, slug: WorkSlug) {
 }
 
 export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
-  const portfolioBuild = {
-    href: workPath(locale, portfolioBuildSlug),
-    label: dict.portfolio.projects[portfolioBuildSlug].name,
-  };
-
   return {
     name: siteConfig.name,
     role: dict.about.role,
@@ -48,7 +43,10 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
       },
     ],
     selectedWorkTitle: dict.portfolio.selectedWork,
-    portfolioBuild,
+    portfolioBuild: {
+      href: workPath(locale, portfolioBuildSlug),
+      ...dict.about.portfolioBuild,
+    },
     works: selectedWorkSlugs.map((slug) => {
       const project = dict.portfolio.projects[slug];
       return {
@@ -63,11 +61,10 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
     }),
     techStackLabel: dict.about.techStackLabel,
     techStackGroups: dict.about.techStackGroups,
-    skillsLabel: dict.about.skillsLabel,
-    skills: Object.entries(dict.about.skills).map(([id, copy]) => ({
+    expertiseLabel: dict.about.expertiseLabel,
+    expertise: Object.entries(dict.about.expertise).map(([id, copy]) => ({
       id,
       ...copy,
-      workLink: id === "ai" ? portfolioBuild : undefined,
     })),
     educationLabel: dict.about.educationLabel,
     education: dict.about.education,

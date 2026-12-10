@@ -27,48 +27,48 @@ export const de: Dictionary = {
       gameDevelopment: "Spieleentwicklung",
       ai: "KI & Copilot",
     },
-    skillsLabel: "Technische Kompetenzen",
+    expertiseLabel: "Technische Expertise",
     educationLabel: "Ausbildung",
     education: "Bachelor in Informatik · Binus University",
     educationGpa: "3.71/4.00",
     educationActivities:
       "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
-    skills: {
+    expertise: {
       frontend: {
-        label: "Interaktive Oberflächen",
+        label: "Frontend-Architektur & Performance",
         detail:
-          "Kalenderansichten bei Trainge entwickelt und umfangreiche Ergebnisse im Immobilien-Dashboard von PLB virtualisiert.",
-      },
-      seo: {
-        label: "Technische SEO & Lokalisierung",
-        detail:
-          "Bei Trainge an Sprachrouting, hreflang, JSON-LD und Produktfeeds für das Merchant Center gearbeitet.",
+          "Ich entwickle performante, interaktive Weboberflächen für große Datenmengen und achte auf effizientes Rendering, Wartbarkeit und eine gute Nutzererfahrung.",
       },
       fullstack: {
-        label: "API-Integration",
+        label: "Full-Stack-Entwicklung",
         detail:
-          "REST-APIs für das PLB-Dashboard integriert und Verwaltungsoberflächen für Kredit- und Treuhandprozesse bei Shopee entwickelt.",
+          "Ich entwickle Produktfunktionen über den gesamten Stack hinweg und verbinde Frontend-Anwendungen mit Backend-Diensten und REST-APIs, um komplexe Geschäftsprozesse abzubilden.",
+      },
+      seo: {
+        label: "Technische SEO & Internationalisierung",
+        detail:
+          "Ich setze strukturierte Daten, mehrsprachiges Routing, kanonische URLs und weitere technische SEO-Maßnahmen ein, um die Auffindbarkeit in Suchmaschinen zu verbessern.",
       },
       systems: {
-        label: "Daten & Speicher",
+        label: "Datenbank- & Suchsysteme",
         detail:
-          "Mit relationalen Daten, Suchindizes und verteiltem Speicher arbeiten.",
+          "Für datenintensive Anwendungen arbeite ich mit relationalen Datenbanken, Suchmaschinen und verteilten Speichersystemen.",
       },
       cloud: {
-        label: "Cloud-Deployment",
+        label: "Cloud & Anwendungsbereitstellung",
         detail:
-          "Anwendungen auf Cloud Run bereitstellen und verwaltete Rechen-, Speicher- und Datenbankdienste nutzen.",
+          "Ich stelle Anwendungen in Cloud-Umgebungen bereit und integriere verwaltete Rechen-, Speicher- und Datenbankdienste.",
       },
       cicd: {
-        label: "CI/CD & Versionskontrolle",
+        label: "CI/CD & Entwicklungsabläufe",
         detail:
-          "Arbeit mit Git, GitHub Actions und Jenkins für automatisierte Builds, Tests und Deployment-Pipelines.",
+          "Ich nutze automatisierte Build-, Test- und Deployment-Pipelines, um Software zuverlässig bereitzustellen und den Prozess wartbar zu halten.",
       },
-      ai: {
-        label: "KI-gestützte Entwicklung",
-        detail:
-          "Ich nutze KI, um Optionen zu vergleichen, Akzeptanzkriterien zu formulieren und Probleme zu untersuchen. Änderungen gleiche ich mit der Codebasis ab und überprüfe das Verhalten im Browser.",
-      },
+    },
+    portfolioBuild: {
+      label: "Einblick in die Umsetzung",
+      description:
+        "Ein technischer Einblick in die Entwicklung dieses Portfolios, von der Frontend-Architektur und interaktiven 3D-Erlebnissen bis zur Optimierung von Assets und zu Kompromissen bei der Performance.",
     },
     credentials: [
       {

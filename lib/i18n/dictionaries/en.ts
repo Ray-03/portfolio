@@ -25,48 +25,48 @@ export const en = {
       gameDevelopment: "Game development",
       ai: "AI & Copilot",
     },
-    skillsLabel: "Engineering Skills",
+    expertiseLabel: "Engineering Expertise",
     educationLabel: "Education",
     education: "B.S. in Computer Science · Binus University",
     educationGpa: "3.71/4.00",
     educationActivities:
       "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
-    skills: {
+    expertise: {
       frontend: {
-        label: "Interactive interfaces",
+        label: "Frontend Architecture & Performance",
         detail:
-          "Built Trainge’s calendar views and virtualized dense results in PLB’s property dashboard.",
-      },
-      seo: {
-        label: "Technical SEO & localization",
-        detail:
-          "Worked on locale routing, hreflang, JSON-LD, and Merchant Center product feeds at Trainge.",
+          "Build performant, interactive, and data-intensive web interfaces with a focus on rendering efficiency, maintainability, and user experience.",
       },
       fullstack: {
-        label: "API integration",
+        label: "Full-Stack Development",
         detail:
-          "Integrated REST APIs in PLB’s dashboard and built admin interfaces for Shopee’s lending and escrow workflows.",
+          "Develop end-to-end product features, connecting frontend applications with backend services, REST APIs, and complex business workflows.",
+      },
+      seo: {
+        label: "Technical SEO & Internationalization",
+        detail:
+          "Implement structured data, multilingual routing, canonical URLs, and technical SEO strategies to improve search discoverability.",
       },
       systems: {
-        label: "Data & storage",
+        label: "Database & Search Systems",
         detail:
-          "Work with relational data, search indexes, and distributed storage.",
+          "Work with relational databases, search engines, and distributed storage to support data-intensive applications.",
       },
       cloud: {
-        label: "Cloud deployment",
+        label: "Cloud & Application Deployment",
         detail:
-          "Deploy applications to Cloud Run and work with managed compute, storage, and databases.",
+          "Deploy applications to cloud environments and integrate managed compute, storage, and database services.",
       },
       cicd: {
-        label: "CI/CD & version control",
+        label: "CI/CD & Engineering Workflows",
         detail:
-          "Work with Git, GitHub Actions, and Jenkins for automated builds, testing, and deployment pipelines.",
+          "Use automated build, testing, and deployment pipelines to support reliable and maintainable software delivery.",
       },
-      ai: {
-        label: "AI-assisted development",
-        detail:
-          "I use AI to compare options, define acceptance criteria, and investigate implementation issues. I check the changes against the codebase and verify the behavior in the browser.",
-      },
+    },
+    portfolioBuild: {
+      label: "Behind the Build",
+      description:
+        "A technical walkthrough of this portfolio, from frontend architecture and interactive 3D experiences to asset optimization and performance trade-offs.",
     },
     credentials: [
       {

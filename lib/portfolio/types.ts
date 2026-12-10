@@ -82,7 +82,7 @@ export type HomeContent = {
   lead: string;
   links: TextLink[];
   selectedWorkTitle: string;
-  portfolioBuild: { href: string; label: string };
+  portfolioBuild: { href: string; label: string; description: string };
   works: WorkSummary[];
   techStackLabel: string;
   techStackGroups: {
@@ -97,12 +97,11 @@ export type HomeContent = {
     gameDevelopment: string;
     ai: string;
   };
-  skillsLabel: string;
-  skills: {
+  expertiseLabel: string;
+  expertise: {
     id: string;
     label: string;
     detail: string;
-    workLink?: { href: string; label: string };
   }[];
   educationLabel: string;
   education: string;

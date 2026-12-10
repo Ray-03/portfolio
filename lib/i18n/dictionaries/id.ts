@@ -27,48 +27,48 @@ export const id: Dictionary = {
       gameDevelopment: "Pengembangan game",
       ai: "AI & Copilot",
     },
-    skillsLabel: "Keahlian Teknis",
+    expertiseLabel: "Keahlian Rekayasa Perangkat Lunak",
     educationLabel: "Pendidikan",
     education: "S1 Ilmu Komputer · Binus University",
     educationGpa: "3.71/4.00",
     educationActivities:
       "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
-    skills: {
+    expertise: {
       frontend: {
-        label: "Antarmuka interaktif",
+        label: "Arsitektur & Performa Frontend",
         detail:
-          "Membangun tampilan kalender Trainge dan memvirtualisasi hasil yang padat di dashboard properti PLB.",
-      },
-      seo: {
-        label: "SEO teknis & lokalisasi",
-        detail:
-          "Mengerjakan routing bahasa, hreflang, JSON-LD, dan product feed Merchant Center di Trainge.",
+          "Membangun antarmuka web yang cepat, interaktif, dan mampu menangani data dalam jumlah besar, dengan fokus pada efisiensi rendering, kemudahan pemeliharaan, dan pengalaman pengguna.",
       },
       fullstack: {
-        label: "Integrasi API",
+        label: "Pengembangan Full-Stack",
         detail:
-          "Mengintegrasikan REST API untuk dashboard PLB dan membangun antarmuka admin untuk lending dan escrow di Shopee.",
+          "Mengembangkan fitur produk secara menyeluruh dengan menghubungkan aplikasi frontend ke layanan backend, REST API, dan alur kerja bisnis yang kompleks.",
+      },
+      seo: {
+        label: "SEO Teknis & Internasionalisasi",
+        detail:
+          "Menerapkan data terstruktur, routing multibahasa, URL kanonis, dan strategi SEO teknis agar situs lebih mudah ditemukan melalui mesin pencari.",
       },
       systems: {
-        label: "Data & penyimpanan",
+        label: "Sistem Basis Data & Pencarian",
         detail:
-          "Menangani data relasional, indeks pencarian, dan penyimpanan terdistribusi.",
+          "Menggunakan basis data relasional, mesin pencari, dan penyimpanan terdistribusi untuk mendukung aplikasi yang mengolah data dalam jumlah besar.",
       },
       cloud: {
-        label: "Deployment cloud",
+        label: "Cloud & Deployment Aplikasi",
         detail:
-          "Men-deploy aplikasi ke Cloud Run dan menggunakan layanan komputasi, penyimpanan, dan basis data terkelola.",
+          "Men-deploy aplikasi ke lingkungan cloud dan mengintegrasikan layanan komputasi, penyimpanan, dan basis data terkelola.",
       },
       cicd: {
-        label: "CI/CD & kontrol versi",
+        label: "CI/CD & Alur Kerja Pengembangan",
         detail:
-          "Bekerja dengan Git, GitHub Actions, dan Jenkins untuk pipeline build, pengujian, dan deployment otomatis.",
+          "Menggunakan pipeline build, pengujian, dan deployment otomatis agar rilis perangkat lunak andal dan prosesnya mudah dipelihara.",
       },
-      ai: {
-        label: "Pengembangan dengan AI",
-        detail:
-          "Saya memakai AI untuk membandingkan opsi, menentukan kriteria penerimaan, dan menyelidiki masalah implementasi. Saya cek perubahan terhadap kode yang ada dan uji perilakunya di browser.",
-      },
+    },
+    portfolioBuild: {
+      label: "Di Balik Pembuatan Portofolio",
+      description:
+        "Ulasan teknis tentang pembuatan portofolio ini, mulai dari arsitektur frontend dan pengalaman 3D interaktif hingga optimasi aset dan kompromi dalam menjaga performa.",
     },
     credentials: [
       {
