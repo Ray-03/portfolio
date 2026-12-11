@@ -1,5 +1,37 @@
 # Current status — 2026-12-11
 
+## Refocus the Wedding Invitation & RSVP case study
+
+- Updated the four `portfolio.ts` dictionaries to lead with about 1,000 wedding invitations and describe the original design, the two-week development and testing period, personal links for the two sessions, and how the Cloud Firestore RSVP list informed the headcount.
+- Reduced the article to the opening screenshot in `lib/portfolio/work-media/wedding-rsvp.ts`. The preview uses example names, localized captions and alt text, and the measured 1920 × 912 dimensions. The public link sits above the article and explains that the full RSVP flow requires a personal link.
+- Targeted ESLint and `npm test` passed. The nine smoke tests include coverage for the localized opening copy, single screenshot, and public link. Chrome rendered all four locales at 390 and 1440 px without horizontal overflow and verified keyboard opening, dismissal, and focus restoration. The public URL returned HTTP 200 to a HEAD request. The case study is ready for visual review.
+- Deleted the ten unused Wedding RSVP WebP files and removed their captions and alt text from all four dictionaries. Targeted ESLint and all nine smoke tests passed after the cleanup. The tests confirm that the cover returns HTTP 200 and a retired gallery URL returns HTTP 404.
+
+## Preserve Animus cursor links
+
+- Restored the cursor grab interaction in `archive-network.tsx` for both motion preferences. Reduced Motion keeps ambient particle positions static and renders pointer links at 20 fps. Added the behavior and browser acceptance checks to `AGENTS.md`.
+- Chrome moved the pointer over page content at two positions on the homepage and Trainge Work Detail. Rendered links followed each position with Reduced Motion enabled and disabled. Targeted ESLint, the production build, and all nine smoke tests passed. The fix is ready for visual review.
+
+## Keep Animus and the phone across navigation
+
+- Restored the Animus network for Reduced Motion using a static particle layout with hover motion disabled. The normal animation still loads after the initial page load, and the shared backdrop stays mounted across routes.
+- Moved the desktop WebGL scene into the persistent root layout. Homepage visits attach the existing canvas to the current scroll track. Work Detail parks the same canvas and suspends its render loop. Locale switches with a visible phone skip the full-page snapshot that held the old page while the scene initialized.
+- Changed the root scene host, homepage scroll and canvas integration, locale transition, and Animus backdrop. Targeted ESLint and `npm test` passed, including the production build and all nine smoke tests.
+- Chrome reproduced the previous repeat loading state while requesting the phone model just once. The fix kept the same canvas from English to Indonesian, into Trainge, and back to the homepage. Each of the three models was requested once, and the loading state appeared only on the cold visit. Chrome also verified the phone reveal, the visible static network in Reduced Motion, and animated mobile particles with zero WebGL asset requests. Local checks are complete and the change is ready for visual review.
+
+## Defer nonessential homepage and Work Detail assets
+
+- The desktop phone loads automatically after the opening content paints. The character and building begin loading at 10% of the turn and can fail independently while the phone remains usable. Mobile keeps the static content layout without WebGL. The homepage hero renders on the server without a staggered entrance, and testimonials use the browser's intersection observer.
+- The shared backdrop starts its particle animation after page load and an idle callback. Narrow screens use 30 particles, shorter links, and 20 fps. Reduced Motion uses static textures. The Chinese locale uses system CJK fallback fonts while retaining the shared Latin fonts.
+- Changed the locale layout and styles, hero, backdrop, phone sequence and model loading, and testimonial carousel. Targeted ESLint and `npm test` passed, including the Turbopack production build and all nine smoke tests. A local HTTP fixture supplied the existing cached Google Fonts for the build.
+- Chrome verified model request timing, desktop autoplay, fast and reverse scroll, restored position after reload, both blocked detail models, zero mobile WebGL asset requests, deferred particles, Reduced Motion, Chinese glyph rendering, testimonial pause, and keyboard focus restoration in the Work Detail screenshot dialog.
+- Lighthouse 12.8.2 medians from three cold-cache runs per configuration on each local production build, with particle motion enabled.
+  - English home, mobile. Performance 70 → 80, LCP 5.40 → 3.62 s, TBT 417 → 413 ms, transfer 512 → 456 KiB.
+  - English home, desktop. Performance 63 → 72, LCP 1.79 → 0.80 s, TBT 1,195 → 742 ms, transfer 3,217 → 1,253 KiB. Two candidate runs used the same desktop particle settings before the mobile tuning.
+  - Trainge Work Detail, mobile. Performance 52 → 52, LCP 4.86 → 4.88 s, TBT 2,959 → 3,448 ms, transfer 444 → 430 KiB.
+  - Chinese home, mobile. Performance 26 → 59, LCP 21.27 → 3.63 s, TBT 4,243 → 5,414 ms, transfer 2,329 → 458 KiB.
+- Median CLS was 0 on every configuration. Mobile TBT remains the next performance task for Work Detail and the Chinese homepage. Production and physical-device metrics remain unverified.
+
 ## Left-align text-only Work Detail sections
 
 - Aligned text-only sections with the left edge of the shared Work Detail content column, including Trainge’s Connected Health Data & Visualization section. Kept the existing prose width and recorded the alignment rule in `AGENTS.md`.
