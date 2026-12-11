@@ -1,15 +1,20 @@
 import { WorkArticleContents } from "@/components/portfolio/work-article-contents";
 import { WorkBackLink, WorkProductLink } from "@/components/portfolio/work-article-links";
 import { WorkArticleMedia } from "@/components/portfolio/work-article-media";
-import type { ScreenshotLabels, WorkContent } from "@/lib/portfolio/types";
+import type { ScreenshotLabels, WorkBlock, WorkContent } from "@/lib/portfolio/types";
 
-const prose = "max-w-[68ch] text-base leading-[1.7] text-foreground";
+const prose = "max-w-[68ch] text-[0.9375rem] leading-[1.7] text-foreground sm:text-base";
 const productLinkClass = "focus-visible:outline-offset-4";
 
-function ContributionText({ id, label, paragraphs }: { id?: string; label: string; paragraphs: string[] }) {
+function ContributionText({ id, previousId, label, paragraphs }: WorkBlock) {
   return (
     <div id={id} className={id ? "scroll-mt-6" : undefined}>
-      <h3 id={id ? `${id}-heading` : undefined} className="text-sm font-semibold text-foreground">{label}</h3>
+      {previousId && (
+        <span id={previousId} className="block scroll-mt-6" aria-hidden="true">
+          <span id={`${previousId}-heading`} className="block scroll-mt-6" />
+        </span>
+      )}
+      <h3 id={id ? `${id}-heading` : undefined} className="font-sans text-sm leading-snug font-semibold text-foreground">{label}</h3>
       {paragraphs.map((paragraph) => (
         <p key={paragraph} className={`mt-2 ${prose}`}>{paragraph}</p>
       ))}
@@ -19,14 +24,16 @@ function ContributionText({ id, label, paragraphs }: { id?: string; label: strin
 
 export function WorkArticle({
   content,
+  lang,
   screenshotLabels,
 }: {
   content: WorkContent;
+  lang?: string;
   screenshotLabels: ScreenshotLabels;
 }) {
   const { details, contributions, productLink } = content;
   return (
-    <article data-work-article className="mx-auto w-full max-w-(--site-content-width)">
+    <article data-work-article lang={lang} className="mx-auto w-full max-w-(--site-content-width)">
       <header className="grid gap-7 border-b border-border pb-8 lg:grid-cols-2 lg:gap-12 lg:pb-12">
         <div className="min-w-0">
           <WorkBackLink

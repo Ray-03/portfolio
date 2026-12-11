@@ -1,310 +1,347 @@
 export const portfolio = {
-  closeScreenshotLabel: "Close screenshot",
-  originalImageLabel: "View full-size screenshot",
-  contentsLabel: "Contributions",
-  proofLabels: {
-    "wedding-rsvp": "Invitation preview",
+  closeScreenshotLabel: 'Close screenshot',
+  originalImageLabel: 'View full-size screenshot',
+  contentsLabel: 'Contributions',
+  detailLabels: {
+    role: 'Role',
+    industry: 'Industry',
+    focus: 'Focus',
+    platform: 'Platform',
+    dataset: 'Dataset',
+    projectType: 'Project Type',
+    scale: 'Scale',
+    development: 'Development & Testing',
+    lendingVolume: 'Reported daily lending operations',
+    gameFrameRate: 'Reported Treasure Chest frame rate',
+    desktopAssets: 'Desktop GLB assets',
+    buildingAsset: 'Building GLB',
+    mobileRequests: 'GLB requests in mobile test',
   },
   productLinks: {
     trainge: {
-      label: "Visit Trainge",
-      note: "Official Taiwan site in Traditional Chinese.",
+      label: 'Visit Trainge',
+      note: 'Official Taiwan site in Traditional Chinese.',
     },
-    "wedding-rsvp": {
-      label: "Open the invitation site",
-      note: "The full RSVP flow requires a personal invitation link.",
+    'wedding-rsvp': {
+      label: 'Open the invitation site',
+      note: 'The full RSVP flow requires a personal invitation link.',
     },
   },
   traingeWork: {
-    name: "Building a Better Fitness Experience at Trainge",
+    name: 'Product Engineering & Technical SEO at Trainge',
     description:
-      "Frontend engineering across booking and scheduling, fitness tracking, multilingual discoverability, and developer experience. My work focused on technical SEO, frontend performance, and delivering product features that support the fitness and wellness experience.",
-    labels: {
-      problem: "The Problem",
-      approach: "Engineering Approach",
-      outcome: "Outcome",
-      testing: "Testing & Validation",
-    },
+      'Developed customer-facing features for a fitness and wellness platform, including availability-aware booking, resource scheduling, connected health data, and workout tracking. Improved technical SEO for multilingual search and introduced shared development standards.',
     details: {
-      role: { label: "Role", value: "Frontend Engineer" },
-      industry: { label: "Industry", value: "Fitness & Wellness" },
-      focus: { label: "Focus", value: "Product Engineering & Technical SEO" },
-      platform: { label: "Platform", value: "Web Application" },
+      role: 'Frontend Engineer',
+      industry: 'Fitness & Wellness',
+      focus: 'Product Engineering & Technical SEO',
+      platform: 'Web Application',
     },
-    calendarLink: "Open Trainge Calendar",
-    selfTrainingLink: "Open Trainge Self-Training",
+    calendarLink: 'Open Trainge Calendar',
+    selfTrainingLink: 'Open Trainge Self-Training',
     bookingEvidence:
-      "Both screenshots use sample data. They show the former course-booking flow and an example of the updated venue-booking flow.",
+      'Both screenshots use sample data. They show the former course-booking flow and an example of the updated venue-booking flow.',
     contributions: {
-      "venue-booking": {
-        heading: "Booking Availability & Checkout",
+      'venue-booking': {
+        heading: 'Availability-Aware Booking',
+        navLabel: 'Booking',
         problem:
-          "Customers could select unavailable classes, trainers, or venues and only discover scheduling conflicts during checkout, forcing them to rebuild their selections.",
+          'Customers could select unavailable classes, trainers, or venues and only discover scheduling conflicts during checkout, forcing them to rebuild their selections.',
         approach: [
-          "I owned the frontend implementation of availability-aware booking. I built an MVP, iterated through engineering and design reviews, and coordinated API requirements with the backend team.",
-          "I disabled unavailable time slots and introduced multi-slot selection for course bookings.",
+          'I owned the frontend implementation of availability-aware booking. I built an MVP, iterated through engineering and design reviews, and coordinated API requirements with the backend team.',
+          'I disabled unavailable time slots and introduced multi-slot selection for course bookings.',
         ],
         outcome: [
-          "Customers can identify available slots and select multiple sessions directly from the schedule before proceeding to checkout.",
+          'Customers can identify available slots and select multiple sessions directly from the schedule before proceeding to checkout.',
         ],
         testing:
-          "I validated the booking flow through Cypress end-to-end tests before deployment.",
+          'I validated the booking flow through Cypress end-to-end tests before deployment.',
       },
-      "room-calendar": {
-        heading: "Calendar & Resource Scheduling",
+      'room-calendar': {
+        heading: 'Resource Scheduling & Calendars',
+        navLabel: 'Resource Scheduling',
         problem:
-          "Trainers, customers, and managers lacked a shared view of schedules. Different facilities also required different capacity and booking constraints.",
+          'Trainers, customers, and managers lacked a shared view of schedules. Different facilities also required different capacity and booking constraints.',
         approach: [
-          "I built month, week, day, and agenda calendar views with resource-specific scheduling rules.",
-          "I implemented availability constraints for exclusive-use facilities, such as padel courts, and capacity-based scheduling for shared spaces, such as yoga rooms.",
+          'I built month, week, day, and agenda calendar views with resource-specific scheduling rules.',
+          'I implemented availability constraints for exclusive-use facilities, such as padel courts, and capacity-based scheduling for shared spaces, such as yoga rooms.',
         ],
         outcome: [
           "A unified scheduling experience allows customers and staff to view availability according to each resource's booking rules.",
         ],
       },
-      "body-composition": {
-        heading: "Connected Health Data & Visualization",
-        navLabel: "Connected Health Data",
+      'body-composition': {
+        heading: 'Connected Health Data & Visualization',
+        navLabel: 'Connected Health Data',
         problem:
-          "Customers needed a convenient way to track changes in body composition without manually recording every measurement.",
+          'Customers needed a convenient way to track changes in body composition without manually recording every measurement.',
         approach: [
-          "I integrated measurement data from connected scales through existing APIs and transformed historical readings into visual tracking interfaces for weight, muscle mass, and other body composition metrics.",
+          'I integrated measurement data from connected scales through existing APIs and transformed historical readings into visual tracking interfaces for weight, muscle mass, and other body composition metrics.',
         ],
         outcome: [
-          "Customers can review historical measurements and monitor changes in their body composition over time.",
+          'Customers can review historical measurements and monitor changes in their body composition over time.',
         ],
       },
-      "self-training": {
-        heading: "Interactive Exercise Selection & Workout Logging",
-        navLabel: "Exercise & Workout Logging",
+      'self-training': {
+        heading: 'Interactive Exercise & Workout Tracking',
+        navLabel: 'Exercise & Workout Tracking',
         problem:
-          "Users training independently needed a way to discover relevant exercises, customize workout plans, and maintain a record of their training sessions.",
+          'Users training independently needed a way to discover relevant exercises, customize workout plans, and maintain a record of their training sessions.',
         approach: [
-          "I owned the frontend workflow from exercise discovery to workout logging.",
-          "I built an interactive anatomical body map for muscle-based exercise filtering, exercise selection interfaces, and structured forms for recording sets, repetitions, and weights.",
+          'I owned the frontend workflow from exercise discovery to workout logging.',
+          'I built an interactive anatomical body map for muscle-based exercise filtering, exercise selection interfaces, and structured forms for recording sets, repetitions, and weights.',
         ],
         outcome: [
-          "Users can discover targeted exercises, customize training plans, and record workouts within a unified experience.",
+          'Users can discover targeted exercises, customize training plans, and record workouts within a unified experience.',
         ],
       },
-      "technical-seo": {
-        heading: "Technical SEO & Internationalization",
+      'technical-seo': {
+        heading: 'Technical SEO & Internationalization',
+        navLabel: 'Technical SEO',
         problem:
-          "Inconsistent heading structures, incomplete structured data, and localization issues created technical barriers to multilingual search discoverability.",
+          'Inconsistent heading structures, incomplete structured data, and localization issues created technical barriers to multilingual search discoverability.',
         approach: [
-          "I improved heading semantics, JSON-LD structured data, localized URLs, hreflang annotations, internal linking, robots directives, XML sitemaps, and Google Merchant Center feeds.",
-          "I validated technical changes through Cypress tests and staging checks before release.",
+          'I improved heading semantics, JSON-LD structured data, localized URLs, hreflang annotations, internal linking, robots directives, XML sitemaps, and Google Merchant Center feeds.',
         ],
         outcome: [
-          "These changes established a stronger technical foundation for multilingual search discoverability.",
-          "Long-term organic traffic and ranking impact could not be independently verified.",
+          'These changes established a stronger technical foundation for multilingual search discoverability.',
+          'Long-term organic traffic and ranking impact could not be independently verified.',
         ],
+        testing:
+          'I validated technical changes through Cypress tests and staging checks before release.',
       },
-      "developer-experience": {
-        heading: "Developer Experience & Code Quality",
+      'developer-experience': {
+        heading: 'Developer Experience & Code Quality',
+        navLabel: 'Developer Experience',
         problem:
-          "Inconsistent formatting added noise to pull requests, and gaps in local validation could let build failures reach shared branches.",
+          'Inconsistent formatting added noise to pull requests, and gaps in local validation could let build failures reach shared branches.',
         approach: [
-          "I introduced shared Prettier configurations, linting rules, and automated pre-push build validation using Husky.",
-          "This established consistent code formatting and blocked pushes when local build checks failed under the configured workflow.",
+          'I introduced shared Prettier configurations, linting rules, and automated pre-push build validation using Husky.',
+          'This established consistent code formatting and blocked pushes when local build checks failed under the configured workflow.',
         ],
         outcome: [
-          "Reduced formatting-related review noise and enabled developers to identify build failures earlier in the development workflow.",
+          'Reduced formatting-related review noise and enabled developers to identify build failures earlier in the development workflow.',
         ],
       },
     },
   },
   media: {
     traingeVenue: {
-      alt: "Venue schedule with a date picker, a grid of bookable time slots, and two selected slots in the cart.",
+      alt: 'Venue schedule with a date picker, a grid of bookable time slots, and two selected slots in the cart.',
       caption:
-        "Trainge Venue Booking with sample data. Compare availability and select slots before checkout.",
+        'Trainge Venue Booking with sample data. Compare availability and select slots before checkout.',
     },
     traingeCourse: {
-      label: "Before · Course Booking",
-      alt: "Trainge course schedule with a date picker and a Book control for a private appointment.",
+      label: 'Former course booking',
+      alt: 'Trainge course schedule with a date picker and a Book control for a private appointment.',
       caption:
-        "Customers only found out a slot was unavailable after adding it to the cart and trying to check out.",
+        'Customers only found out a slot was unavailable after adding it to the cart and trying to check out.',
     },
     traingeVenueAfter: {
-      label: "After · Venue Booking",
-      alt: "Trainge venue booking grid with available time slots and two selected slots shown in the cart.",
+      label: 'Updated venue booking example',
+      alt: 'Trainge venue booking grid with available time slots and two selected slots shown in the cart.',
       caption:
-        "An example venue schedule shows availability before customers select a slot and proceed to checkout. Shown with sample data.",
+        'An example venue schedule shows availability before customers select a slot and proceed to checkout. Shown with sample data.',
     },
     traingeRoom: {
-      label: "Room view",
-      alt: "Trainge Room Calendar with bookings side by side on the same time grid.",
-      caption: "The Room Calendar day view with sample bookings.",
+      label: 'Room view',
+      alt: 'Trainge Room Calendar with bookings side by side on the same time grid.',
+      caption: 'The Room Calendar day view with sample bookings.',
     },
     traingeAgenda: {
-      label: "Schedule view",
-      alt: "Trainge calendar with a date picker and an agenda of classes and time off grouped by day.",
-      caption: "The agenda lists bookings and blocked time in date order.",
+      label: 'Schedule view',
+      alt: 'Trainge calendar with a date picker and an agenda of classes and time off grouped by day.',
+      caption: 'The agenda lists bookings and blocked time in date order.',
     },
     traingeSelfTrainingSelection: {
-      label: "Exercise selection",
-      alt: "Front and back body diagrams with the upper back highlighted and a selected exercise listing its target muscles.",
-      caption: "Tap a muscle group to filter the exercise list and see which muscles each movement trains.",
+      label: 'Exercise selection',
+      alt: 'Front and back body diagrams with the upper back highlighted and a selected exercise listing its target muscles.',
+      caption:
+        'Tap a muscle group to filter the exercise list and see which muscles each movement trains.',
     },
     traingeSelfTrainingPlan: {
-      label: "Workout plan",
-      alt: "Training plan with exercise rows, weight and rep inputs, and an Add Set button.",
-      caption: "Add sets and record weight and reps for each exercise before saving the workout.",
+      label: 'Workout plan',
+      alt: 'Training plan with exercise rows, weight and rep inputs, and an Add Set button.',
+      caption:
+        'Add sets and record weight and reps for each exercise before saving the workout.',
     },
     plbMarket: {
-      alt: "Historical property dashboard table showing district prices, demand indicators, and trendlines.",
+      alt: 'Historical property dashboard table showing district prices, demand indicators, and trendlines.',
       caption:
-        "Archived screenshot of Market Capitalization View. The columns compare prices, demand, and trends by Singapore district.",
+        'Archived screenshot of Market Capitalization View. The columns compare prices, demand, and trends by Singapore district.',
     },
     portfolio3d: {
-      alt: "Spider-Man emerges from a tilted 3D phone with the Empire State Building visible through the display.",
+      alt: 'Spider-Man emerges from a tilted 3D phone with the Empire State Building visible through the display.',
       caption:
-        "Desktop showcase captured in Chromium near the end of the scroll-driven turn.",
+        'Desktop showcase captured in Chromium near the end of the scroll-driven turn.',
     },
     weddingHero: {
-      alt: "The Couple section with portraits labeled John Doe and Jane Doe.",
-      caption: "Meet the couple in the invitation demo.",
+      alt: 'The Couple section with portraits labeled John Doe and Jane Doe.',
+      caption: 'Meet the couple in the invitation demo.',
     },
     weddingStory: {
-      alt: "The Promise chapter of Our Love Story, with a photo of wedding rings.",
-      caption: "The couple’s story, told in chapters.",
+      alt: 'The Promise chapter of Our Love Story, with a photo of wedding rings.',
+      caption: 'The couple’s story, told in chapters.',
     },
     weddingCalendar: {
-      alt: "The Celebration section with the wedding date and a countdown in days, hours, minutes, and seconds.",
-      caption: "Wedding date and countdown.",
+      alt: 'The Celebration section with the wedding date and a countdown in days, hours, minutes, and seconds.',
+      caption: 'Wedding date and countdown.',
     },
   },
-  selectedWork: "Selected work",
-  stackLabel: "Stack:",
+  selectedWork: 'Selected work',
+  stackLabel: 'Technology Stack',
   sections: {
-    problem:
-      "Situation",
-    role:
-      "Task",
-    solution:
-      "Action",
-    result:
-      "Result",
-    proof:
-      "Evidence",
+    problem: 'The Problem',
+    context: 'The Context',
+    approach: 'Engineering Approach',
+    outcome: 'Outcome',
+    testing: 'Testing & Validation',
+    availability: 'Project Availability',
+    demo: 'Public Demo',
   },
   projects: {
-    "propertylimbrothers-market-view": {
-      name: "Singapore Property Analytics Dashboard",
-      company: "PropertyLimBrothers · Singapore",
-      featuredMetric: {
-        label: "Property transaction records",
-        value: "600k+",
-      },
-      tabLabel: "Market Capitalization View",
+    'propertylimbrothers-market-view': {
+      name: 'Singapore Property Analytics Dashboard',
+      company: 'PropertyLimBrothers · Singapore',
       description:
-        "I built a dashboard front end that let analysts compare Singapore districts and share filtered views across a dataset of more than 600,000 property transactions.",
+        'Built the frontend of a data-intensive property analytics dashboard that enabled analysts to compare Singapore districts, explore historical market trends, and share filtered views across a dataset of more than 600,000 property transactions.',
       stack:
-        "React, TypeScript, Next.js (SSR/ISR), Tailwind CSS, REST API integration",
-      metrics: [],
-      problem:
-        "Property analysts needed one place to compare prices, demand, and historical trends across Singapore districts.",
-      role:
-        "During five months at PropertyLimBrothers, I was responsible for the dashboard front end, including interactive charts, shareable filters, and browser performance. I integrated existing REST APIs and helped with some backend work.",
-      solution:
-        "I built trend charts and heatmaps, stored filters in Next.js query parameters, and virtualized the results table so the browser rendered only the rows in view.",
-      result:
-        "Analysts could compare districts in one dashboard and reopen the same filtered view from a shared link. The platform’s dataset contained more than 600,000 property transactions.",
-      proof:
-        "The dashboard has since been retired. The archived screenshot shows the original comparison table.",
+        'React, TypeScript, Next.js (SSR/ISR), Tailwind CSS, REST API integration',
+      featuredMetric: {
+        label: 'Property transaction records',
+        value: '600k+',
+      },
+      details: {
+        role: 'Full-Stack Engineer',
+        industry: 'Real Estate & Property Analytics',
+        focus: 'Data Visualization & Frontend Performance',
+        dataset: '600,000+ property transactions',
+      },
+      narrative: {
+        heading: 'Market Capitalization View',
+        problem:
+          'Property analysts needed one place to compare prices, demand, and historical market trends across Singapore districts.',
+        approach: [
+          'I was responsible for the frontend of this view, including interactive trend charts and heatmaps. I integrated existing REST APIs and contributed to backend development where needed.',
+          'I stored filter state in Next.js URL query parameters so analysts could share and restore a view. I virtualized the results table so the browser mounted rows around the visible area as analysts scrolled.',
+        ],
+        outcome: [
+          'Analysts could compare districts in one interface and reopen specific research views from shared URLs. The dataset figure describes the platform’s total records.',
+        ],
+        availability:
+          'The original dashboard has been retired. The archived screenshot shows the implemented market comparison interface.',
+      },
     },
     trainge: {
-      name: "Booking & Scheduling at Trainge",
-      company: "Trainge · Taiwan",
+      name: 'Booking & Scheduling at Trainge',
+      company: 'Trainge · Taiwan',
       description:
-        "I built front-end features that let Trainge customers check availability before checkout and improved the site’s technical SEO for multilingual searches in Taiwan.",
+        'I built front-end features that let Trainge customers check availability before checkout and improved the site’s technical SEO for multilingual searches in Taiwan.',
       stack:
-        "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
+        'React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress',
     },
-    "shopee-scale-and-seo": {
-      name: "Lending Admin Tools & Campaign Games",
-      company: "Shopee · Indonesia",
+    'shopee-scale-and-seo': {
+      name: 'Lending Operations & Interactive Experiences at Shopee',
+      company: 'Shopee · Indonesia',
+      description:
+        'Contributed to internal lending and escrow applications and developed interactive campaign experiences within the Shopee app, progressing from Junior Engineer to Game Engineer and Full-Stack Engineer.',
+      stack: 'JavaScript, TypeScript, Cocos Creator, MySQL, NestJS',
       featuredMetric: {
-        label: "Operational scope",
-        value: "Lending & escrow",
+        label: 'Operational scope',
+        value: 'Lending & escrow',
       },
-      tabLabel: "Lending & Escrow",
-      description:
-        "I built and maintained Shopee’s internal lending and escrow interfaces and developed the in-app Treasure Chest game, which had a reported frame rate of 60 FPS.",
-      stack: "JavaScript, TypeScript, Cocos Creator, MySQL",
-      metrics: [
-        { label: "Reported lending operations per day", value: "~14,000" },
-        { label: "Reported Treasure Chest frame rate", value: "60 FPS" },
-      ],
-      problem:
-        "Shopee’s operations team used internal tools for buyer loans, seller loans, and fast escrow.",
-      role:
-        "After progressing from Junior Engineer to Game Engineer and then Full Stack Engineer, I took on work on the lending admin tools. My focus was the front end, with some backend contributions.",
-      solution:
-        "I developed and maintained admin features that the operations team used for lending and escrow.",
-      result:
-        "The tools supported daily lending and escrow work on a lending system with a reported volume of about 14,000 operations per day.",
-      proof:
-        "The admin tools were internal to Shopee.",
+      details: {
+        role: 'Junior Engineer → Game Engineer → Full-Stack Engineer',
+        industry: 'E-commerce & Financial Technology',
+        focus: 'Lending Operations & Interactive Experiences',
+        lendingVolume: 'Approximately 14,000',
+        gameFrameRate: '60 FPS',
+      },
+      narrative: {
+        heading: 'Lending & Escrow Operations',
+        navLabel: 'Lending & Escrow',
+        context:
+          'Shopee’s operations teams relied on internal applications to manage buyer lending, seller lending, and escrow workflows.',
+        approach: [
+          'I developed and maintained frontend features for the teams’ lending and escrow workflows and contributed to backend work where needed.',
+        ],
+        outcome: [
+          'The applications supported daily work within a lending system with a reported volume of about 14,000 operations per day.',
+        ],
+        availability:
+          'Access to the applications was limited to Shopee’s internal teams.',
+      },
       treasureChest: {
-        label: "Treasure Chest",
-        story: {
-          situation:
-            "Shopee ran Treasure Chest as a campaign mini-game inside its app.",
-          task:
-            "As a Game Engineer, I was responsible for building the game and optimizing how it rendered and loaded assets.",
-          action:
-            "I built Treasure Chest in Cocos Creator and optimized its rendering and asset loading.",
-          result:
-            "Treasure Chest ran inside the Shopee app and had a reported frame rate of 60 FPS.",
-        },
-        proof: "The game was available inside the Shopee app as part of the campaign.",
+        heading: 'Treasure Chest: In-App Campaign Game',
+        navLabel: 'Treasure Chest',
+        context:
+          'Treasure Chest was a campaign mini-game within the Shopee mobile app.',
+        approach: [
+          'As a Game Engineer, I built Treasure Chest in Cocos Creator and optimized its rendering and asset loading.',
+        ],
+        outcome: [
+          'Shopee released the game as part of an in-app campaign. Its reported frame rate was 60 FPS.',
+        ],
       },
     },
-    "wedding-rsvp": {
-      name: "Wedding Invitation & RSVP",
-      company: "Personal project",
-      tabLabel: "Invitation & RSVP",
+    'wedding-rsvp': {
+      name: 'Personalized Wedding Invitation & RSVP Platform',
+      company: 'Personal project',
       description:
-        "I designed and built the invitation site and RSVP flow for my wedding, which had about 1,000 invitations. Personalized links sent guests to the morning or evening session, and I used their responses to plan the headcount.",
+        'Designed and developed a wedding invitation and RSVP application with personalized guest links, session-specific event details, and centralized attendance response management.',
       stack:
-        "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
-      metrics: [],
-      problem:
-        "We invited different groups to the morning and evening sessions. I needed one site that showed each guest the right event details and kept responses in one place.",
-      role:
-        "I designed the cover around a monogram and a single button leading to the event details. I built and tested the site in two weeks, using AI to help write code and checking the full flow myself from opening an invitation to saving an RSVP.",
-      solution:
-        "I created personalized links based on each guest’s session. I stored the guest list and RSVP responses in Cloud Firestore so I could manage both together.",
-      result:
-        "I could see who was coming and who couldn’t attend in one list and use those responses to plan the headcount.",
-      proof:
-        "The demo uses sample names. The guest list and RSVP responses are private.",
+        'React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel',
+      details: {
+        role: 'Designer & Developer',
+        projectType: 'Personal Project',
+        focus: 'Personalized Invitations & RSVP Management',
+        scale: 'Approximately 1,000 invitations',
+        development: '2 weeks',
+      },
+      narrative: {
+        heading: 'Personalized Invitations & RSVP Management',
+        navLabel: 'Invitations & RSVP',
+        problem:
+          'Different guest groups were invited to morning and evening sessions. Each group needed the right event details, and I needed one place to manage attendance responses.',
+        approach: [
+          'I designed an invitation cover with a monogram and a single button leading to the event details. Each guest’s link opened the invitation for their session.',
+          'I used Cloud Firestore to manage guest details and RSVP responses together. AI assisted with coding during the two-week development and testing period.',
+        ],
+        outcome: [
+          'The application supported approximately 1,000 invitations. I used the centralized response list to plan the headcount.',
+        ],
+        testing:
+          'I tested the flow end to end, from opening a personalized invitation to saving an RSVP.',
+        demo: 'The public demo uses sample identities. Actual guest information and RSVP responses remain private.',
+      },
     },
-    "portfolio-3d": {
-      name: "How I Built This Portfolio",
-      company: "Personal project",
-      featuredMetric: { label: "Desktop GLB assets", value: "2.73 MB" },
-      tabLabel: "Scroll-driven 3D scene",
+    'portfolio-3d': {
+      name: 'Engineering the Scroll-Driven 3D Portfolio',
+      company: 'Personal project',
       description:
-        "I built a scroll-driven 3D scene for this portfolio. Its desktop models total 2.73 MB, and a mobile browser test requested zero GLBs.",
+        'Built a scroll-driven 3D scene for this portfolio, with a rotating phone, a character that extends past the screen, and a smaller loading footprint on mobile.',
       stack:
-        "Next.js, React Three Fiber, Three.js, Framer Motion, Meshopt, KTX2",
-      metrics: [
-        { label: "Building GLB", value: "0.99 MB" },
-        { label: "GLB requests in mobile test", value: "0" },
-      ],
-      problem:
-        "The building needed to show depth and change perspective as the phone turned. The pre-rendered WebP I evaluated was small and had a fixed perspective.",
-      role:
-        "I set the visual requirements for the building, including perspective and clipping, and decided which 3D assets should load on mobile.",
-      solution:
-        "I used AI to compare WebP and GLB and investigate framing, asset size, and clipping. I chose a 3D model compressed with Meshopt geometry and KTX2 textures. I also evaluated how to present restricted work and chose screenshots and case studies for Trainge and PropertyLimBrothers.",
-      result:
-        "The building model is 993,612 bytes, and all three desktop models total 2,727,672 bytes. The live 3D scene is omitted on mobile.",
-      proof:
-        "I verified the three GLB requests at 1440 px and zero at 390 px in Chromium. I inspected framing in scroll captures in both directions. Byte counts apply to the model files.",
+        'Next.js, React Three Fiber, Three.js, Framer Motion, Meshopt, KTX2',
+      referenceLabel: 'Watch the visual reference on TikTok',
+      details: {
+        desktopAssets: '2.73 MB',
+        buildingAsset: '0.99 MB',
+        mobileRequests: '0',
+      },
+      narrative: {
+        heading: 'Scroll-Driven 3D Scene',
+        context:
+          'I wanted the phone to turn as visitors scrolled and reveal depth as it moved. A video reference inspired the moment when the character extends past the display.',
+        approach: [
+          'I set the visual direction and used AI to help implement, review, and debug the scene in React Three Fiber and Three.js. I iterated on the phone, character, and camera framing so the character could emerge during the turn.',
+          'I chose GLB models to preserve perspective as the phone rotated. Meshopt geometry and KTX2 textures kept the building GLB to 993,612 bytes. I reserved live 3D for desktop, where the scene had more room and mobile visitors could skip loading the model files.',
+        ],
+        outcome: [
+          'The three desktop GLBs total 2,727,672 bytes. Mobile visitors get the portfolio content without downloading the 3D models.',
+        ],
+        testing:
+          'Chromium recorded three GLB requests at 1440 px and zero at 390 px. I checked scroll behavior and framing in the browser, ran Lighthouse checks for performance and SEO, and used AI to help write and run regression tests.',
+      },
     },
   },
-};
+}

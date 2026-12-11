@@ -1,304 +1,330 @@
-import type { Dictionary } from "../en";
+import type { Dictionary } from '../en'
 
-export const portfolio: Dictionary["portfolio"] = {
-  closeScreenshotLabel: "关闭截图",
-  originalImageLabel: "查看原尺寸截图",
-  contentsLabel: "项目贡献",
-  proofLabels: {
-    "wedding-rsvp": "邀请函预览",
+export const portfolio: Dictionary['portfolio'] = {
+  closeScreenshotLabel: '關閉截圖',
+  originalImageLabel: '查看原尺寸截圖',
+  contentsLabel: '項目貢獻',
+  detailLabels: {
+    role: '角色',
+    industry: '產業',
+    focus: '重點',
+    platform: '平臺',
+    dataset: '資料集',
+    projectType: '專案類型',
+    scale: '規模',
+    development: '開發與測試',
+    lendingVolume: '據報每日貸款作業量',
+    gameFrameRate: '據報 Treasure Chest 影格率',
+    desktopAssets: '桌面版 GLB 檔案',
+    buildingAsset: '建築 GLB 檔案',
+    mobileRequests: '行動版測試的 GLB 請求',
   },
   productLinks: {
     trainge: {
-      label: "访问 Trainge 官网",
-      note: "台湾官方网站，使用繁体中文。",
+      label: '造訪 Trainge 官網',
+      note: '台灣官方網站，使用繁體中文。',
     },
-    "wedding-rsvp": {
-      label: "打开邀请网站",
-      note: "完整的 RSVP 流程需要个人邀请链接。",
+    'wedding-rsvp': {
+      label: '開啟邀請網站',
+      note: '完整的 RSVP 流程需要賓客專屬邀請連結。',
     },
   },
   traingeWork: {
-    name: "为 Trainge 打造更好的健身体验",
+    name: 'Trainge 產品開發與技術 SEO',
     description:
-      "我的前端工作涵盖预约与排期、健身数据追踪、多语言搜索和开发流程。主要工作包括技术 SEO、前端性能优化，以及开发服务于健身与健康场景的产品功能。",
-    labels: {
-      problem: "问题",
-      approach: "工程方案",
-      outcome: "成果",
-      testing: "测试与验证",
-    },
+      '為健身與健康平臺開發面向顧客的功能，包括依可用時段預約、資源排程、串接健康資料及記錄訓練。我也改善了多語言搜尋的技術 SEO，並導入團隊共用的開發規範。',
     details: {
-      role: { label: "职责", value: "前端工程师" },
-      industry: { label: "行业", value: "健身与健康" },
-      focus: { label: "工作重点", value: "产品工程与技术 SEO" },
-      platform: { label: "平台", value: "Web 应用" },
+      role: '前端工程師',
+      industry: '健身與健康',
+      focus: '產品開發與技術 SEO',
+      platform: '網頁應用程式',
     },
-    calendarLink: "打开 Trainge 日历",
-    selfTrainingLink: "打开 Trainge 自助训练",
+    calendarLink: '開啟 Trainge 行事曆',
+    selfTrainingLink: '開啟 Trainge 自助訓練',
     bookingEvidence:
-      "两张截图均使用示例数据，分别展示旧版课程预约流程和更新后的场地预约示例。",
+      '兩張截圖均使用範例資料，分別展示舊版課程預約流程和更新後的場地預約範例。',
     contributions: {
-      "venue-booking": {
-        heading: "预约可用性与结账",
+      'venue-booking': {
+        heading: '依可用時段預約',
+        navLabel: '預約時段',
         problem:
-          "客户可能选中已经约满的课程、教练或场地，直到结账时才发现冲突，只能重新选择。",
+          '客戶可能選中已經約滿的課程、教練或場地，直到結帳時才發現衝突，只能重新選擇。',
         approach: [
-          "我负责实现显示可预约时段的前端流程。我搭建了 MVP，根据工程和设计评审的反馈迭代，并与后端团队协调 API 需求。",
-          "我禁用了不可预约的时段，并让客户一次选择多个课程时段。",
+          '我負責實現顯示可預約時段的前端流程。我搭建了 MVP，根據工程和設計評審的回饋迭代，並與後端團隊協調 API 需求。',
+          '我禁用了不可預約的時段，並讓客戶一次選擇多個課程時段。',
         ],
-        outcome: [
-          "客户可以直接在日程中查看空闲时段，并在结账前选好多节课程。",
-        ],
-        testing:
-          "部署前，我用 Cypress 对预约流程进行了端到端测试。",
+        outcome: ['客戶可以直接在日程中查看空閒時段，並在結帳前選好多節課程。'],
+        testing: '部署前，我用 Cypress 對預約流程進行了端到端測試。',
       },
-      "room-calendar": {
-        heading: "日历与资源排期",
+      'room-calendar': {
+        heading: '資源排程與行事曆',
+        navLabel: '資源排程',
         problem:
-          "教练、客户和管理员缺少统一的排期视图。不同类型的场地还需要各自的容量限制和预约规则。",
+          '教練、客戶和管理員缺少統一的排程檢視。不同類型的場地還需要各自的容量限制和預約規則。',
         approach: [
-          "我开发了月、周、日和日程列表视图，并按资源配置排期规则。",
-          "我为板式网球场等独占设施实现了时段限制，也为瑜伽室等共享空间实现了按容量安排课程的规则。",
+          '我開發了月、週、日和日程列表檢視，並按資源配置排程規則。',
+          '我為板式網球場等獨占設施實現了時段限制，也為瑜伽室等共享空間實現了按容量安排課程的規則。',
         ],
         outcome: [
-          "客户和员工可以在同一个日历中按各项资源的预约规则查看可用时段。",
-        ],
-      },
-      "body-composition": {
-        heading: "联网体重秤数据与可视化",
-        navLabel: "联网体重秤数据",
-        problem:
-          "客户希望方便地追踪体成分变化，省去手动记录每次测量值的步骤。",
-        approach: [
-          "我通过现有 API 接入联网体重秤的测量数据，并把体重、肌肉量等体成分指标的历史读数转化为图表。",
-        ],
-        outcome: [
-          "客户可以查看历史测量结果，了解体成分随时间的变化。",
+          '客戶和員工可以在同一個行事曆中按各項資源的預約規則查看可用時段。',
         ],
       },
-      "self-training": {
-        heading: "交互式训练动作选择与记录",
-        navLabel: "训练动作选择与记录",
-        problem:
-          "独立训练的用户需要找到合适的动作、调整训练计划，并记录每次训练。",
+      'body-composition': {
+        heading: '健康資料串接與視覺化',
+        navLabel: '健康資料',
+        problem: '客戶希望方便地追蹤體成分變化，省去手動記錄每次測量值的步驟。',
         approach: [
-          "我负责从查找训练动作到记录训练的前端流程。",
-          "我制作了用于按肌群筛选的交互式人体图、动作选择界面，以及记录组数、次数和重量的表单。",
+          '我通過現有 API 接入連網體重計的測量資料，並把體重、肌肉量等體成分指標的歷史讀數轉化為圖表。',
+        ],
+        outcome: ['客戶可以查看歷史測量結果，了解體成分隨時間的變化。'],
+      },
+      'self-training': {
+        heading: '互動式動作選擇與訓練記錄',
+        navLabel: '動作與訓練記錄',
+        problem:
+          '獨立訓練的使用者需要找到合適的動作、調整訓練計畫，並記錄每次訓練。',
+        approach: [
+          '我負責從查找訓練動作到記錄訓練的前端流程。',
+          '我製作了用於按肌群篩選的互動式人體圖、動作選擇介面，以及記錄組數、次數和重量的表單。',
         ],
         outcome: [
-          "用户可以在同一流程中查找针对目标肌群的动作、调整计划并记录训练。",
+          '使用者可以在同一流程中查找針對目標肌群的動作、調整計畫並記錄訓練。',
         ],
       },
-      "technical-seo": {
-        heading: "技术 SEO 与国际化",
+      'technical-seo': {
+        heading: '技術 SEO 與國際化',
+        navLabel: '技術 SEO',
         problem:
-          "标题结构不一致、结构化数据不完整和本地化问题给多语言搜索带来了技术障碍。",
+          '標題結構不一致、結構化資料不完整和本地化問題給多語言搜尋帶來了技術障礙。',
         approach: [
-          "我改进了标题语义、JSON-LD 结构化数据、本地化 URL、hreflang 标注、内部链接、robots 指令、XML 站点地图和 Google Merchant Center 商品数据源。",
-          "发布前，我用 Cypress 测试并在预发布环境验证了技术改动。",
+          '我改進了標題語義、JSON-LD 結構化資料、本地化 URL、hreflang 標註、內部連結、robots 指令、XML 網站地圖和 Google Merchant Center 商品資料來源。',
         ],
         outcome: [
-          "这些改动完善了多语言搜索所需的技术基础。",
-          "长期自然搜索流量和排名变化无法独立核实。",
+          '這些改動完善了多語言搜尋所需的技術基礎。',
+          '長期自然搜尋流量和排名變化無法獨立核實。',
         ],
+        testing: '發布前，我用 Cypress 測試並在預備環境驗證了技術改動。',
       },
-      "developer-experience": {
-        heading: "开发体验与代码质量",
+      'developer-experience': {
+        heading: '開發體驗與程式碼品質',
+        navLabel: '開發體驗',
         problem:
-          "格式不一致给拉取请求带来了无关的改动。本地验证不足也可能让构建错误进入共享分支。",
+          '格式不一致給 Pull Request 帶來了無關的改動。本地驗證不足也可能讓建置錯誤進入共用分支。',
         approach: [
-          "我引入了团队共享的 Prettier 配置、lint 规则，并借助 Husky 在推送前自动验证构建。",
-          "这套流程统一了代码格式，并在按该配置执行的本地构建失败时阻止推送。",
+          '我引入了團隊共用的 Prettier 配置、lint 規則，並借助 Husky 在推送前自動驗證建置。',
+          '這套流程統一了程式碼格式，並在按該配置執行的本地建置失敗時阻止推送。',
         ],
-        outcome: [
-          "仅涉及格式的评审改动减少了，开发者也能更早发现构建错误。",
-        ],
+        outcome: ['僅涉及格式的評審改動減少了，開發者也能更早發現建置錯誤。'],
       },
     },
   },
   media: {
     traingeVenue: {
-      alt: "场地排程界面包含日期选择器、可预约时段网格和购物车里的两个已选时段。",
+      alt: '場地排程介面包含日期選擇器、可預約時段網格和購物車裡的兩個已選時段。',
       caption:
-        "Trainge 场地预约界面，使用示例数据。用户可对比各场地的空闲时段，并在结账前选择合适的时段。",
+        'Trainge 場地預約介面，使用範例資料。使用者可對比各場地的空閒時段，並在結帳前選擇合適的時段。',
     },
     traingeCourse: {
-      label: "改进前 · 课程预约",
-      alt: "Trainge 课程排程界面，包含日期选择器和私人课程的预约控件。",
-      caption: "用户将时段加入购物车并尝试结账后，才会知道该时段无法预约。",
+      label: '舊版課程預約',
+      alt: 'Trainge 課程排程介面，包含日期選擇器和一對一課程的預約控件。',
+      caption: '使用者將時段加入購物車並嘗試結帳後，才會知道該時段無法預約。',
     },
     traingeVenueAfter: {
-      label: "改进后 · 场地预约",
-      alt: "Trainge 场地预约表格显示可预约时段和购物车中已选的两个时段。",
+      label: '新版場地預約範例',
+      alt: 'Trainge 場地預約表格顯示可預約時段和購物車中已選的兩個時段。',
       caption:
-        "场地排程示例会在用户选择时段并结账前显示可预约时间。图中使用示例数据。",
+        '場地排程範例會在使用者選擇時段並結帳前顯示可預約時間。圖中使用範例資料。',
     },
     traingeRoom: {
-      label: "场地视图",
-      alt: "Trainge 场地日历在同一时间网格中并排显示预约。",
-      caption: "使用示例预约数据的场地日历日视图。",
+      label: '場地檢視',
+      alt: 'Trainge 場地行事曆在同一時間網格中並排顯示預約。',
+      caption: '使用範例預約資料的場地行事曆日檢視。',
     },
     traingeAgenda: {
-      label: "议程视图",
-      alt: "Trainge 日历包含日期选择器，以及按天组织的课程和休假记录。",
-      caption: "议程按日期展示预约和不可用时段。",
+      label: '議程檢視',
+      alt: 'Trainge 行事曆包含日期選擇器，以及按日期整理的課程和休假記錄。',
+      caption: '議程按日期展示預約和不可用時段。',
     },
     traingeSelfTrainingSelection: {
-      label: "选择训练动作",
-      alt: "人体正面和背面示意图，背部上方高亮，并列出所选动作锻炼到的肌肉。",
-      caption: "点击目标肌群筛选动作，并查看每个动作锻炼到的肌肉。",
+      label: '選擇訓練動作',
+      alt: '人體正面和背面示意圖，背部上方標示，並列出所選動作訓練到的肌肉。',
+      caption: '點選目標肌群篩選動作，並查看每個動作訓練到的肌肉。',
     },
     traingeSelfTrainingPlan: {
-      label: "训练计划",
-      alt: "训练计划包含动作列表、重量和次数输入框，以及添加训练组的按钮。",
-      caption: "保存训练前，可以为每个动作添加训练组，记录每组的重量和次数。",
+      label: '訓練計畫',
+      alt: '訓練計畫包含動作列表、重量和次數輸入框，以及新增訓練組的按鈕。',
+      caption: '儲存訓練前，可以為每個動作新增訓練組，記錄每組的重量和次數。',
     },
     plbMarket: {
-      alt: "历史房产仪表板的表格显示各区价格、需求指标和趋势线。",
+      alt: '歷史房產儀表板的表格顯示各區價格、需求指標和趨勢線。',
       caption:
-        "Market Capitalization View 的存档截图。各列对比新加坡各区的价格、需求和趋势。",
+        'Market Capitalization View 的存檔截圖。各列對比新加坡各區的價格、需求和趨勢。',
     },
     portfolio3d: {
-      alt: "蜘蛛侠从倾斜的 3D 手机中跃出，屏幕里可见帝国大厦。",
-      caption: "在 Chromium 中截取的桌面场景，接近滚动驱动旋转的尾段。",
+      alt: '蜘蛛俠從傾斜的 3D 手機中躍出，螢幕裡可見帝國大廈。',
+      caption: '在 Chromium 中截取的桌面場景，接近捲動驅動旋轉的尾段。',
     },
     weddingHero: {
-      alt: "The Couple 部分展示标注为 John Doe 和 Jane Doe 的人物照片。",
-      caption: "婚礼邀请演示版中的新人介绍。",
+      alt: 'The Couple 部分展示標註為 John Doe 和 Jane Doe 的人物照片。',
+      caption: '婚禮邀請展示版中的新人介紹。',
     },
     weddingStory: {
-      alt: "Our Love Story 中的 The Promise 章节，配有婚戒照片。",
-      caption: "按章节讲述新人的故事。",
+      alt: 'Our Love Story 中的 The Promise 章節，配有婚戒照片。',
+      caption: '按章節講述新人的故事。',
     },
     weddingCalendar: {
-      alt: "The Celebration 部分显示婚礼日期，以及按天、小时、分钟和秒计算的倒计时。",
-      caption: "婚礼日期与倒计时。",
+      alt: 'The Celebration 部分顯示婚禮日期，以及按天、小時、分鐘和秒計算的倒數計時。',
+      caption: '婚禮日期與倒數計時。',
     },
   },
-  selectedWork: "精选作品",
-  stackLabel: "技术栈：",
+  selectedWork: '精選作品',
+  stackLabel: '技術堆疊',
   sections: {
-    problem:
-      "情境",
-    role:
-      "任务",
-    solution:
-      "行动",
-    result:
-      "结果",
-    proof:
-      "证据",
+    problem: '問題',
+    context: '背景',
+    approach: '工程做法',
+    outcome: '成果',
+    testing: '測試與驗證',
+    availability: '專案現況',
+    demo: '公開展示',
   },
   projects: {
-    "propertylimbrothers-market-view": {
-      name: "新加坡房产数据分析仪表板",
-      company: "PropertyLimBrothers · 新加坡",
-      featuredMetric: { label: "房产交易记录", value: "60 万+" },
-      tabLabel: "Market Capitalization View",
+    'propertylimbrothers-market-view': {
+      name: '新加坡房地產分析儀表板',
+      company: 'PropertyLimBrothers · 新加坡',
       description:
-        "我搭建了房地产分析看板的前端，让分析师基于 60 多万条交易记录比较新加坡各区，并分享筛选后的视图。",
+        '開發房地產分析儀表板前端，讓分析師比較新加坡各區、探索歷史市場趨勢，並分享套用篩選條件的檢視畫面。平臺資料集涵蓋超過 60 萬筆房地產交易。',
       stack:
-        "React, TypeScript, Next.js (SSR/ISR), Tailwind CSS, REST API 集成",
-      metrics: [],
-      problem:
-        "房地产分析师需要在同一个看板中比较新加坡各区的房价、需求和历史走势。",
-      role:
-        "在 PropertyLimBrothers 工作的五个月里，我负责交互图表、可分享的筛选条件和浏览器性能，也接入了现有 REST API，并协助处理部分后端工作。",
-      solution:
-        "我制作了趋势图和热力图，将筛选条件写入 Next.js 的 URL 查询参数，并使用表格虚拟化，只渲染可见的行。",
-      result:
-        "分析师可以在同一个看板中比较各区，并通过链接重新打开筛选结果。平台的数据集包含 60 多万条房地产交易记录。",
-      proof:
-        "该看板已下线。存档截图展示了原来的对比表格。",
-    },
-    trainge: {
-      name: "Trainge 的预约与排程",
-      company: "Trainge · 台湾",
-      description:
-        "我让 Trainge 的客户能在结账前查看可预约时段，也改善了网站的技术 SEO，支持在台湾用多种语言搜索服务。",
-      stack:
-        "React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress",
-    },
-    "shopee-scale-and-seo": {
-      name: "贷款后台工具与活动小游戏",
-      company: "Shopee · 印度尼西亚",
-      featuredMetric: { label: "业务范围", value: "贷款与托管" },
-      tabLabel: "贷款与托管",
-      description:
-        "我开发并维护了 Shopee 的内部贷款与托管界面，也开发了应用内的 Treasure Chest 小游戏，其报告帧率为 60 FPS。",
-      stack: "JavaScript, TypeScript, Cocos Creator, MySQL",
-      metrics: [
-        { label: "报告的贷款系统日处理量", value: "约 14,000" },
-        { label: "报告的 Treasure Chest 帧率", value: "60 FPS" },
-      ],
-      problem:
-        "Shopee 运营团队使用内部管理工具处理买家贷款、卖家贷款和快速托管。",
-      role:
-        "我先后担任初级工程师、游戏工程师和全栈工程师。在贷款项目中，我主要负责前端，也参与了部分后端工作。",
-      solution:
-        "我开发并维护了运营团队处理贷款和托管业务时使用的管理功能。",
-      result:
-        "这些工具支持了团队的日常工作。据报告，整个贷款系统每天处理约 14,000 次操作。",
-      proof:
-        "这些管理工具仅供 Shopee 内部使用。",
-      treasureChest: {
-        label: "Treasure Chest",
-        story: {
-          situation:
-            "Shopee 在应用内推出了活动小游戏 Treasure Chest。",
-          task:
-            "作为游戏工程师，我负责实现游戏，并优化渲染和资源加载。",
-          action:
-            "我使用 Cocos Creator 开发了 Treasure Chest，并优化渲染和资源加载。",
-          result:
-            "Treasure Chest 在 Shopee 应用内运行，报告帧率为 60 FPS。",
-        },
-        proof: "用户在活动期间可以从 Shopee 应用内进入游戏。",
+        'React, TypeScript, Next.js (SSR/ISR), Tailwind CSS, REST API 串接',
+      featuredMetric: {
+        label: '房產交易紀錄',
+        value: '60 萬+',
+      },
+      details: {
+        role: '全端工程師',
+        industry: '房地產與市場分析',
+        focus: '資料視覺化與前端效能',
+        dataset: '60 萬筆以上的房地產交易',
+      },
+      narrative: {
+        heading: 'Market Capitalization View',
+        problem:
+          '房地產分析師需要在同一個介面比較新加坡各區的房價、需求和歷史市場趨勢。',
+        approach: [
+          '我負責這個檢視畫面的前端開發，製作互動式趨勢圖與熱圖、串接既有的 REST API，並視需要協助後端開發。',
+          '我將篩選條件存入 Next.js 的 URL 查詢參數，讓分析師能分享並重新開啟相同的畫面。結果表格採用虛擬化，捲動時只渲染可見範圍附近的資料列。',
+        ],
+        outcome: [
+          '分析師可以在同一個介面比較各區的市場狀況，並透過連結重新開啟特定的研究畫面。交易筆數指的是平臺資料集的總量。',
+        ],
+        availability: '原有儀表板已下線。存檔截圖展示當時實作的市場比較介面。',
       },
     },
-    "wedding-rsvp": {
-      name: "婚礼邀请与 RSVP",
-      company: "个人项目",
-      tabLabel: "邀请函与出席确认",
+    trainge: {
+      name: 'Trainge 的預約與排程',
+      company: 'Trainge · 台灣',
       description:
-        "我的婚礼有约 1,000 份邀请函，网站和出席确认流程由我亲自设计并搭建。宾客通过专属链接查看上午场或晚间场的邀请，我根据回复安排到场人数。",
+        '我讓 Trainge 的客戶能在結帳前查看可預約時段，也改善了網站的技術 SEO，支持在台灣用多種語言搜尋服務。',
       stack:
-        "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
-      metrics: [],
-      problem:
-        "我们为上午场和晚间场分别邀请了不同的宾客。我需要用同一个网站为每位宾客显示对应场次的活动信息，并集中收集出席回复。",
-      role:
-        "我设计了带字母徽标的首页，并用一个主按钮引导宾客查看活动详情。我在两周内搭建并测试了网站，用 AI 辅助编写代码，亲自检查从打开邀请函到保存出席回复的完整流程。",
-      solution:
-        "我根据每位宾客所属的场次生成专属链接，并将宾客名单和出席回复存入 Cloud Firestore，方便集中管理。",
-      result:
-        "我可以在同一份列表中查看谁确认出席、谁无法到场，并据此规划婚礼人数。",
-      proof:
-        "演示版使用示例姓名。宾客名单和出席回复均为私人信息。",
+        'React, Next.js, TypeScript, i18next, Zustand, JSON-LD, Bitbucket Pipelines, Jest, Cypress',
     },
-    "portfolio-3d": {
-      name: "我是如何构建这个作品集的",
-      company: "个人项目",
-      featuredMetric: { label: "桌面端 GLB 文件", value: "2.73 MB" },
-      tabLabel: "滚动驱动的 3D 场景",
+    'shopee-scale-and-seo': {
+      name: 'Shopee 貸款作業與互動活動',
+      company: 'Shopee · 印度尼西亞',
       description:
-        "我为这个作品集制作了随滚动变化的 3D 场景。桌面端模型共 2.73 MB，移动端浏览器测试中的 GLB 请求数为零。",
+        '參與內部貸款與款項託管應用程式的開發，並為 Shopee App 製作互動活動。我從初階工程師轉任遊戲工程師，後來擔任全端工程師。',
+      stack: 'JavaScript, TypeScript, Cocos Creator, MySQL, NestJS',
+      featuredMetric: {
+        label: '業務范圍',
+        value: '貸款與托管',
+      },
+      details: {
+        role: '初階工程師 → 遊戲工程師 → 全端工程師',
+        industry: '電子商務與金融科技',
+        focus: '貸款作業與互動活動',
+        lendingVolume: '約 14,000 次',
+        gameFrameRate: '60 FPS',
+      },
+      narrative: {
+        heading: '貸款與款項託管作業',
+        navLabel: '貸款與託管',
+        context:
+          'Shopee 的營運團隊使用內部應用程式處理買家貸款、賣家貸款與款項託管。',
+        approach: [
+          '我開發並維護團隊在貸款與託管流程中使用的前端功能，也視需要參與後端開發。',
+        ],
+        outcome: [
+          '這些應用程式支援團隊的日常作業。據報，整體貸款系統每日處理約 14,000 次作業。',
+        ],
+        availability: '這些應用程式僅供 Shopee 內部團隊使用。',
+      },
+      treasureChest: {
+        heading: 'Treasure Chest 應用程式內活動小遊戲',
+        navLabel: 'Treasure Chest',
+        context: 'Treasure Chest 是 Shopee App 內的活動小遊戲。',
+        approach: [
+          '擔任遊戲工程師時，我使用 Cocos Creator 開發 Treasure Chest，並改善渲染與資源載入。',
+        ],
+        outcome: ['Shopee 在 App 內推出這項活動遊戲，據報影格率為 60 FPS。'],
+      },
+    },
+    'wedding-rsvp': {
+      name: '個人化婚禮邀請與出席回覆平臺',
+      company: '個人項目',
+      description:
+        '設計並開發婚禮邀請與出席回覆應用程式，提供賓客專屬連結、對應場次的活動資訊，以及集中管理出席回覆的功能。',
       stack:
-        "Next.js, React Three Fiber, Three.js, Framer Motion, Meshopt, KTX2",
-      metrics: [
-        { label: "建筑 GLB", value: "0.99 MB" },
-        { label: "移动端测试的 GLB 请求", value: "0" },
-      ],
-      problem:
-        "手机转动时，屏幕里的建筑需要体现空间深度和视角变化。我试过的预渲染 WebP 体积小，但视角固定。",
-      role:
-        "我确定了建筑的透视和裁切要求，并决定移动端需要加载哪些 3D 资源。",
-      solution:
-        "我借助 AI 对比 WebP 和 GLB，并排查取景、体积和裁切问题。我选用了采用 Meshopt 压缩几何和 KTX2 纹理的 3D 模型。对于访问受限的 Trainge 和 PropertyLimBrothers 项目，我选择用截图和案例介绍。",
-      result:
-        "建筑模型为 993,612 字节，三个桌面端模型共 2,727,672 字节。移动端不加载实时 3D 场景。",
-      proof:
-        "我在 Chromium 中观察到 1440 px 宽度下有三次 GLB 请求，390 px 宽度下为零。我也用双向滚动录屏检查了取景。上述大小只计算模型文件。",
+        'React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel',
+      details: {
+        role: '設計與開發',
+        projectType: '個人專案',
+        focus: '個人化邀請與出席回覆管理',
+        scale: '約 1,000 份邀請函',
+        development: '兩週',
+      },
+      narrative: {
+        heading: '個人化邀請與出席回覆管理',
+        navLabel: '邀請與出席回覆',
+        problem:
+          '不同的賓客受邀參加上午場或晚間場。我需要提供各自適用的活動資訊，並集中管理所有出席回覆。',
+        approach: [
+          '我設計了帶有字母徽標的邀請封面，以單一按鈕引導賓客查看活動詳情。專屬連結會開啟對應場次的邀請。',
+          '我使用 Cloud Firestore 集中管理賓客資料與出席回覆，並在兩週的開發與測試期間使用 AI 輔助撰寫程式碼。',
+        ],
+        outcome: [
+          '應用程式支援約 1,000 份邀請函。我用集中收集的回覆規劃出席人數。',
+        ],
+        testing: '我親自測試了完整流程，從開啟專屬邀請到儲存出席回覆。',
+        demo: '公開展示使用範例身分資料。實際的賓客資料與出席回覆皆不公開。',
+      },
+    },
+    'portfolio-3d': {
+      name: '隨捲動變化的 3D 作品集',
+      company: '個人項目',
+      description:
+        '為作品集打造隨捲動變化的 3D 場景，讓手機轉動時角色能伸出螢幕，同時減少行動裝置需要下載的檔案。',
+      stack:
+        'Next.js, React Three Fiber, Three.js, Framer Motion, Meshopt, KTX2',
+      referenceLabel: '在 TikTok 觀看視覺參考影片',
+      details: {
+        desktopAssets: '2.73 MB',
+        buildingAsset: '0.99 MB',
+        mobileRequests: '0',
+      },
+      narrative: {
+        heading: '隨捲動變化的 3D 場景',
+        context:
+          '我希望手機能隨頁面捲動而轉動，呈現場景的深度。一段影片讓我想到可以讓角色在手機轉動時伸出螢幕。',
+        approach: [
+          '我決定視覺方向，並用 AI 協助以 React Three Fiber 和 Three.js 實作場景、檢查程式碼與除錯。我反覆調整手機、角色與相機的構圖，讓角色能在轉動時伸出螢幕。',
+          '我選擇 GLB 模型，讓畫面能隨手機轉動改變透視。建築模型使用 Meshopt 幾何壓縮與 KTX2 紋理，GLB 檔案為 993,612 位元組。我把即時 3D 場景放在版面較寬敞的桌面版，讓行動版省去模型下載。',
+        ],
+        outcome: [
+          '桌面版的三個 GLB 檔案共 2,727,672 位元組。行動版訪客可以直接瀏覽作品集內容，無須下載 3D 模型。',
+        ],
+        testing:
+          'Chromium 在 1440 px 寬度下記錄了三次 GLB 請求，在 390 px 時為零。我在瀏覽器檢查捲動互動與構圖，用 Lighthouse 檢查效能和 SEO，並運用 AI 協助撰寫及執行迴歸測試。',
+      },
     },
   },
-};
+}

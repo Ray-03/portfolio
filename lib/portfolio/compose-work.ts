@@ -1,62 +1,64 @@
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
-import type { WorkContent, WorkMedia } from "@/lib/portfolio/types";
-import { composeTraingeWork } from "@/lib/portfolio/compose-trainge-work";
+import type { WorkBlock, WorkContent, WorkContribution } from "@/lib/portfolio/types";
+import { composeTraingeContributions } from "@/lib/portfolio/compose-trainge-work";
 import { getWorkArticleMedia } from "@/lib/portfolio/work-media";
 import type { WorkSlug } from "@/lib/portfolio/work-slugs";
 import { workProjects } from "@/lib/portfolio/work-projects";
 
-const sectionIds = ["problem", "role", "solution", "result", "proof"] as const;
+const portfolioVisualReferenceUrl = "https://www.tiktok.com/@taoagou/video/7452148320270699784";
 type StandardWorkSlug = Exclude<WorkSlug, "trainge">;
 
-type Story = {
-  situation: string;
-  task: string;
-  action: string;
-  result: string;
+type Narrative = ({ problem: string; context?: never } | { context: string; problem?: never }) & {
+  heading: string;
+  navLabel?: string;
+  approach: string[];
+  outcome: string[];
+  testing?: string;
+  availability?: string;
+  demo?: string;
 };
 
-function createStorySections(
-  prefix: string,
-  story: Story,
+function composeContribution(
+  id: string,
+  copy: Narrative,
   labels: Dictionary["portfolio"]["sections"],
-) {
-  return [
-    { id: `${prefix}-situation`, label: labels.problem, body: story.situation },
-    { id: `${prefix}-task`, label: labels.role, body: story.task },
-    { id: `${prefix}-action`, label: labels.solution, body: story.action },
-    { id: `${prefix}-result`, label: labels.result, body: story.result },
+): WorkContribution {
+  // Keep existing subsection fragments working as copy moves into the new headings.
+  const fragments = id === "treasure-chest"
+    ? ["situation", "task", "action", "result", "proof"].map((suffix) => `${id}-${suffix}`)
+    : ["problem", "role", "solution", "result", "proof"];
+  const [problem, role, approach, outcome, proof] = fragments;
+  const disclosure = copy.availability
+    ? { label: labels.availability, paragraphs: [copy.availability] }
+    : copy.demo ? { label: labels.demo, paragraphs: [copy.demo] } : undefined;
+  const blocks: WorkBlock[] = [
+    { id: problem, label: copy.problem ? labels.problem : labels.context, paragraphs: [copy.problem ?? copy.context] },
+    { id: approach, previousId: role, label: labels.approach, paragraphs: copy.approach },
+    { id: outcome, previousId: copy.testing || disclosure ? undefined : proof, label: labels.outcome, paragraphs: copy.outcome },
   ];
+  if (copy.testing) {
+    blocks.push({ id: disclosure ? "testing" : proof, label: labels.testing, paragraphs: [copy.testing] });
+  }
+  if (disclosure) blocks.push({ id: proof, ...disclosure });
+  return { id, heading: copy.heading, navLabel: copy.navLabel, blocks };
 }
 
-function composeStories(dict: Dictionary, slug: StandardWorkSlug) {
-  const { projects, proofLabels, sections: labels } = dict.portfolio;
-  const project = projects[slug];
-  const proofLabel = slug === "wedding-rsvp"
-    ? proofLabels[slug]
-    : labels.proof;
-  const sections = sectionIds.map((id) => ({
-    id,
-    label: id === "proof" ? proofLabel : labels[id],
-    body: project[id],
-  }));
-
+function composeStandardContributions(dict: Dictionary, slug: StandardWorkSlug): WorkContribution[] {
+  const { projects, sections: labels } = dict.portfolio;
+  const id = slug === "shopee-scale-and-seo" ? "lending-escrow" : slug;
+  const contribution = composeContribution(id, projects[slug].narrative, labels);
   if (slug === "shopee-scale-and-seo") {
-    const { tabLabel, treasureChest } = projects[slug];
-    return [
-      { id: "lending-escrow", label: tabLabel, sections },
-      {
-        id: "treasure-chest",
-        label: treasureChest.label,
-        sections: [
-          ...createStorySections("treasure-chest", treasureChest.story, labels),
-          { id: "treasure-chest-proof", label: proofLabel, body: treasureChest.proof },
-        ],
-      },
-    ];
+    return [contribution, composeContribution("treasure-chest", projects[slug].treasureChest, labels)];
   }
-
-  return [{ id: slug, label: projects[slug].tabLabel, sections }];
+  const images = getWorkArticleMedia(dict, slug);
+  if (images.length) {
+    contribution.gallery = { images, featuredFirst: slug === "wedding-rsvp" };
+  }
+  if (slug === "portfolio-3d") {
+    contribution.productLink = { href: portfolioVisualReferenceUrl, label: projects[slug].referenceLabel };
+  }
+  return [contribution];
 }
 
 export function composeWork(
@@ -64,46 +66,29 @@ export function composeWork(
   locale: Locale,
   slug: WorkSlug,
 ): WorkContent {
-  if (slug === "trainge") return composeTraingeWork(dict, locale);
-
-  const project = dict.portfolio.projects[slug];
+  const { detailLabels, projects, traingeWork } = dict.portfolio;
+  const project = projects[slug];
+  const article = slug === "trainge" ? traingeWork : projects[slug];
   const metadata = workProjects[slug];
   const productLinkCopy = metadata.productLinkKey
     ? dict.portfolio.productLinks[metadata.productLinkKey]
     : undefined;
-  const mediaBySection = new Map<string, WorkMedia[]>();
-  for (const image of getWorkArticleMedia(dict, slug)) {
-    if (!image.section) continue;
-    const images = mediaBySection.get(image.section);
-    if (images) images.push(image);
-    else mediaBySection.set(image.section, [image]);
-  }
-
   return {
     backHref: localePath(locale, "#selected-work"),
     backLabel: dict.portfolio.selectedWork,
-    name: project.name,
+    name: article.name,
     company: project.company,
     productLink: metadata.productUrl && productLinkCopy
       ? { href: metadata.productUrl, ...productLinkCopy }
       : undefined,
-    description: project.description,
+    description: article.description,
     stackLabel: dict.portfolio.stackLabel,
     stack: project.stack,
     contentsLabel: dict.portfolio.contentsLabel,
-    details: "featuredMetric" in project
-      ? [project.featuredMetric, ...project.metrics]
-      : project.metrics,
-    contributions: composeStories(dict, slug).map(({ id, label, sections }) => {
-      const images = sections.flatMap((section) => mediaBySection.get(section.id) ?? []);
-      return {
-        id,
-        heading: label,
-        blocks: sections.map(({ id, label, body }) => ({ id, label, paragraphs: [body] })),
-        gallery: images.length > 0
-          ? { images, featuredFirst: slug === "wedding-rsvp" }
-          : undefined,
-      };
-    }),
+    details: Object.entries(article.details).map(([field, value]) => ({
+      label: detailLabels[field as keyof typeof detailLabels],
+      value,
+    })),
+    contributions: slug === "trainge" ? composeTraingeContributions(dict) : composeStandardContributions(dict, slug),
   };
 }

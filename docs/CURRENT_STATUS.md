@@ -1,5 +1,13 @@
 # Current status — 2026-12-11
 
+## Refine the engineering case studies and homepage copy
+
+- Unified overview metadata and engineering subsections in `work-article.tsx`, `compose-work.ts`, and the Trainge composer. Kept the contribution index, section and subsection fragments, and gallery layouts. The Work route marks the Traditional Chinese article copy with `zh-Hant` and retains the established `/zh` locale and alternates.
+- Updated the four `portfolio.ts` and `about.ts` dictionaries. Trainge distinguishes the course and venue screenshots, PropertyLimBrothers identifies the platform dataset and table virtualization, Shopee qualifies the reported operations and FPS, and Wedding RSVP explains personalization, Firestore, and the public sample demo. Behind the Build explains the 3D design decisions and AI-assisted implementation. Engineering Expertise and certification labels are revised, and all 21 credential records are preserved in each locale.
+- Verified the active building GLB is 993,612 bytes and the three desktop files total 2,727,672 bytes. The historical 28.18 MB comparison refers to another asset. Trainge retains the disclosure that long-term search impact is unverified, and the previous Lighthouse and Merchant Center figures lack retained verification.
+- Updated the unit and smoke assertions to match the shared narrative. Targeted ESLint, the production build, 34 unit tests, 11 smoke tests, and 3 Playwright tests passed. `playwright.config.ts` explicitly enables software WebGL for the headless fallback test. Chromium verified 24 localized pages at 390, 1024, and 1440 px, and representative desktop and mobile captures in both themes. Checked sticky navigation, legacy fragments, keyboard screenshot enlargement, the Wedding gallery layout, and the credential order. Ready for visual review.
+- The local Windows run needed manual shutdown of its Playwright web server after the three browser scenarios passed. The command then exited successfully.
+
 ## Widen the homepage content column
 
 - Updated `phone-scroll.tsx` to give the profile, Selected Work, Tech Stack, and Engineering Skills 65% of the homepage grid from 1280 px, with 35% for the 3D phone.
@@ -15,6 +23,13 @@
 
 - Defined the shared 88 rem content width in `site-frame.tsx` and applied it in `home-view.tsx` and `work-article.tsx`.
 - Targeted ESLint, the production build, 34 unit tests, and 11 smoke tests passed. Chromium measured matching content edges with zero horizontal overflow at 390, 1440, 1920, and 2560 px. The desktop 3D canvas loaded and spanned the viewport at 1920 px. Ready for visual review.
+
+## Reframe the 3D portfolio case study
+
+- Rewrote the case study and Behind the Build teaser in all four locales using Richard’s account of the 3D parallax goal, the first AI prototype, the decision to use GLB on desktop, and his Lighthouse and browser checks. Added the supplied TikTok link as a visual reference using the shared contribution link.
+- Targeted ESLint and `npm run verify` passed with 34 unit tests and 11 smoke tests. Chromium verified the article copy, metadata, reference link, and horizontal fit at 390 and 1440 px in all four locales. The localized homepage teaser rendered in each locale. Chromium recorded zero GLB requests at 390 px in all four locales and three GLB requests after scrolling the English homepage at 1440 px.
+- Clarified that Richard started by finding ready-made 3D assets. Chromium verified the corrected sentence in all four locales at 390 px. Targeted ESLint and `npm test` passed.
+- Revised the role paragraph in all four locale dictionaries to lead with Richard’s idea for the character to extend past the screen, followed by the prototype revision. Chromium verified the revised paragraph in all four locales. Targeted ESLint and `npm test` passed.
 
 ## Add browser regression checks
 

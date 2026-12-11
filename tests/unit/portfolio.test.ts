@@ -85,9 +85,9 @@ for (const locale of locales) {
 
     const shopee = composeWork(dictionary, locale, "shopee-scale-and-seo");
     assert.deepEqual(shopee.contributions.map(({ id }) => id), ["lending-escrow", "treasure-chest"]);
-    assert.equal(
-      shopee.contributions[1].blocks[2].paragraphs[0],
-      dictionary.portfolio.projects["shopee-scale-and-seo"].treasureChest.story.action,
+    assert.deepEqual(
+      shopee.contributions[1].blocks.find(({ id }) => id === "treasure-chest-action")?.paragraphs,
+      dictionary.portfolio.projects["shopee-scale-and-seo"].treasureChest.approach,
     );
     assert.ok(shopee.contributions.every(({ gallery }) => !gallery));
 
