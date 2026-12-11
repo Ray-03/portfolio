@@ -15,8 +15,8 @@ import {
   type PhoneViewport,
 } from "./phone-framing";
 import { usePhoneModelLoader } from "./phone-model-loader";
-import { PHONE_LIGHT_LAYERS } from "./phone-oob";
 import { PhoneCharacter } from "./phone-oob-character";
+import { PHONE_LIGHT_LAYERS } from "./phone-screen-materials";
 
 const PHONE_URL = "/models/phone.glb?v=b28669a71576";
 

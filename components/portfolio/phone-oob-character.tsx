@@ -4,7 +4,8 @@ import { useLoader } from "@react-three/fiber";
 import { useCallback } from "react";
 import { MathUtils } from "three";
 import { usePhoneModelLoader } from "./phone-model-loader";
-import { PhoneOob, type PhoneDisplayProps, type PhoneOobFit } from "./phone-oob";
+import type { PhoneOobFit } from "./phone-display-fit";
+import { PhoneOob, type PhoneDisplayProps } from "./phone-oob";
 
 const SOURCE = "/models/spiderman-opt-low.glb?v=92c39150c2e3";
 
