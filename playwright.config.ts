@@ -11,7 +11,10 @@ export default defineConfig({
     baseURL,
     browserName: "chromium",
     viewport: { width: 1440, height: 900 },
-    launchOptions: { args: ["--use-gl=angle", "--use-angle=swiftshader"] },
+    launchOptions: {
+      // Exercise WebGL on headless runners that lack hardware acceleration.
+      args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+    },
     trace: "retain-on-failure",
   },
   webServer: {

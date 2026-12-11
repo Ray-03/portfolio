@@ -17,7 +17,7 @@ export function SiteFrame({
   return (
     <div
       lang={localized ? localeHtmlLang[locale] : undefined}
-      className={`relative flex min-h-svh flex-col [--site-gutter:1.25rem] sm:[--site-gutter:2rem] xl:[--site-gutter:3rem] 2xl:[--site-gutter:4rem]${localized ? " font-sans" : ""}`}
+      className={`relative flex min-h-svh flex-col [--site-content-width:88rem] [--site-gutter:1.25rem] sm:[--site-gutter:2rem] xl:[--site-gutter:3rem] 2xl:[--site-gutter:4rem]${localized ? " font-sans" : ""}`}
     >
       <SiteHeader locale={locale} labels={labels} />
       <div id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">

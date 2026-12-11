@@ -9,7 +9,7 @@ import type { HomeContent } from "@/lib/portfolio/types";
 
 export function HomeView({ content }: { content: HomeContent }) {
   return (
-    <div className="flex flex-col gap-16 sm:gap-20">
+    <div className="mx-auto flex w-full max-w-(--site-content-width) flex-col gap-16 sm:gap-20">
       <PhoneScroll
         selectedWork={
           <SelectedWork

@@ -26,38 +26,36 @@ export const about = {
     frontend: {
       label: "Frontend Architecture & Performance",
       detail:
-        "Build performant, interactive, and data-intensive web interfaces with a focus on rendering efficiency, maintainability, and user experience.",
+        "Component-driven architecture, complex interactive interfaces, data visualization, and virtualized rendering.",
     },
     fullstack: {
-      label: "Full-Stack Development",
+      label: "Full-Stack Product Development",
       detail:
-        "Develop end-to-end product features, connecting frontend applications with backend services, REST APIs, and complex business workflows.",
+        "End-to-end feature delivery, backend API integration, and implementation of complex business workflows.",
     },
     seo: {
       label: "Technical SEO & Internationalization",
       detail:
-        "Implement structured data, multilingual routing, canonical URLs, and technical SEO strategies to improve search discoverability.",
+        "Structured data, multilingual routing, canonical URLs, hreflang, and technical search optimization.",
     },
     systems: {
-      label: "Database & Search Systems",
-      detail:
-        "Work with relational databases, search engines, and distributed storage to support data-intensive applications.",
+      label: "Data & Search Systems",
+      detail: "Relational databases, search indexing, distributed storage, and data-intensive applications.",
     },
     cloud: {
       label: "Cloud & Application Deployment",
-      detail:
-        "Deploy applications to cloud environments and integrate managed compute, storage, and database services.",
+      detail: "Application deployment, managed compute, cloud storage, and database services.",
     },
     cicd: {
-      label: "CI/CD & Engineering Workflows",
+      label: "CI/CD & Software Quality",
       detail:
-        "Use automated build, testing, and deployment pipelines to support reliable and maintainable software delivery.",
+        "Automated testing, build validation, deployment pipelines, and standardized development workflows.",
     },
   },
   portfolioBuild: {
     label: "Behind the Build",
     description:
-      "I built a scroll-driven 3D scene with 2.73 MB of desktop model assets. A mobile browser test requested none of those models.",
+      "Explore the 3D interactions, scroll-driven animations, asset optimization, and engineering decisions behind this portfolio.",
   },
   credentials: [
     {
@@ -66,7 +64,7 @@ export const about = {
     },
   ],
   certificationLabels: {
-    title: "Certification",
+    title: "Certifications & Professional Development",
     validUntil: "Valid until",
     more: "More certifications",
     less: "Show less",
@@ -78,6 +76,13 @@ export const about = {
       url: "https://www.credly.com/badges/bbff43c5-d698-4980-901c-ec5977ae2f00/linked_in_profile",
       date: "Feb 2026",
       expires: "Feb 2029",
+      skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
+    },
+    {
+      name: "AWS re/Start Graduate",
+      issuer: "Amazon Web Services (AWS)",
+      url: "https://www.credly.com/badges/68d62ea9-3581-45cd-8b05-39446223d76f/linked_in_profile",
+      date: "Jan 2026",
       skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
     },
     {
@@ -110,13 +115,6 @@ export const about = {
       date: "Aug 2025",
       credentialId: "FBF478C84AAC",
       skills: [],
-    },
-    {
-      name: "AWS re/Start Graduate",
-      issuer: "Amazon Web Services (AWS)",
-      url: "https://www.credly.com/badges/68d62ea9-3581-45cd-8b05-39446223d76f/linked_in_profile",
-      date: "Jan 2026",
-      skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
     },
     {
       name: "Python",

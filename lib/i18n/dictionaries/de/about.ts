@@ -28,38 +28,36 @@ export const about: Dictionary["about"] = {
     frontend: {
       label: "Frontend-Architektur & Performance",
       detail:
-        "Ich entwickle performante, interaktive Weboberflächen für große Datenmengen und achte auf effizientes Rendering, Wartbarkeit und eine gute Nutzererfahrung.",
+        "Komponentenbasierte Architektur, komplexe interaktive Oberflächen, Datenvisualisierung und virtualisiertes Rendering.",
     },
     fullstack: {
-      label: "Full-Stack-Entwicklung",
+      label: "Full-Stack-Produktentwicklung",
       detail:
-        "Ich entwickle Produktfunktionen über den gesamten Stack hinweg und verbinde Frontend-Anwendungen mit Backend-Diensten und REST-APIs, um komplexe Geschäftsprozesse abzubilden.",
+        "Durchgängige Feature-Entwicklung, Backend-API-Integration und Umsetzung komplexer Geschäftsabläufe.",
     },
     seo: {
-      label: "Technische SEO & Internationalisierung",
+      label: "Technisches SEO & Internationalisierung",
       detail:
-        "Ich setze strukturierte Daten, mehrsprachiges Routing, kanonische URLs und weitere technische SEO-Maßnahmen ein, um die Auffindbarkeit in Suchmaschinen zu verbessern.",
+        "Strukturierte Daten, mehrsprachiges Routing, kanonische URLs, hreflang und technische Suchmaschinenoptimierung.",
     },
     systems: {
-      label: "Datenbank- & Suchsysteme",
-      detail:
-        "Für datenintensive Anwendungen arbeite ich mit relationalen Datenbanken, Suchmaschinen und verteilten Speichersystemen.",
+      label: "Daten- & Suchsysteme",
+      detail: "Relationale Datenbanken, Suchindizierung, verteilter Speicher und datenintensive Anwendungen.",
     },
     cloud: {
-      label: "Cloud & Anwendungsbereitstellung",
-      detail:
-        "Ich stelle Anwendungen in Cloud-Umgebungen bereit und integriere verwaltete Rechen-, Speicher- und Datenbankdienste.",
+      label: "Cloud & Anwendungsdeployment",
+      detail: "Anwendungsdeployment sowie verwaltete Rechen-, Speicher- und Datenbankdienste.",
     },
     cicd: {
-      label: "CI/CD & Entwicklungsabläufe",
+      label: "CI/CD & Softwarequalität",
       detail:
-        "Ich nutze automatisierte Build-, Test- und Deployment-Pipelines, um Software zuverlässig bereitzustellen und den Prozess wartbar zu halten.",
+        "Automatisierte Tests, Build-Validierung, Deployment-Pipelines und standardisierte Entwicklungsabläufe.",
     },
   },
   portfolioBuild: {
     label: "Einblick in die Umsetzung",
     description:
-      "Ich habe eine 3D-Szene gebaut, die sich beim Scrollen bewegt. Die Desktop-Modelle belegen zusammen 2,73 MB. Beim Test im mobilen Browser wurden keine Modelle angefordert.",
+      "Ein Einblick in die 3D-Interaktionen, scrollgesteuerten Animationen, Modelloptimierung und technischen Entscheidungen hinter diesem Portfolio.",
   },
   credentials: [
     {
@@ -68,7 +66,7 @@ export const about: Dictionary["about"] = {
     },
   ],
   certificationLabels: {
-    title: "Zertifizierung",
+    title: "Zertifizierungen & Weiterbildung",
     validUntil: "Gültig bis",
     more: "Weitere Zertifizierungen",
     less: "Weniger anzeigen",
@@ -98,6 +96,13 @@ export const about: Dictionary["about"] = {
       skills: ["Vibe Coding", "User Interface Design"],
     },
     {
+      name: "Web Development Fundamentals",
+      issuer: "IBM",
+      url: "https://www.credly.com/badges/7de043f1-5036-402c-beef-a9e6d727fd43/linked_in_profile",
+      date: "Aug 2025",
+      skills: ["Cascading Style Sheets (CSS)", "JavaScript"],
+    },
+    {
       name: "Python",
       issuer: "Kaggle",
       url: "https://www.kaggle.com/learn/certification/ray0003/python",
@@ -110,13 +115,6 @@ export const about: Dictionary["about"] = {
       url: "https://www.kaggle.com/learn/certification/ray0003/intro-to-programming",
       date: "Sep 2025",
       skills: ["Python (Programming Language)", "NumPy"],
-    },
-    {
-      name: "Web Development Fundamentals",
-      issuer: "IBM",
-      url: "https://www.credly.com/badges/7de043f1-5036-402c-beef-a9e6d727fd43/linked_in_profile",
-      date: "Aug 2025",
-      skills: ["Cascading Style Sheets (CSS)", "JavaScript"],
     },
     {
       name: "Software Engineer Intern Certificate",

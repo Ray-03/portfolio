@@ -126,11 +126,18 @@ const weddingArticleImages = [
   "/work-media/wedding-rsvp/overview/wedding-calendar.webp",
 ];
 const weddingInvitationScale = {
-  en: "about 1,000 invitations",
-  id: "sekitar 1.000 undangan",
-  de: "rund 1.000 Einladungen",
-  zh: "约 1,000 份邀请函",
+  en: "Approximately 1,000 invitations",
+  id: "Sekitar 1.000 undangan",
+  de: "Rund 1.000 Einladungen",
+  zh: "約 1,000 份邀請函",
 };
+
+function getSubheadings(html) {
+  return Array.from(
+    html.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g),
+    ([, label]) => label.replaceAll("&amp;", "&"),
+  );
+}
 
 function checkWorkTemplate(html, ids, path) {
   assert.doesNotMatch(html, /role="tab(list|panel)?"/, path);
@@ -148,12 +155,20 @@ function checkWorkTemplate(html, ids, path) {
   return sections;
 }
 
-for (const [locale, htmlLang, starLabels, contributionLabels] of [
-  ["en", "en", ["Situation", "Task", "Action", "Result"], ["The Problem", "Engineering Approach", "Outcome"]],
-  ["id", "id", ["Situasi", "Tugas", "Tindakan", "Hasil"], ["Masalah", "Pendekatan Teknis", "Hasil"]],
-  ["de", "de", ["Situation", "Aufgabe", "Maßnahmen", "Ergebnis"], ["Ausgangslage", "Technischer Ansatz", "Ergebnis"]],
-  ["zh", "zh-CN", ["情境", "任务", "行动", "结果"], ["问题", "工程方案", "成果"]],
+for (const [locale, htmlLang, labels] of [
+  ["en", "en", ["The Problem", "The Context", "Engineering Approach", "Outcome", "Testing & Validation", "Project Availability", "Public Demo"]],
+  ["id", "id", ["Masalah", "Konteks", "Pendekatan Teknis", "Hasil", "Pengujian & Validasi", "Ketersediaan Proyek", "Demo Publik"]],
+  ["de", "de", ["Ausgangslage", "Kontext", "Technischer Ansatz", "Ergebnis", "Tests & Validierung", "Projektverfügbarkeit", "Öffentliche Demo"]],
+  ["zh", "zh-CN", ["問題", "背景", "工程做法", "成果", "測試與驗證", "專案現況", "公開展示"]],
 ]) {
+  const [problem, context, approach, outcome, testing, availability, demo] = labels;
+  const contributionLabels = {
+    "propertylimbrothers-market-view": [problem, approach, outcome, availability],
+    "lending-escrow": [context, approach, outcome, availability],
+    "treasure-chest": [context, approach, outcome],
+    "wedding-rsvp": [problem, approach, outcome, testing, demo],
+    "portfolio-3d": [context, approach, outcome, testing],
+  };
   test(`renders the ${locale} homepage and localized Work articles`, async () => {
     const home = await request(`/${locale}`);
     assert.equal(home.status, 200);
@@ -171,9 +186,9 @@ for (const [locale, htmlLang, starLabels, contributionLabels] of [
     assert.ok(!traingeHtml.includes(String.raw`\"techStackGroups\":`), "Home copy is not serialized on Work");
     const sections = checkWorkTemplate(traingeHtml, contributionIds, traingePath);
     for (const [, id, section] of sections) {
-      const headings = Array.from(section.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g), ([, label]) => label);
-      assert.deepEqual(headings.slice(0, 3), contributionLabels, id);
-      assert.equal(headings.length, id === "venue-booking" ? 4 : 3, id);
+      const headings = [problem, approach, outcome];
+      if (id === "venue-booking" || id === "technical-seo") headings.push(testing);
+      assert.deepEqual(getSubheadings(section), headings, id);
     }
     for (const href of ["https://trainge.com/tw/home", "https://trainge.com/en/calendar", "https://trainge.com/en/self-training"]) {
       assert.ok(traingeHtml.includes(`href="${href}"`), href);
@@ -186,6 +201,7 @@ for (const [locale, htmlLang, starLabels, contributionLabels] of [
       assert.equal(response.status, 200, path);
       const html = await response.text();
       checkLocalizedMetadata(html, locale, `/work/${slug}`);
+      if (locale === "zh") assert.match(html, /<article data-work-article[^>]*lang="zh-Hant"/);
       const contributions = checkWorkTemplate(html, stories, path);
       if (slug === "wedding-rsvp") {
         const header = html.match(/<article data-work-article[^>]*><header[^>]*>(.*?)<\/header>/s)?.[1];
@@ -203,8 +219,13 @@ for (const [locale, htmlLang, starLabels, contributionLabels] of [
         path,
       );
       for (const [, story, storyHtml] of contributions) {
-        const headings = Array.from(storyHtml.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g), ([, label]) => label);
-        assert.deepEqual(headings.slice(0, 4), starLabels, `${path}#${story}`);
+        assert.deepEqual(getSubheadings(storyHtml), contributionLabels[story], `${path}#${story}`);
+        const previousFragments = story === "treasure-chest"
+          ? ["treasure-chest-task", "treasure-chest-proof"]
+          : ["role", "proof"];
+        for (const fragment of previousFragments) {
+          assert.ok(storyHtml.includes(`id="${fragment}"`), `${path}#${fragment}`);
+        }
       }
     }
   });

@@ -18,7 +18,7 @@ export const about: Dictionary["about"] = {
     gameDevelopment: "游戏开发",
     ai: "AI 与 Copilot",
   },
-  expertiseLabel: "工程专长",
+  expertiseLabel: "工程專長",
   educationLabel: "教育",
   education: "计算机科学学士 · Binus University",
   educationGpa: "3.71/4.00",
@@ -26,37 +26,34 @@ export const about: Dictionary["about"] = {
     "Mentor, FYP English Tutor, BNEC English Tutor, HIMTI Activist",
   expertise: {
     frontend: {
-      label: "前端架构与性能",
-      detail:
-        "构建高性能、可交互的 Web 界面，支持大量数据的处理和展示，同时注重渲染效率、可维护性和用户体验。",
+      label: "前端架構與效能",
+      detail: "元件化架構、複雜的互動介面、資料視覺化與虛擬化渲染。",
     },
     fullstack: {
-      label: "全栈开发",
-      detail:
-        "端到端开发产品功能，将前端应用与后端服务及 REST API 集成，支持复杂的业务流程。",
+      label: "全端產品開發",
+      detail: "端到端的功能開發、後端 API 串接與複雜業務流程的實作。",
     },
     seo: {
-      label: "技术 SEO 与国际化",
-      detail:
-        "通过结构化数据、多语言路由、规范网址和技术 SEO 策略，让网站更容易被搜索引擎发现。",
+      label: "技術 SEO 與國際化",
+      detail: "結構化資料、多語言路由、標準網址、hreflang 與技術搜尋最佳化。",
     },
     systems: {
-      label: "数据库与搜索系统",
-      detail: "使用关系型数据库、搜索引擎和分布式存储，为数据密集型应用提供支持。",
+      label: "資料與搜尋系統",
+      detail: "關聯式資料庫、搜尋索引、分散式儲存與資料密集型應用程式。",
     },
     cloud: {
-      label: "云服务与应用部署",
-      detail: "将应用部署到云端，并集成托管的计算、存储和数据库服务。",
+      label: "雲端與應用程式部署",
+      detail: "應用程式部署、代管運算、雲端儲存與資料庫服務。",
     },
     cicd: {
-      label: "CI/CD 与工程流程",
-      detail: "通过自动化构建、测试和部署流水线，提高软件交付的可靠性与可维护性。",
+      label: "CI/CD 與軟體品質",
+      detail: "自動化測試、建置驗證、部署管線與標準化開發流程。",
     },
   },
   portfolioBuild: {
-    label: "作品集开发幕后",
+    label: "作品集開發幕後",
     description:
-      "我制作了随滚动变化的 3D 场景。桌面端模型合计 2.73 MB，移动端浏览器测试中没有请求这些模型。",
+      "探索這個作品集背後的 3D 互動、捲動動畫、資源最佳化與工程取捨。",
   },
   credentials: [
     {
@@ -65,10 +62,10 @@ export const about: Dictionary["about"] = {
     },
   ],
   certificationLabels: {
-    title: "认证",
-    validUntil: "有效期至",
-    more: "更多认证",
-    less: "收起",
+    title: "專業認證與進修",
+    validUntil: "有效期限",
+    more: "顯示更多",
+    less: "收合",
   },
   certifications: [
     {
@@ -95,6 +92,13 @@ export const about: Dictionary["about"] = {
       skills: ["Vibe Coding", "User Interface Design"],
     },
     {
+      name: "Web Development Fundamentals",
+      issuer: "IBM",
+      url: "https://www.credly.com/badges/7de043f1-5036-402c-beef-a9e6d727fd43/linked_in_profile",
+      date: "Aug 2025",
+      skills: ["Cascading Style Sheets (CSS)", "JavaScript"],
+    },
+    {
       name: "Python",
       issuer: "Kaggle",
       url: "https://www.kaggle.com/learn/certification/ray0003/python",
@@ -107,13 +111,6 @@ export const about: Dictionary["about"] = {
       url: "https://www.kaggle.com/learn/certification/ray0003/intro-to-programming",
       date: "Sep 2025",
       skills: ["Python (Programming Language)", "NumPy"],
-    },
-    {
-      name: "Web Development Fundamentals",
-      issuer: "IBM",
-      url: "https://www.credly.com/badges/7de043f1-5036-402c-beef-a9e6d727fd43/linked_in_profile",
-      date: "Aug 2025",
-      skills: ["Cascading Style Sheets (CSS)", "JavaScript"],
     },
     {
       name: "Software Engineer Intern Certificate",

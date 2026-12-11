@@ -32,11 +32,18 @@ export type ScreenshotLabels = {
   closeScreenshotLabel: string;
 };
 
-type WorkContribution = {
+export type WorkBlock = {
+  id?: string;
+  previousId?: string;
+  label: string;
+  paragraphs: string[];
+};
+
+export type WorkContribution = {
   id: string;
   heading: string;
   navLabel?: string;
-  blocks: { id?: string; label: string; paragraphs: string[] }[];
+  blocks: WorkBlock[];
   productLink?: { href: string; label: string };
   gallery?: {
     images: WorkMedia[];

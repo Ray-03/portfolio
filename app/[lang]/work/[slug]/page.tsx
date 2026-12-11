@@ -97,7 +97,7 @@ export default async function WorkPage({
           description: work.description,
         })}
       />
-      <WorkArticle content={work} screenshotLabels={screenshotLabels} />
+      <WorkArticle content={work} lang={lang === "zh" ? "zh-Hant" : undefined} screenshotLabels={screenshotLabels} />
     </SiteShell>
   );
 }
