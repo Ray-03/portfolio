@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { DocumentLanguage } from "@/components/i18n/document-language";
-import { LocaleFontScope } from "@/components/i18n/locale-font-scope";
 import { SiteFrame } from "@/components/portfolio/site-frame";
 import {
   hasLocale,
@@ -86,9 +85,7 @@ export default async function LangLayout({
       >
         {dict.a11y.skipToContent}
       </a>
-      <LocaleFontScope locale={lang}>
-        <SiteFrame locale={lang} labels={dict.a11y} localized>{children}</SiteFrame>
-      </LocaleFontScope>
+      <SiteFrame locale={lang} labels={dict.a11y} localized>{children}</SiteFrame>
     </DocumentLanguage>
   );
 }
