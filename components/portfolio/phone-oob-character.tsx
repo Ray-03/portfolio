@@ -1,13 +1,23 @@
 "use client";
 
-import { useLoader } from "@react-three/fiber";
-import { useCallback } from "react";
-import { MathUtils } from "three";
+import { useEffect, useState } from "react";
+import { MathUtils, type Group } from "three";
+import type { GLTFLoader } from "three-stdlib";
 import { usePhoneModelLoader } from "./phone-model-loader";
 import type { PhoneOobFit } from "./phone-display-fit";
 import { PhoneOob, type PhoneDisplayProps } from "./phone-oob";
+import type { PhoneSceneBackdrop } from "./phone-screen-pass";
 
 const SOURCE = "/models/spiderman-opt-low.glb?v=92c39150c2e3";
+let characterRequest: Promise<Group> | undefined;
+
+function loadCharacter(loader: GLTFLoader) {
+  characterRequest ??= loader.loadAsync(SOURCE).then(({ scene }) => scene).catch((error: unknown) => {
+    characterRequest = undefined;
+    throw error;
+  });
+  return characterRequest;
+}
 
 const fit: PhoneOobFit = {
   // The pose is baked into the meshes. The waist position is in GLB scene space.
@@ -21,19 +31,36 @@ const fit: PhoneOobFit = {
   emergedOffsetToScreenWidth: 0.25,
 };
 
-export function PhoneCharacter(props: PhoneDisplayProps) {
+export default function PhoneCharacter(props: PhoneDisplayProps) {
   const loader = usePhoneModelLoader();
-  const { scene } = useLoader(loader, SOURCE);
-  const loadBackdrop = useCallback(
-    () => import("./phone-empire-backdrop").then(({ loadEmpireBackdrop }) => loadEmpireBackdrop(loader)),
-    [loader],
-  );
+  const [subject, setSubject] = useState<Group>();
+  const [fitBackdrop, setFitBackdrop] = useState<PhoneSceneBackdrop>();
+
+  useEffect(() => {
+    let active = true;
+    void loadCharacter(loader).then((scene) => {
+      if (active) setSubject(scene);
+    }, () => {
+      // The phone model remains visible if the character fails to load.
+    });
+    void import("./phone-empire-backdrop").then(({ loadEmpireBackdrop }) => loadEmpireBackdrop(loader)).then((fitModel) => {
+      if (active) setFitBackdrop(() => fitModel);
+    }, () => {
+      // The screen pass uses its sky gradient if the building fails to load.
+    });
+    return () => {
+      active = false;
+    };
+  }, [loader]);
+
+  if (!subject) return null;
+
   return (
     <PhoneOob
       {...props}
-      subject={scene}
+      subject={subject}
       fit={fit}
-      loadSceneBackdrop={loadBackdrop}
+      fitBackdrop={fitBackdrop}
       baseColorGain={1.85}
     />
   );

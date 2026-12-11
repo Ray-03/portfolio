@@ -1,6 +1,6 @@
 "use client";
 
-import { type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { type RefObject, useLayoutEffect, useMemo, useRef } from "react";
 import { type Group, type Mesh, type Object3D } from "three";
 import { fitPhoneDisplay, type PhoneOobFit } from "./phone-display-fit";
 import type { PhoneSubjectFrame } from "./phone-framing";
@@ -21,16 +21,15 @@ export function PhoneOob({
   subjectFrameRef,
   subject,
   fit,
-  loadSceneBackdrop,
+  fitBackdrop,
   baseColorGain = 1,
 }: PhoneDisplayProps & {
   subject: Object3D;
   fit: PhoneOobFit;
-  loadSceneBackdrop?: () => Promise<PhoneSceneBackdrop>;
+  fitBackdrop?: PhoneSceneBackdrop;
   baseColorGain?: number;
 }) {
   const roomRef = useRef<Group>(null);
-  const [fitBackdrop, setFitBackdrop] = useState<PhoneSceneBackdrop | null>(null);
   const exteriorMeshes = useRef<Mesh[]>([]);
   const display = useMemo(() => fitPhoneDisplay(phone, screen, subject, fit), [fit, phone, screen, subject]);
   const { model, screenBounds, subjectBounds, worldPlane } = display;
@@ -46,21 +45,6 @@ export function PhoneOob({
       subjectFrameRef.current = [];
     };
   }, [backdrop, subjectBounds, subjectFrameRef, worldPlane]);
-
-  useEffect(() => {
-    if (!loadSceneBackdrop) return;
-
-    let active = true;
-    void loadSceneBackdrop().then((fitModel) => {
-      if (active) setFitBackdrop(() => fitModel);
-    }, () => {
-      // A missing or unreadable backdrop leaves the sky gradient visible.
-    });
-
-    return () => {
-      active = false;
-    };
-  }, [loadSceneBackdrop]);
 
   usePhoneScreenPass({ backdrop, display, emergence, exteriorMeshes, roomRef, screen });
 
