@@ -1,4 +1,42 @@
-# Current status — 2026-12-10
+# Current status — 2026-12-11
+
+## Left-align text-only Work Detail sections
+
+- Aligned text-only sections with the left edge of the shared Work Detail content column, including Trainge’s Connected Health Data & Visualization section. Kept the existing prose width and recorded the alignment rule in `AGENTS.md`.
+- Targeted ESLint, the production build with cached fonts, and all nine smoke tests passed. Chrome verified the left edge on all five project pages at 390 and 1440 px. The change is ready for review.
+
+## Use the Trainge template for every Work Detail
+
+- All five case studies render through the same `WorkArticle` and localized content model. The shared template uses the Trainge introduction, metadata sidebar, sticky contribution index, continuous sections, and screenshot dialog. The four other case studies retain their STAR copy, metrics, links, section anchors, and screenshots. Shopee exposes both stories as direct chapter links.
+- Added a persistent Work Detail rule to `AGENTS.md` and an always-applied Cursor rule that points to it. Removed the standalone Trainge renderer and the former tab component.
+- Targeted ESLint, TypeScript, `git diff --check`, and all nine smoke tests passed. The Work assertions now check the shared contribution index and continuous sections across 20 localized detail routes. Production checks used Webpack and cached Google Fonts.
+- Headless Chrome checked the 20 detail routes at 390 and 1440 px, the index at 1279 and 1280 px, direct chapter links for Shopee and Trainge, and keyboard opening and focus restoration in the Wedding RSVP screenshot dialog. The template is ready for user review.
+
+## Refactor shared portfolio code and remove unused files
+
+- Used the working tree with the continuous Trainge article as the baseline. Shared the site frame and article links, consolidated localized URL and alternate generation, and moved footer and interests rendering to the server. Split the dictionaries by domain and verified that all four preserve the same values and ordering.
+- Passed only the labels required by interactive components. Grouped certifications and indexed article images on the server. The uncompressed React Server Components payload fell from 86,008 to 64,859 bytes on `/en` (24.6%) and from 70,994 to 46,478 bytes on `/en/work/trainge` (34.5%).
+- Split the homepage skills section, technology catalog, and phone display fit, materials, and render pass into focused modules. Removed the dictionary provider and the unused `public/tech-stack/zustand.svg` and `public/work-media/wedding-rsvp/gallery/wedding-hero.webp` assets. The current Wedding RSVP cover still returns HTTP 200, and the retired asset URLs return HTTP 404.
+- ESLint, TypeScript, `git diff --check`, and all nine smoke tests passed. TypeScript excludes ignored copies under `build/`. Production verification used Webpack and cached Google Fonts because the sandbox could not reach the font service. The smoke tests cover four homepages, 20 localized articles, canonical links, sitemap alternates, locale redirects, and 404 responses.
+- Headless Chrome matched baseline layout measurements in 14 route and viewport combinations, including 1279 and 1280 px. It verified 70 active asset URLs, loaded thumbnails, locale switching with a query and anchor, theme switching, certification expansion, Shopee tabs, and screenshot dialog keyboard focus. All five desktop phone frames matched the baseline, and reverse scroll, reload, Reduced Motion, a blocked-model fallback, and all seven development preview angles passed. Mobile requested zero GLB or Basis assets.
+- Physical-device performance and deployment remain unverified. The refactor is ready for user review.
+
+## Present Trainge as a continuous engineering case study
+
+- Centered the Trainge article within the shared site gutters. The former left-aligned article cap and text-only tab panels left the right side unused. The new article uses a desktop contribution index, wide galleries for screenshot sections, and centered prose for text-only sections.
+- Replaced Trainge's six tabs and STAR subsections with linked contributions and editorial copy in all four locales. Preserved the existing direct contribution anchors, links, screenshot files, captions, disclosure, and image dialog. The `zh-CN` route continues to use Simplified Chinese.
+- Updated the localized Work route, Trainge article and navigation, the shared Work composition where its Trainge branch was removed, the four dictionaries, and the smoke suite. The copy describes build failures reaching a shared branch as a risk because the documented evidence confirms the local safeguard without recording an incident. Organic traffic and ranking impact remain unverified.
+- Targeted ESLint, the production TypeScript check, and all six smoke tests passed. Build verification used an isolated copy with the cached site fonts.
+- Chrome passed 28 viewport, locale, and theme checks at 375, 768, 1024, 1440, and 1920 px. Verified article centering, image layout and lazy loading, text contrast, direct links, active-section highlighting, keyboard focus, the sticky sidebar boundary, and the screenshot dialog. Reviewed desktop and mobile captures. Implementation is ready for user review.
+- The public Trainge homepage was reachable. The Calendar and Self-Training URLs and new-tab targets were verified on the portfolio, and their external pages were unavailable to the browsing tool.
+
+## Apply Trainge's Work template and rewrite the case studies in STAR
+
+- All five Work pages use the shared Trainge article and tab layout. Trainge has six tabs, Shopee has two for Lending & Escrow and Treasure Chest, and each other project has one. Desktop galleries use the current tab's screenshots. Mobile screenshots follow the related text and open in the shared dialog.
+- Rewrote the four locale dictionaries and the homepage summaries. Kept reported metrics tied to their respective systems and included the evidence available for each project.
+- Updated Work article composition, media registration, the four locale dictionaries, and the smoke suite. The suite now checks all 20 localized detail routes, their tab counts, and the four STAR headings in each panel. Targeted ESLint and `git diff --check` passed.
+- The production build, TypeScript check, and all six smoke tests passed in an isolated copy using the cached site fonts. The direct build could not download Google Fonts in this environment.
+- Chrome checked the four homepages and 20 detail routes at 320 and 1440 px, plus the Trainge and Wedding RSVP gallery switch at 1279 and 1280 px. It verified tab keyboard navigation, screenshot dialogs, and project link destinations. A long German heading found during the mobile check now wraps. Implementation is ready for user review.
 
 ## Document formatting and validation for AI agents
 
