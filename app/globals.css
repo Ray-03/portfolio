@@ -229,6 +229,10 @@ body:has([data-work-article]) .animus-texture {
   html {
     scroll-behavior: auto;
   }
+
+  .animus-grain {
+    animation: none;
+  }
 }
 
 .work-preview-web {

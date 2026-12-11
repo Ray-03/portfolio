@@ -20,6 +20,12 @@ For work on the scroll-driven smartphone experience, read `docs/PROJECT_CONTEXT.
 - For visual changes, test actual browser rendering when available. Compilation is not visual acceptance. Report any unverified checks.
 - Update `docs/CURRENT_STATUS.md` after each approved implementation task with evidence, changed files, checks, remaining blockers and next task. Do not mark a stage user-approved without explicit approval.
 
+## Animus backdrop
+
+- Keep Animus visible and responsive to mouse movement on the homepage and Work Detail. Nearby particles connect to the cursor even while it moves over page content. Preserve window-level pointer detection and the `grab` interaction during lazy-loading or performance changes.
+- With `prefers-reduced-motion: reduce`, keep ambient particle positions static and preserve the cursor links. Ensure render throttling keeps those links responsive.
+- After changing Animus, verify in a real browser that lines follow the cursor over page content on the homepage and Work Detail, with and without Reduced Motion.
+
 ## Work Detail
 
 - Align text-only contributions with the left edge of the article content column. Use the same alignment for headings and prose across all projects.
