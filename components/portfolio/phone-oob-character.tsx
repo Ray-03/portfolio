@@ -2,22 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { MathUtils, type Group } from "three";
-import type { GLTFLoader } from "three-stdlib";
+import { loadCharacter } from "./phone-character-loader";
 import { usePhoneModelLoader } from "./phone-model-loader";
 import type { PhoneOobFit } from "./phone-display-fit";
 import { PhoneOob, type PhoneDisplayProps } from "./phone-oob";
 import type { PhoneSceneBackdrop } from "./phone-screen-pass";
-
-const SOURCE = "/models/spiderman-opt-low.glb?v=92c39150c2e3";
-let characterRequest: Promise<Group> | undefined;
-
-function loadCharacter(loader: GLTFLoader) {
-  characterRequest ??= loader.loadAsync(SOURCE).then(({ scene }) => scene).catch((error: unknown) => {
-    characterRequest = undefined;
-    throw error;
-  });
-  return characterRequest;
-}
 
 const fit: PhoneOobFit = {
   // The pose is baked into the meshes. The waist position is in GLB scene space.
