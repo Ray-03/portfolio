@@ -26,8 +26,8 @@ export function WorkArticle({
 }) {
   const { details, contributions, productLink } = content;
   return (
-    <article data-work-article className="mx-auto w-full max-w-[88rem]">
-      <header className="grid gap-7 border-b border-border pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,21rem)] lg:gap-12 lg:pb-12">
+    <article data-work-article className="mx-auto w-full max-w-(--site-content-width)">
+      <header className="grid gap-7 border-b border-border pb-8 lg:grid-cols-2 lg:gap-12 lg:pb-12">
         <div className="min-w-0">
           <WorkBackLink
             href={content.backHref}
@@ -50,7 +50,7 @@ export function WorkArticle({
         </div>
         <dl className="grid min-w-0 content-start gap-3 border-t border-border pt-5 text-sm leading-relaxed lg:mt-8 lg:self-start lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
           {details.map(({ label, value }) => (
-            <div key={label} className="grid grid-cols-[minmax(5rem,0.45fr)_minmax(0,1fr)] gap-3">
+            <div key={label} className="grid grid-cols-[minmax(5rem,0.45fr)_minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
               <dt className="font-semibold wrap-anywhere text-foreground">{label}</dt>
               <dd className="wrap-anywhere text-muted-foreground">{value}</dd>
             </div>

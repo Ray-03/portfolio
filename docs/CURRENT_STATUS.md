@@ -1,5 +1,21 @@
 # Current status — 2026-12-11
 
+## Widen the homepage content column
+
+- Updated `phone-scroll.tsx` to give the profile, Selected Work, Tech Stack, and Engineering Skills 65% of the homepage grid from 1280 px, with 35% for the 3D phone.
+- Chromium verified the layout at 390, 1024, 1440, and 1920 px with no horizontal overflow. The 3D scene loaded at 1920 px and its canvas spanned the viewport. Targeted ESLint, the production build, 34 unit tests, and 11 smoke tests passed. Ready for visual review.
+
+## Widen the Work Detail metadata column
+
+- Widened the right-hand metadata column and its label column in the shared `work-article.tsx` header. Chromium verified all 20 localized detail pages at 390, 1024, and 1440 px without horizontal overflow. At 1440 px, the Shopee sidebar measured 518 px and its lending operations label wrapped to two lines. Targeted ESLint and `npm test` passed. Ready for visual review.
+- Shifted the sidebar a further 22 px left at 1440 px. Chromium measured a 540 px sidebar across the five English Work Detail pages and verified the stacked Shopee header at 390 px. Targeted ESLint and `npm test` passed.
+- Split the desktop header into equal columns. Chromium measured two 648 px columns with a 48 px gap across all five English Work Detail pages at 1440 px and verified the stacked Shopee header at 390 px. Targeted ESLint and `npm test` passed.
+
+## Match homepage and Work Detail content widths
+
+- Defined the shared 88 rem content width in `site-frame.tsx` and applied it in `home-view.tsx` and `work-article.tsx`.
+- Targeted ESLint, the production build, 34 unit tests, and 11 smoke tests passed. Chromium measured matching content edges with zero horizontal overflow at 390, 1440, 1920, and 2560 px. The desktop 3D canvas loaded and spanned the viewport at 1920 px. Ready for visual review.
+
 ## Add browser regression checks
 
 - Added three Playwright tests against the production build. They verify that switching languages preserves the project URL query and contribution anchor, that opening and dismissing the Wedding Calendar screenshot by keyboard restores focus, and that Selected Work remains usable when the 3D phone model fails.

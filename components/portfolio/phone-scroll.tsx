@@ -116,7 +116,7 @@ export function PhoneScroll({
         [--phone-top:max(2rem,calc((100dvh-var(--phone-height))/2))]"
     >
       <div className="relative">
-        <div className="grid items-start gap-y-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-x-8 lg:gap-x-16">
+        <div className="grid items-start gap-y-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-x-8 lg:gap-x-16 xl:grid-cols-[minmax(0,13fr)_minmax(0,7fr)]">
           <div ref={introRef} className="min-w-0">
             <div
               ref={parallaxRef}
