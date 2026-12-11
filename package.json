@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test:unit": "node tests/run-unit.mjs",
     "test:smoke": "npm run build && node --test tests/portfolio-smoke.test.mjs",
+    "test:e2e": "npm run build && playwright test",
     "test": "npm run test:unit && npm run test:smoke",
     "verify": "npm run lint && npm test",
     "prepare": "node .husky/install.mjs"
@@ -32,6 +33,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4",
     "@types/negotiator": "^0.6.5",
     "@types/node": "^20",
