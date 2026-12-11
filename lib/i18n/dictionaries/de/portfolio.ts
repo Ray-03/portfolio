@@ -166,50 +166,8 @@ export const portfolio: Dictionary["portfolio"] = {
         "Desktop-Ansicht in Chromium gegen Ende der scrollgesteuerten Drehung.",
     },
     weddingHero: {
-      alt: "Hochzeitseinladung mit rosa Blumenstrauß und Eheringen, beschriftet mit 'She said yes.'",
-      caption:
-        "Love Story — Das Kapitel The Promise der digitalen Hochzeitseinladung.",
-    },
-    weddingCouple: {
-      alt: "Der Bereich The Couple zeigt Bräutigam John Doe und Braut Jane Doe mit ihren Einzelporträts.",
-      caption:
-        "Das Paar wird mit Fotos und Familienvorstellungen vorgestellt.",
-    },
-    weddingGallery1: {
-      alt: "Hochzeitsfoto: Ein Brautstrauß, gehalten von zwei Händen.",
-      caption: "Hochzeitsgalerie — Detail des Brautstraußes.",
-    },
-    weddingGallery2: {
-      alt: "Hochzeitsfoto: Das Paar umarmt sich auf einem Kieselstrand.",
-      caption: "Hochzeitsgalerie — Paar am Meer.",
-    },
-    weddingGallery3: {
-      alt: "Hochzeitsfoto: Nahaufnahme des Händchenhaltens des Paares.",
-      caption: "Hochzeitsgalerie — Händchenhalten.",
-    },
-    weddingGallery4: {
-      alt: "Hochzeitsfoto: Das Paar läuft unter Konfetti mit Brautjungfern.",
-      caption: "Hochzeitsgalerie — Konfettifeier.",
-    },
-    weddingGallery5: {
-      alt: "Hochzeitsfoto: Ein uniformierter Beamter begleitet die Braut.",
-      caption: "Hochzeitsgalerie — Hochzeitszug.",
-    },
-    weddingGallery6: {
-      alt: "Hochzeitsfoto: Das Paar unter einem Schleier mit Gebäude im Hintergrund.",
-      caption: "Hochzeitsgalerie — Schleierporträt.",
-    },
-    weddingCountdown: {
-      alt: "Countdown-Timer zeigt Tage, Stunden, Minuten und Sekunden bis zur Hochzeit.",
-      caption: "The Celebration — Countdown zum großen Tag.",
-    },
-    weddingLocation: {
-      alt: "Event-Ort-Bildschirm mit Livestream und Empfangsdetails von Ayana Bali.",
-      caption: "Event-Ort — Livestream und Zeremonieort.",
-    },
-    weddingGuestbook: {
-      alt: "Digitales Gästebuch mit Name, Nachricht und RSVP-Teilnahmeoptionen.",
-      caption: "Gästebuch — RSVP-Bestätigung und Nachrichtenformular.",
+      alt: "Startseite der Einladung mit blauem Monogramm und der Schaltfläche Open Invitation.",
+      caption: "Startseite der Demo-Einladung.",
     },
   },
   selectedWork: "Ausgewählte Projekte",
@@ -301,20 +259,20 @@ export const portfolio: Dictionary["portfolio"] = {
       company: "Persönliches Projekt",
       tabLabel: "Einladung & Rückmeldung",
       description:
-        "Ich baute meine digitale Hochzeitseinladung in zwei Wochen. Persönliche Links führten zur passenden Veranstaltung, und eine gemeinsame Rückmeldeliste half mir, die Gästezahl zu planen.",
+        "Für meine Hochzeit mit rund 1.000 Einladungen gestaltete und entwickelte ich die Website samt Rückmeldeprozess selbst. Persönliche Links führten die Gäste zur Feier am Vormittag oder am Abend. Mit ihren Rückmeldungen plante ich die Gästezahl.",
       stack:
         "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
       metrics: [],
       problem:
-        "Wir luden unterschiedliche Gästegruppen zur Feier am Vormittag und am Abend ein. Ich fand keinen passenden Anbieter, und solche Anpassungen waren meist mit Aufpreisen verbunden.",
+        "Wir luden unterschiedliche Gästegruppen zur Feier am Vormittag und am Abend ein. Ich brauchte eine Website, die jedem Gast die passenden Veranstaltungsdetails zeigte und alle Rückmeldungen an einem Ort sammelte.",
       role:
-        "Der Hochzeitstermin stand fest. Ich setzte mir zwei Wochen, um den Ablauf vom Öffnen der passenden Einladung bis zum Speichern der Rückmeldung zu bauen und zu testen.",
+        "Ich gestaltete die Startseite mit einem Monogramm und einer zentralen Schaltfläche zu den Veranstaltungsdetails. In zwei Wochen entwickelte und testete ich die Website. KI half mir beim Schreiben des Codes, und ich prüfte den Ablauf selbst vom Öffnen der Einladung bis zum Speichern der Rückmeldung.",
       solution:
-        "Ich erstellte persönliche Links für die jeweiligen Veranstaltungen und speicherte Gästeliste und Antworten in Cloud Firestore. Ich nutzte KI zur Codegenerierung, prüfte die Funktionen selbst und testete den Ablauf aus Gästesicht mit Blackbox-Tests.",
+        "Ich erstellte persönliche Links für den jeweiligen Veranstaltungstermin der Gäste. Die Gästeliste und die Rückmeldungen speicherte ich in Cloud Firestore, damit ich beides gemeinsam verwalten konnte.",
       result:
         "Ich konnte Zusagen und Absagen in einer Liste einsehen und damit die Gästezahl für die Hochzeit planen.",
       proof:
-        "Die Vorschau zeigt die Gestaltung der Einladung. Gästedaten und Rückmeldungen bleiben privat.",
+        "Die Demo verwendet Beispielnamen. Die Gästeliste und die Rückmeldungen sind privat.",
     },
     "portfolio-3d": {
       name: "Wie ich dieses Portfolio gebaut habe",

@@ -166,49 +166,8 @@ export const portfolio: Dictionary["portfolio"] = {
         "Adegan desktop direkam di Chromium menjelang akhir rotasi yang mengikuti scroll.",
     },
     weddingHero: {
-      alt: "Undangan pernikahan dengan bosque bunga mawar pink dan cincin pernikahan, bertuliskan 'She said yes.'",
-      caption:
-        "Love Story — Bab The Promise dari undangan pernikahan digital.",
-    },
-    weddingCouple: {
-      alt: "Bagian The Couple yang memperlihatkan pria John Doe dan wanita Jane Doe dengan potret individu masing-masing.",
-      caption: "Memperkenalkan pasangan dengan foto dan perkenalan keluarga.",
-    },
-    weddingGallery1: {
-      alt: "Foto prenuptial bosque bunga pengantin yang dipegang oleh dua tangan.",
-      caption: "Galeri prenuptial — detail bosque bunga pengantin.",
-    },
-    weddingGallery2: {
-      alt: "Foto prenuptial pasangan berpelukan di pantai kerikil.",
-      caption: "Galeri prenuptial — pasangan di tepi laut.",
-    },
-    weddingGallery3: {
-      alt: "Close-up foto prenuptial pasangan sedang pegang tangan.",
-      caption: "Galeri prenuptial — pegang tangan.",
-    },
-    weddingGallery4: {
-      alt: "Foto prenuptial pasangan berjalan di bawah puing confetti dengan pengacara pernikahan.",
-      caption: "Galeri prenuptial — perayaan confetti.",
-    },
-    weddingGallery5: {
-      alt: "Foto prenuptial petugas berjalan bersama pengantin wanita.",
-      caption: "Galeri prenuptial — arak-arakan.",
-    },
-    weddingGallery6: {
-      alt: "Foto prenuptial pasangan di bawah veil dengan latar belakang bangunan.",
-      caption: "Galeri prenuptial — potret veil.",
-    },
-    weddingCountdown: {
-      alt: "Peta hitung mundur yang menampilkan hari, jam, menit, dan detik hingga pernikahan.",
-      caption: "The Celebration — menghitung mundur hari besar.",
-    },
-    weddingLocation: {
-      alt: "Layar lokasi acara dengan live streaming dan detail resepsi di Ayana Bali.",
-      caption: "Lokasi Acara — live streaming dan lokasi upacara.",
-    },
-    weddingGuestbook: {
-      alt: "Buku tamu digital dengan nama, pesan, dan opsi konfirmasi kehadiran RSVP.",
-      caption: "Buku Tamu — konfirmasi kehadiran dan formulir pesan RSVP.",
+      alt: "Halaman pembuka undangan dengan monogram biru dan tombol Open Invitation.",
+      caption: "Halaman pembuka versi demo undangan.",
     },
   },
   selectedWork: "Karya pilihan",
@@ -309,20 +268,20 @@ export const portfolio: Dictionary["portfolio"] = {
       company: "Proyek pribadi",
       tabLabel: "Undangan & RSVP",
       description:
-        "Saya membuat undangan pernikahan dalam dua minggu. Tamu membuka undangan sesuai sesi melalui tautan personal, dan saya memakai satu daftar RSVP untuk merencanakan jumlah tamu.",
+        "Untuk pernikahan dengan sekitar 1.000 undangan, saya merancang sendiri tampilan situs dan alur RSVP. Tautan personal mengarahkan tamu ke sesi pagi atau malam, lalu saya memakai rekap konfirmasi kehadiran untuk merencanakan jumlah tamu.",
       stack:
         "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
       metrics: [],
       problem:
-        "Kami mengundang kelompok tamu berbeda untuk sesi pagi dan malam. Saya tidak menemukan vendor yang sesuai, dan penyesuaian seperti itu biasanya dikenai biaya tambahan.",
+        "Kami mengundang kelompok tamu berbeda untuk sesi pagi dan malam. Saya butuh satu situs yang menampilkan detail acara sesuai sesi masing-masing tamu dan menghimpun semua jawaban RSVP.",
       role:
-        "Karena tanggal pernikahan sudah tetap, saya menargetkan dua minggu untuk membangun dan menguji alur dari membuka undangan yang tepat sampai menyimpan jawaban RSVP.",
+        "Saya merancang halaman pembuka dengan monogram dan satu tombol menuju detail acara. Saya membangun dan menguji situs dalam dua minggu, memakai AI untuk membantu menulis kode, lalu memeriksa sendiri alur dari membuka undangan sampai menyimpan jawaban RSVP.",
       solution:
-        "Saya membuat tautan personal sesuai sesi tamu dan menyimpan daftar tamu serta jawaban di Cloud Firestore. Saya memakai AI untuk menghasilkan kode, meninjau fiturnya sendiri, dan menjalankan black-box testing dari sudut pandang tamu.",
+        "Saya membuat tautan personal sesuai sesi masing-masing tamu. Saya menyimpan daftar tamu dan jawaban RSVP di Cloud Firestore agar keduanya bisa dikelola di satu tempat.",
       result:
         "Saya bisa melihat siapa yang hadir dan berhalangan dalam satu daftar, lalu memakai jawaban itu untuk merencanakan jumlah tamu.",
       proof:
-        "Pratinjau memperlihatkan desain undangan. Nama tamu dan jawaban RSVP bersifat pribadi.",
+        "Versi demo memakai nama contoh. Daftar tamu dan jawaban RSVP bersifat pribadi.",
     },
     "portfolio-3d": {
       name: "Cara Saya Membangun Portofolio Ini",

@@ -163,49 +163,8 @@ export const portfolio = {
         "Desktop showcase captured in Chromium near the end of the scroll-driven turn.",
     },
     weddingHero: {
-      alt: "Wedding invitation hero with a pink bouquet and wedding rings, captioned 'She said yes.'",
-      caption:
-        "Love Story — The Promise chapter of the digital wedding invitation.",
-    },
-    weddingCouple: {
-      alt: "The Couple section showing groom John Doe and bride Jane Doe with their individual portraits.",
-      caption: "Introducing the couple with photos and family introductions.",
-    },
-    weddingGallery1: {
-      alt: "Pre-wedding photo of a bridal bouquet held by two hands.",
-      caption: "Pre-wedding gallery — bridal bouquet detail.",
-    },
-    weddingGallery2: {
-      alt: "Pre-wedding photo of the couple embracing on a pebble beach.",
-      caption: "Pre-wedding gallery — couple by the sea.",
-    },
-    weddingGallery3: {
-      alt: "Pre-wedding close-up of the couple holding hands.",
-      caption: "Pre-wedding gallery — holding hands.",
-    },
-    weddingGallery4: {
-      alt: "Pre-wedding photo of the couple walking under confetti with bridesmaids.",
-      caption: "Pre-wedding gallery — confetti celebration.",
-    },
-    weddingGallery5: {
-      alt: "Pre-wedding photo of a uniformed officer walking with the bride.",
-      caption: "Pre-wedding gallery — procession.",
-    },
-    weddingGallery6: {
-      alt: "Pre-wedding photo of the couple under a veil with a building background.",
-      caption: "Pre-wedding gallery — veil portrait.",
-    },
-    weddingCountdown: {
-      alt: "Countdown timer showing days, hours, minutes, and seconds until the wedding.",
-      caption: "The Celebration — counting down to the big day.",
-    },
-    weddingLocation: {
-      alt: "Event location screen with live stream and reception details at Ayana Bali.",
-      caption: "Event Location — live stream and ceremony venue.",
-    },
-    weddingGuestbook: {
-      alt: "Digital guest book with name, message, and RSVP attendance options.",
-      caption: "Guest Book — RSVP confirmation and message form.",
+      alt: "Invitation cover with a blue monogram and an Open Invitation button.",
+      caption: "Opening screen of the invitation demo.",
     },
   },
   selectedWork: "Selected work",
@@ -300,20 +259,20 @@ export const portfolio = {
       company: "Personal project",
       tabLabel: "Invitation & RSVP",
       description:
-        "I built my wedding invitation in two weeks. Personalized links sent guests to the right session, and one RSVP list helped me plan the headcount.",
+        "I designed and built the invitation site and RSVP flow for my wedding, which had about 1,000 invitations. Personalized links sent guests to the morning or evening session, and I used their responses to plan the headcount.",
       stack:
         "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
       metrics: [],
       problem:
-        "We invited different groups to the morning and evening sessions. I couldn’t find a vendor that met those needs, and vendors typically charged extra for that customization.",
+        "We invited different groups to the morning and evening sessions. I needed one site that showed each guest the right event details and kept responses in one place.",
       role:
-        "With the date fixed, I gave myself two weeks to build and verify the flow from opening the right invitation to recording the guest’s RSVP.",
+        "I designed the cover around a monogram and a single button leading to the event details. I built and tested the site in two weeks, using AI to help write code and checking the full flow myself from opening an invitation to saving an RSVP.",
       solution:
-        "I created personalized links for each session and stored the guest list and responses in Cloud Firestore. I used AI to generate code, reviewed the features myself, and ran black-box tests from a guest’s perspective.",
+        "I created personalized links based on each guest’s session. I stored the guest list and RSVP responses in Cloud Firestore so I could manage both together.",
       result:
         "I could see who was coming and who couldn’t attend in one list and use those responses to plan the headcount.",
       proof:
-        "The preview shows the invitation design. Guest names and responses are private.",
+        "The demo uses sample names. The guest list and RSVP responses are private.",
     },
     "portfolio-3d": {
       name: "How I Built This Portfolio",

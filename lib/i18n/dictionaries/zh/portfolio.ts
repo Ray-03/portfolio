@@ -163,48 +163,8 @@ export const portfolio: Dictionary["portfolio"] = {
       caption: "在 Chromium 中截取的桌面场景，接近滚动驱动旋转的尾段。",
     },
     weddingHero: {
-      alt: "婚礼邀请首页，画面呈现粉色花束和结婚戒指，配文 'She said yes.'",
-      caption: "Love Story — 数字婚礼邀请中的 The Promise 章节。",
-    },
-    weddingCouple: {
-      alt: "新人介绍页面，展示新郎 John Doe 和新娘 Jane Doe 的个人肖像照。",
-      caption: "通过照片和家庭介绍呈现新人。",
-    },
-    weddingGallery1: {
-      alt: "婚前写真：两只手捧着婚捧花的特写。",
-      caption: "婚前写真 — 婚捧花特写。",
-    },
-    weddingGallery2: {
-      alt: "婚前写真：新人在鹅卵石海滩拥抱。",
-      caption: "婚前写真 — 海边新人。",
-    },
-    weddingGallery3: {
-      alt: "婚前写真：新人手牵手的特写。",
-      caption: "婚前写真 — 手牵手。",
-    },
-    weddingGallery4: {
-      alt: "婚前写真：新人在伴娘簇拥下走过撒有彩纸的道路。",
-      caption: "婚前写真 — 彩纸庆典。",
-    },
-    weddingGallery5: {
-      alt: "婚前写真：一名制服军官陪新娘步行。",
-      caption: "婚前写真 — 婚礼队列。",
-    },
-    weddingGallery6: {
-      alt: "婚前写真：新人在面纱下，背景是建筑物。",
-      caption: "婚前写真 — 面纱人像。",
-    },
-    weddingCountdown: {
-      alt: "倒计时器显示距离婚礼的天数、小时、分钟和秒数。",
-      caption: "The Celebration — 倒计时至大日。",
-    },
-    weddingLocation: {
-      alt: "活动地点页面，显示直播和位于 Ayana Bali 的接待细节。",
-      caption: "活动地点 — 直播和仪式场地。",
-    },
-    weddingGuestbook: {
-      alt: "数字留言簿，包含姓名、留言和 RSVP 出席确认选项。",
-      caption: "留言簿 — RSVP 确认和留言表单。",
+      alt: "婚礼邀请首页，带有蓝色字母徽标和 Open Invitation 按钮。",
+      caption: "婚礼邀请演示版的首页。",
     },
   },
   selectedWork: "精选作品",
@@ -293,20 +253,20 @@ export const portfolio: Dictionary["portfolio"] = {
       company: "个人项目",
       tabLabel: "邀请函与出席确认",
       description:
-        "我用两周搭建了自己的婚礼邀请网站。客人通过专属链接打开对应场次的邀请函，我用一份出席回复列表来规划人数。",
+        "我的婚礼有约 1,000 份邀请函，网站和出席确认流程由我亲自设计并搭建。宾客通过专属链接查看上午场或晚间场的邀请，我根据回复安排到场人数。",
       stack:
         "React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel",
       metrics: [],
       problem:
-        "我们给上午场和晚间场邀请了不同的宾客。我没有找到合适的供应商，而这种定制通常需要额外付费。",
+        "我们为上午场和晚间场分别邀请了不同的宾客。我需要用同一个网站为每位宾客显示对应场次的活动信息，并集中收集出席回复。",
       role:
-        "婚礼日期已确定。我给自己两周时间搭建并验证完整流程，从打开对应的邀请函到保存宾客的出席回复。",
+        "我设计了带字母徽标的首页，并用一个主按钮引导宾客查看活动详情。我在两周内搭建并测试了网站，用 AI 辅助编写代码，亲自检查从打开邀请函到保存出席回复的完整流程。",
       solution:
-        "我按宾客所属场次生成专属链接，并用 Cloud Firestore 保存名单和回复。我用 AI 辅助生成代码，亲自审核功能，并从宾客角度进行黑盒测试。",
+        "我根据每位宾客所属的场次生成专属链接，并将宾客名单和出席回复存入 Cloud Firestore，方便集中管理。",
       result:
         "我可以在同一份列表中查看谁确认出席、谁无法到场，并据此规划婚礼人数。",
       proof:
-        "预览展示了邀请函设计。宾客名单和出席回复均为私人信息。",
+        "演示版使用示例姓名。宾客名单和出席回复均为私人信息。",
     },
     "portfolio-3d": {
       name: "我是如何构建这个作品集的",

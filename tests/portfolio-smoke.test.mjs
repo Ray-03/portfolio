@@ -119,6 +119,14 @@ const workStories = {
   "portfolio-3d": ["portfolio-3d"],
 };
 
+const weddingCover = "/work-media/wedding-rsvp/overview/wedding-hero.webp";
+const weddingInvitationScale = {
+  en: "about 1,000 invitations",
+  id: "sekitar 1.000 undangan",
+  de: "rund 1.000 Einladungen",
+  zh: "约 1,000 份邀请函",
+};
+
 function checkWorkTemplate(html, ids, path) {
   assert.doesNotMatch(html, /role="tab(list|panel)?"/, path);
   const index = html.match(/<nav aria-labelledby="work-contents-heading"[^>]*>(.*?)<\/nav>/s);
@@ -174,6 +182,16 @@ for (const [locale, htmlLang, starLabels, contributionLabels] of [
       const html = await response.text();
       checkLocalizedMetadata(html, locale, `/work/${slug}`);
       const contributions = checkWorkTemplate(html, stories, path);
+      if (slug === "wedding-rsvp") {
+        const header = html.match(/<article data-work-article[^>]*><header[^>]*>(.*?)<\/header>/s)?.[1];
+        assert.ok(header?.includes(weddingInvitationScale[locale]), path);
+        assert.ok(header.includes('href="https://richard-wedding-rsvp.vercel.app/"'), path);
+        const images = Array.from(
+          contributions[0][2].matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g),
+          ([, src]) => src,
+        );
+        assert.deepEqual(images, [weddingCover], path);
+      }
       assert.equal(
         html.includes("data-work-gallery"),
         slug !== "shopee-scale-and-seo",
@@ -235,8 +253,9 @@ test("publishes sitemap alternates for all 24 localized pages", async () => {
 
 test("serves the active Wedding RSVP cover and retires unused assets", async () => {
   for (const [path, status] of [
-    ["/work-media/wedding-rsvp/overview/wedding-hero.webp", 200],
+    [weddingCover, 200],
     ["/work-media/wedding-rsvp/gallery/wedding-hero.webp", 404],
+    ["/work-media/wedding-rsvp/gallery/wedding-gallery-1.webp", 404],
     ["/tech-stack/zustand.svg", 404],
   ]) {
     const response = await request(path);
