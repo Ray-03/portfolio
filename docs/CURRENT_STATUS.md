@@ -1,5 +1,17 @@
 # Current status — 2026-12-11
 
+## Add browser regression checks
+
+- Added three Playwright tests against the production build. They verify that switching languages preserves the project URL query and contribution anchor, that opening and dismissing the Wedding Calendar screenshot by keyboard restores focus, and that Selected Work remains usable when the 3D phone model fails.
+- The **Portfolio checks** job installs headless Chromium and runs Playwright against the build produced by `npm run verify`. Chromium uses SwiftShader for the 3D test, and the workflow uploads Playwright traces when a browser test fails.
+- On Node 22, `npm run verify` passed with 34 unit tests and 11 smoke tests. All three Playwright scenarios passed twice in succession, once through `npm run test:e2e` and once using the CI command against the existing build. A GitHub pull request run remains to be verified.
+
+## Cover model retries and screenshot dimensions
+
+- Moved the character loader into `phone-character-loader.ts` and added tests for the character and building loaders. Each test verifies that concurrent calls share one request, both callers receive the same failure, and a successful retry is cached.
+- Extended `portfolio.test.ts` to check the file dimensions for all 14 preview and article registrations across 11 unique screenshots. A temporary copy with a 1905 × 912 declaration for the 1904 × 912 Wedding RSVP cover failed with the image path and both sizes.
+- Targeted ESLint, `npm run test:unit`, and `npm run verify` passed. The production build completed with 34 unit tests and 11 smoke tests passing.
+
 ## Add automated portfolio verification
 
 - Added 31 unit tests for locale routing, SEO, localized portfolio data and media, and phone framing and screen materials. Expanded the production smoke suite to 11 tests, including localized Open Graph images, robots rules, and the development-only preview guard.
