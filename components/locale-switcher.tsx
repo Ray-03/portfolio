@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { useI18n } from "@/components/i18n/i18n-provider";
 import { switchLocale } from "@/components/i18n/locale-transition";
 import {
   localeHtmlLang,
@@ -58,8 +57,7 @@ export function SegmentedControl<T extends string>({
   );
 }
 
-export function LocaleSwitcher() {
-  const { locale, dict } = useI18n();
+export function LocaleSwitcher({ locale, ariaLabel }: { locale: Locale; ariaLabel: string }) {
   const router = useRouter();
 
   return (
@@ -74,7 +72,7 @@ export function LocaleSwitcher() {
           )}
         </span>
       )}
-      ariaLabel={dict.a11y.language}
+      ariaLabel={ariaLabel}
       onChange={(item) => switchLocale(item, (href) => router.replace(href, { scroll: false }))}
     />
   );

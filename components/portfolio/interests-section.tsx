@@ -1,5 +1,3 @@
-"use client";
-
 import { Camera, Dumbbell, MapPin, Music } from "lucide-react";
 import type { Interest } from "@/lib/portfolio/types";
 

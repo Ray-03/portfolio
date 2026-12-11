@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
-import type { WorkMedia, WorkShowcaseSection } from "@/lib/portfolio/types";
+import type { WorkMedia } from "@/lib/portfolio/types";
 import type { WorkSlug } from "@/lib/portfolio/work-slugs";
 import { portfolio3dMedia } from "./portfolio-3d";
 import { propertylimbrothersMarketViewMedia } from "./propertylimbrothers-market-view";
@@ -34,39 +34,4 @@ export function getWorkArticleMedia(
   slug: WorkSlug,
 ): WorkMedia[] {
   return mediaBySlug[slug].article.map((asset) => localizeMedia(dict, asset));
-}
-
-export function getWorkSectionShowcases(
-  dict: Dictionary,
-  slug: WorkSlug,
-): Partial<Record<WorkShowcaseSection, WorkMedia>> | undefined {
-  const assets = mediaBySlug[slug].sectionShowcases;
-  if (!assets) return undefined;
-
-  const localized: Partial<Record<WorkShowcaseSection, WorkMedia>> = {};
-  for (const section of Object.keys(assets) as WorkShowcaseSection[]) {
-    const asset = assets[section];
-    if (asset) localized[section] = localizeMedia(dict, asset);
-  }
-  return localized;
-}
-
-export function getWorkShowcaseStack(
-  dict: Dictionary,
-  slug: WorkSlug,
-): {
-  before: WorkMedia;
-  after: WorkMedia;
-  calendar: WorkMedia;
-  agenda: WorkMedia;
-} | undefined {
-  const stack = mediaBySlug[slug].showcaseStack;
-  if (!stack) return undefined;
-
-  return {
-    before: localizeMedia(dict, stack.before),
-    after: localizeMedia(dict, stack.after),
-    calendar: localizeMedia(dict, stack.calendar),
-    agenda: localizeMedia(dict, stack.agenda),
-  };
 }

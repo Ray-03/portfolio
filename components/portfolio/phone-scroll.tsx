@@ -3,8 +3,7 @@
 import dynamic from "next/dynamic";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Component, type ReactNode, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useI18n } from "@/components/i18n/i18n-provider";
-import { HeroDecree, type HeroProfile } from "./hero-decree";
+import type { HomeContent } from "@/lib/portfolio/types";
 
 const PhoneCanvas = dynamic(
   () =>
@@ -58,15 +57,16 @@ class PhoneSceneBoundary extends Component<
 export function PhoneScroll({
   children,
   intro,
+  labels,
   selectedWork,
   techStack,
 }: {
   selectedWork: ReactNode;
   children: ReactNode;
-  intro: HeroProfile;
+  intro: ReactNode;
+  labels: HomeContent["phoneLabels"];
   techStack: ReactNode;
 }) {
-  const { dict } = useI18n();
   const introRef = useRef<HTMLDivElement>(null);
   const skillsRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -131,7 +131,7 @@ export function PhoneScroll({
               className="relative motion-reduce:transform-none!"
               style={{ y: sceneActive ? introOffset : 0 }}
             >
-              <HeroDecree {...intro} />
+              {intro}
               {selectedWork}
               <div>
                 {techStack}
@@ -159,7 +159,7 @@ export function PhoneScroll({
                 data-phone-parallax="stage"
                 data-scene-status={sceneStatus}
                 role="group"
-                aria-label={desktop && sceneStatus === "ready" ? dict.a11y.phoneAnimation : undefined}
+                aria-label={desktop && sceneStatus === "ready" ? labels.animation : undefined}
                 className="relative flex h-full items-center justify-center"
               >
                 {sceneActive ? (
@@ -170,8 +170,8 @@ export function PhoneScroll({
                   <PhonePlaceholder />
                 )}
                 <span role="status" hidden={!desktop} className="absolute bottom-0 text-center text-sm text-muted-foreground">
-                  {sceneStatus === "loading" ? dict.phonePreview.loadingScene : null}
-                  {sceneStatus === "unavailable" ? dict.phonePreview.unavailable : null}
+                  {sceneStatus === "loading" ? labels.loading : null}
+                  {sceneStatus === "unavailable" ? labels.unavailable : null}
                 </span>
               </div>
             </div>

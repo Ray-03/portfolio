@@ -15,8 +15,13 @@ export async function generateMetadata({
   };
 }
 
-export default function PhoneOobPage() {
+export default async function PhoneOobPage({
+  params,
+}: PageProps<"/[lang]/phone-oob">) {
   if (process.env.NODE_ENV !== "development") notFound();
 
-  return <PhoneOobPreview />;
+  const { lang } = await params;
+  const { phonePreview } = await getDictionary(lang);
+  const { title, viewingAngle, front, side, back, description, loading } = phonePreview;
+  return <PhoneOobPreview copy={{ title, viewingAngle, front, side, back, description, loading }} />;
 }

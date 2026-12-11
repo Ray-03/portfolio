@@ -4,16 +4,18 @@ import { useProgress } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useState } from "react";
 import { MathUtils } from "three";
-import { useI18n } from "@/components/i18n/i18n-provider";
+import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { PhoneCharacterCredit } from "./phone-character-credit";
 import { PHONE_CAMERA_FOV } from "./phone-framing";
 import { PhoneLights, PhoneRig } from "./phone-rig";
 
 const angles = [0, 15, 30, 45, 60, 90, 180] as const;
 
-export function PhoneOobPreview() {
-  const { dict } = useI18n();
-  const copy = dict.phonePreview;
+export function PhoneOobPreview({
+  copy,
+}: {
+  copy: Omit<Dictionary["phonePreview"], "loadingScene" | "unavailable">;
+}) {
   const [yaw, setYaw] = useState<number>(0);
   const loading = useProgress((state) => state.active);
   const directionLabels: Partial<Record<number, string>> = {

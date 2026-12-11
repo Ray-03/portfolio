@@ -1,9 +1,11 @@
+import "server-only";
+
 import { defaultLocale, hasLocale, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 
 export type { Dictionary };
 
-export async function loadDictionary(locale: Locale): Promise<Dictionary> {
+async function loadDictionary(locale: Locale): Promise<Dictionary> {
   switch (locale) {
     case "id":
       return (await import("@/lib/i18n/dictionaries/id")).id;

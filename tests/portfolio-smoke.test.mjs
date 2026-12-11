@@ -82,22 +82,108 @@ test("redirects the homepage to the preferred locale", async () => {
   );
 });
 
-for (const [locale, htmlLang] of [
-  ["en", "en"],
-  ["id", "id"],
-  ["de", "de"],
-  ["zh", "zh-CN"],
+const alternateLocales = {
+  en: "en",
+  id: "id",
+  "zh-CN": "zh",
+  de: "de",
+  "x-default": "en",
+};
+
+function checkLocalizedMetadata(html, locale, path = "") {
+  const canonicalPath = `/${locale}${path}`;
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  assert.ok(canonical?.endsWith(canonicalPath), canonicalPath);
+  const siteUrl = canonical.slice(0, -canonicalPath.length);
+  const alternates = Object.fromEntries(
+    Array.from(html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi), ([, lang, href]) => [lang, href]),
+  );
+  assert.deepEqual(alternates, Object.fromEntries(
+    Object.entries(alternateLocales).map(([lang, code]) => [lang, `${siteUrl}/${code}${path}`]),
+  ), canonicalPath);
+}
+
+const contributionIds = [
+  "venue-booking",
+  "room-calendar",
+  "body-composition",
+  "self-training",
+  "technical-seo",
+  "developer-experience",
+];
+
+const workStories = {
+  "shopee-scale-and-seo": ["lending-escrow", "treasure-chest"],
+  "propertylimbrothers-market-view": ["propertylimbrothers-market-view"],
+  "wedding-rsvp": ["wedding-rsvp"],
+  "portfolio-3d": ["portfolio-3d"],
+};
+
+function checkWorkTemplate(html, ids, path) {
+  assert.doesNotMatch(html, /role="tab(list|panel)?"/, path);
+  const index = html.match(/<nav aria-labelledby="work-contents-heading"[^>]*>(.*?)<\/nav>/s);
+  assert.ok(index, path);
+  assert.deepEqual(
+    Array.from(index[1].matchAll(/href="#([^"]+)"/g), ([, id]) => id),
+    ids,
+    path,
+  );
+  const sections = Array.from(
+    html.matchAll(/<section id="([^"]+)" data-work-contribution[^>]*>(.*?)<\/section>/gs),
+  );
+  assert.deepEqual(sections.map(([, id]) => id), ids, path);
+  return sections;
+}
+
+for (const [locale, htmlLang, starLabels, contributionLabels] of [
+  ["en", "en", ["Situation", "Task", "Action", "Result"], ["The Problem", "Engineering Approach", "Outcome"]],
+  ["id", "id", ["Situasi", "Tugas", "Tindakan", "Hasil"], ["Masalah", "Pendekatan Teknis", "Hasil"]],
+  ["de", "de", ["Situation", "Aufgabe", "Maßnahmen", "Ergebnis"], ["Ausgangslage", "Technischer Ansatz", "Ergebnis"]],
+  ["zh", "zh-CN", ["情境", "任务", "行动", "结果"], ["问题", "工程方案", "成果"]],
 ]) {
-  test(`renders the ${locale} homepage and Trainge story`, async () => {
+  test(`renders the ${locale} homepage and localized Work articles`, async () => {
     const home = await request(`/${locale}`);
     assert.equal(home.status, 200);
-    assert.ok((await home.text()).includes(`<html lang="${htmlLang}"`));
+    const homeHtml = await home.text();
+    assert.ok(homeHtml.includes(`<html lang="${htmlLang}"`));
+    checkLocalizedMetadata(homeHtml, locale);
+    assert.ok(!homeHtml.includes(String.raw`\"traingeWork\":`), "Work copy is not serialized on the homepage");
 
-    const trainge = await request(`/${locale}/work/trainge`);
+    const traingePath = `/${locale}/work/trainge`;
+    assert.ok(homeHtml.includes(`href="${traingePath}"`));
+    const trainge = await request(traingePath);
     assert.equal(trainge.status, 200);
-    const html = await trainge.text();
-    assert.ok(html.includes('id="developer-experience-tab"'));
-    assert.ok(html.includes('id="developer-experience-result"'));
+    const traingeHtml = await trainge.text();
+    checkLocalizedMetadata(traingeHtml, locale, "/work/trainge");
+    assert.ok(!traingeHtml.includes(String.raw`\"techStackGroups\":`), "Home copy is not serialized on Work");
+    const sections = checkWorkTemplate(traingeHtml, contributionIds, traingePath);
+    for (const [, id, section] of sections) {
+      const headings = Array.from(section.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g), ([, label]) => label);
+      assert.deepEqual(headings.slice(0, 3), contributionLabels, id);
+      assert.equal(headings.length, id === "venue-booking" ? 4 : 3, id);
+    }
+    for (const href of ["https://trainge.com/tw/home", "https://trainge.com/en/calendar", "https://trainge.com/en/self-training"]) {
+      assert.ok(traingeHtml.includes(`href="${href}"`), href);
+    }
+
+    for (const [slug, stories] of Object.entries(workStories)) {
+      const path = `/${locale}/work/${slug}`;
+      assert.ok(homeHtml.includes(`href="${path}"`), path);
+      const response = await request(path);
+      assert.equal(response.status, 200, path);
+      const html = await response.text();
+      checkLocalizedMetadata(html, locale, `/work/${slug}`);
+      const contributions = checkWorkTemplate(html, stories, path);
+      assert.equal(
+        html.includes("data-work-gallery"),
+        slug !== "shopee-scale-and-seo",
+        path,
+      );
+      for (const [, story, storyHtml] of contributions) {
+        const headings = Array.from(storyHtml.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g), ([, label]) => label);
+        assert.deepEqual(headings.slice(0, 4), starLabels, `${path}#${story}`);
+      }
+    }
   });
 }
 
@@ -105,4 +191,56 @@ test("returns 404 for an unknown work slug", async () => {
   const response = await request("/en/work/unknown-project");
   await response.body?.cancel();
   assert.equal(response.status, 404);
+});
+
+test("keeps the locale cookie and legacy project redirect", async () => {
+  const home = await request("/", {
+    headers: { "accept-language": "id-ID", cookie: "NEXT_LOCALE=zh" },
+  });
+  await home.body?.cancel();
+  assert.equal(home.status, 307);
+  assert.equal(new URL(home.headers.get("location"), baseUrl).pathname, "/zh");
+
+  const legacy = await request("/de/work/trainge-seo-i18n");
+  await legacy.body?.cancel();
+  assert.equal(legacy.status, 308);
+  assert.equal(new URL(legacy.headers.get("location"), baseUrl).pathname, "/de/work/trainge");
+});
+
+test("publishes sitemap alternates for all 24 localized pages", async () => {
+  const response = await request("/sitemap.xml");
+  assert.equal(response.status, 200);
+  const sitemap = await response.text();
+  const entries = new Map(Array.from(
+    sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g),
+    ([, loc, links]) => [new URL(loc).pathname, links],
+  ));
+  assert.equal(entries.size, 24);
+
+  const paths = ["", "/work/trainge", ...Object.keys(workStories).map((slug) => `/work/${slug}`)];
+  for (const path of paths) {
+    for (const locale of new Set(Object.values(alternateLocales))) {
+      const links = entries.get(`/${locale}${path}`);
+      assert.ok(links, `/${locale}${path}`);
+      const alternates = Object.fromEntries(Array.from(
+        links.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g),
+        ([, lang, href]) => [lang, new URL(href).pathname],
+      ));
+      assert.deepEqual(alternates, Object.fromEntries(
+        Object.entries(alternateLocales).map(([lang, code]) => [lang, `/${code}${path}`]),
+      ));
+    }
+  }
+});
+
+test("serves the active Wedding RSVP cover and retires unused assets", async () => {
+  for (const [path, status] of [
+    ["/work-media/wedding-rsvp/overview/wedding-hero.webp", 200],
+    ["/work-media/wedding-rsvp/gallery/wedding-hero.webp", 404],
+    ["/tech-stack/zustand.svg", 404],
+  ]) {
+    const response = await request(path);
+    await response.body?.cancel();
+    assert.equal(response.status, status, path);
+  }
 });

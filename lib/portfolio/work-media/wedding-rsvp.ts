@@ -30,14 +30,11 @@ const guestbook = {
 
 export const weddingRsvpMedia = {
   preview: weddingHero,
-  sectionShowcases: {
-    problem: weddingHero,
-    role: coupleIntroduction,
-    solution: eventLocation,
-    result: guestbook,
-    proof: weddingHero,
-  },
   article: [
+    { ...weddingHero, section: "problem" },
+    { ...coupleIntroduction, section: "problem" },
+    { ...eventLocation, section: "solution" },
+    { ...guestbook, section: "result" },
     {
       src: "/work-media/wedding-rsvp/gallery/wedding-gallery-1.webp",
       width: 400,
@@ -85,20 +82,6 @@ export const weddingRsvpMedia = {
       width: 400,
       height: 400,
       copy: "weddingCountdown",
-      section: "proof",
-    },
-    {
-      src: "/work-media/wedding-rsvp/location/wedding-location.webp",
-      width: 398,
-      height: 819,
-      copy: "weddingLocation",
-      section: "proof",
-    },
-    {
-      src: "/work-media/wedding-rsvp/guestbook/wedding-guestbook.webp",
-      width: 399,
-      height: 808,
-      copy: "weddingGuestbook",
       section: "proof",
     },
   ],

@@ -4,16 +4,17 @@ import { Maximize2, X } from "lucide-react";
 import Image from "next/image";
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { useI18n } from "@/components/i18n/i18n-provider";
-import type { WorkMedia } from "@/lib/portfolio/types";
+import type { ScreenshotLabels, WorkMedia } from "@/lib/portfolio/types";
 
-export function WorkScreenshotPreview({ media, className, children }: {
-  media: WorkMedia;
+type PreviewMedia = Pick<WorkMedia, "src" | "alt" | "label" | "width" | "height">;
+
+export function WorkScreenshotPreview({ media, labels, className, children }: {
+  media: PreviewMedia;
+  labels: ScreenshotLabels;
   className?: string;
   children: ReactNode;
 }) {
-  const { dict } = useI18n();
-  const [openedMedia, setOpenedMedia] = useState<WorkMedia | null>(null);
+  const [openedMedia, setOpenedMedia] = useState<PreviewMedia | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
@@ -29,7 +30,7 @@ export function WorkScreenshotPreview({ media, className, children }: {
         ref={triggerRef}
         type="button"
         aria-haspopup="dialog"
-        aria-label={`${dict.portfolio.originalImageLabel} (${media.label ?? media.alt})`}
+        aria-label={`${labels.originalImageLabel} (${media.label ?? media.alt})`}
         onClick={() => setOpenedMedia(media)}
         className={`relative block cursor-zoom-in rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${className ?? ""}`}
       >
@@ -59,7 +60,7 @@ export function WorkScreenshotPreview({ media, className, children }: {
               </h2>
               <button
                 type="button"
-                aria-label={dict.portfolio.closeScreenshotLabel}
+                aria-label={labels.closeScreenshotLabel}
                 onClick={() => dialogRef.current?.close()}
                 className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-sm text-primary hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
               >

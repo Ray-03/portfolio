@@ -1,28 +1,37 @@
 import Link from "next/link";
-import type { MissingContent } from "@/lib/portfolio/types";
+import { localePath, type Locale } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n/get-dictionary";
 
-export function MissingPage({ content }: { content: MissingContent }) {
+export function MissingPage({
+  copy,
+  locale,
+  pathname = "",
+}: {
+  copy: Dictionary["notFound"];
+  locale: Locale;
+  pathname?: string;
+}) {
   return (
     <article>
       <p className="font-mono text-[11px] tracking-[0.16em] text-primary uppercase">
-        {content.kicker}
+        {copy.kicker}
       </p>
       <h1 className="mt-4 font-heading text-5xl font-medium tracking-[0.035em] text-foreground">
-        {content.title}
+        {copy.title}
       </h1>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/80">
-        {content.lead}
+        {copy.lead}
       </p>
-      {content.pathname ? (
+      {pathname ? (
         <p className="mt-6 font-mono text-xs text-muted-foreground">
-          {content.pathLabel} {content.pathname}
+          {copy.pathLabel} {pathname}
         </p>
       ) : null}
       <Link
-        href={content.homeHref}
+        href={localePath(locale)}
         className="mt-8 inline-block text-sm text-primary underline decoration-primary/30 underline-offset-4"
       >
-        {content.homeLabel}
+        {copy.home}
       </Link>
     </article>
   );

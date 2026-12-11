@@ -1,35 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Certification } from "@/lib/portfolio/types";
-
-type CertificationGroup = {
-  key: string;
-  issuer: string;
-  certifications: Certification[];
-};
-
-function getIssuerKey(issuer: string) {
-  return issuer.trim().toLocaleLowerCase();
-}
-
-function groupByIssuer(certifications: Certification[]): CertificationGroup[] {
-  const groups = new Map<string, CertificationGroup>();
-  for (const certification of certifications) {
-    const key = getIssuerKey(certification.issuer);
-    const group = groups.get(key);
-    if (group) {
-      group.certifications.push(certification);
-    } else {
-      groups.set(key, {
-        key,
-        issuer: certification.issuer,
-        certifications: [certification],
-      });
-    }
-  }
-  return Array.from(groups.values());
-}
+import type { CertificationGroup } from "@/lib/portfolio/types";
 
 function renderCertCard(group: CertificationGroup) {
   return (
@@ -78,20 +50,19 @@ function renderCertCard(group: CertificationGroup) {
 
 export function CertificationsSection({
   title,
-  certifications,
+  groups,
   moreLabel,
   lessLabel,
 }: {
   title: string;
-  certifications: Certification[];
+  groups: CertificationGroup[];
   moreLabel: string;
   lessLabel: string;
 }) {
   const [showAllGroups, setShowAllGroups] = useState(false);
 
-  if (certifications.length === 0) return null;
+  if (groups.length === 0) return null;
 
-  const groups = groupByIssuer(certifications);
   const initialGroupCount = 3;
   const visibleGroups = showAllGroups
     ? groups

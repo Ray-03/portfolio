@@ -20,6 +20,13 @@ For work on the scroll-driven smartphone experience, read `docs/PROJECT_CONTEXT.
 - For visual changes, test actual browser rendering when available. Compilation is not visual acceptance. Report any unverified checks.
 - Update `docs/CURRENT_STATUS.md` after each approved implementation task with evidence, changed files, checks, remaining blockers and next task. Do not mark a stage user-approved without explicit approval.
 
+## Work Detail
+
+- Align text-only contributions with the left edge of the article content column. Use the same alignment for headings and prose across all projects.
+
+- Every existing and new `/[lang]/work/[slug]` page uses the shared `WorkArticle` component in `components/portfolio/work-article.tsx`. The Trainge layout defines the template for every project.
+- Supply localized project differences through `composeWork` and `WorkContent`. Use the shared article header, metadata sidebar, contribution index, continuous sections, and screenshot gallery across all locales. Extend the shared template when a project needs a new presentation capability. Keep project-specific data in the composers and dictionaries.
+
 ## Formatting and validation
 
 - Follow the existing style in each file. When Prettier is installed in the active checkout, format the files that need it individually. Keep repository-wide formatting in a separate commit.

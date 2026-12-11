@@ -38,12 +38,6 @@ const traingeAgenda = {
 
 export const traingeMedia = {
   preview: { ...traingeVenue, copy: "traingeVenue" },
-  showcaseStack: {
-    before: traingeCourse,
-    after: traingeVenueAfter,
-    calendar: traingeRoomCalendar,
-    agenda: traingeAgenda,
-  },
   article: [
     traingeCourse,
     traingeVenueAfter,

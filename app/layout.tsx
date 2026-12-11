@@ -9,7 +9,7 @@ import {
 import type { ReactNode } from "react";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AnimusBackdrop } from "@/components/portfolio/animus-backdrop";
-import { defaultLocale, hasLocale, localeHtmlLang } from "@/lib/i18n/config";
+import { getPathLocale, localeHtmlLang } from "@/lib/i18n/config";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -39,9 +39,7 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const headerList = await headers();
-  const pathname = headerList.get("x-pathname") ?? "";
-  const segment = pathname.split("/").filter(Boolean)[0] ?? "";
-  const locale = hasLocale(segment) ? segment : defaultLocale;
+  const locale = getPathLocale(headerList.get("x-pathname") ?? "");
 
   return (
     <html

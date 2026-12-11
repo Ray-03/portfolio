@@ -1,27 +1,16 @@
 import type { MetadataRoute } from "next";
-import { locales, type Locale } from "@/lib/i18n/config";
-import { workSlugs } from "@/lib/portfolio/work-slugs";
-import { getLocaleUrl, getSiteUrl } from "@/lib/seo";
-
-function languageAlternates(path: string, siteUrl: string) {
-  const urlFor = (locale: Locale) => `${getLocaleUrl(locale, siteUrl)}${path}`;
-  return {
-    en: urlFor("en"),
-    id: urlFor("id"),
-    "zh-CN": urlFor("zh"),
-    de: urlFor("de"),
-    "x-default": urlFor("en"),
-  };
-}
+import { locales } from "@/lib/i18n/config";
+import { workPath, workSlugs } from "@/lib/portfolio/work-slugs";
+import { getLanguageAlternates, getLocaleUrl, getSiteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
-  const paths = ["", ...workSlugs.map((slug) => `/work/${slug}`)];
+  const paths = ["", ...workSlugs.map(workPath)];
 
   return locales.flatMap((locale) =>
     paths.map((path) => ({
-      url: `${getLocaleUrl(locale, siteUrl)}${path}`,
-      alternates: { languages: languageAlternates(path, siteUrl) },
+      url: getLocaleUrl(locale, siteUrl, path),
+      alternates: { languages: getLanguageAlternates(siteUrl, path) },
     })),
   );
 }

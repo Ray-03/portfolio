@@ -7,11 +7,11 @@ import { WorkArticle } from "@/components/portfolio/work-article";
 import { hasLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { composeWork } from "@/lib/portfolio/compose-work";
-import { isWorkSlug, portfolioBuildSlug, workSlugs } from "@/lib/portfolio/work-slugs";
+import { isWorkSlug, portfolioBuildSlug, workPath, workSlugs } from "@/lib/portfolio/work-slugs";
 import {
   buildWorkJsonLd,
+  getLanguageAlternates,
   getSiteUrl,
-  getWorkLanguageAlternates,
   getWorkUrl,
   ogLocale,
 } from "@/lib/seo";
@@ -33,7 +33,7 @@ export async function generateMetadata(
   if (!hasLocale(lang) || !isWorkSlug(slug)) return {};
 
   const dict = await getDictionary(lang);
-  const work = composeWork(dict, lang, slug);
+  const work = slug === "trainge" ? dict.portfolio.traingeWork : dict.portfolio.projects[slug];
   const siteUrl = getSiteUrl();
   const pageUrl = getWorkUrl(lang, slug, siteUrl);
   const title = `${work.name} | ${siteConfig.name}`;
@@ -44,7 +44,7 @@ export async function generateMetadata(
     description: work.description,
     alternates: {
       canonical: pageUrl,
-      languages: getWorkLanguageAlternates(slug, siteUrl),
+      languages: getLanguageAlternates(siteUrl, workPath(slug)),
     },
     openGraph: {
       type: "article",
@@ -75,9 +75,12 @@ export default async function WorkPage({
 
   const dict = await getDictionary(lang);
   const work = composeWork(dict, lang, slug);
+  const { originalImageLabel, closeScreenshotLabel } = dict.portfolio;
+  const screenshotLabels = { originalImageLabel, closeScreenshotLabel };
 
   return (
     <SiteShell
+      downloadCvLabel={dict.about.downloadCv}
       footerCredits={
         slug === portfolioBuildSlug ? (
           <p className="basis-full text-xs leading-relaxed">
@@ -94,7 +97,7 @@ export default async function WorkPage({
           description: work.description,
         })}
       />
-      <WorkArticle content={work} />
+      <WorkArticle content={work} screenshotLabels={screenshotLabels} />
     </SiteShell>
   );
 }
