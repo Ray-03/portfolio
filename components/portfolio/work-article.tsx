@@ -105,7 +105,9 @@ export function WorkArticle({
                         <WorkArticleMedia
                           images={gallery.images}
                           labels={screenshotLabels}
-                          className={gallery.twoColumns ? "max-w-[34rem] sm:grid-cols-2" : ""}
+                          className={gallery.featuredFirst
+                            ? "lg:grid-cols-2 [&>figure:first-child]:col-span-full"
+                            : gallery.twoColumns ? "max-w-[34rem] sm:grid-cols-2" : ""}
                         />
                         {gallery.note && (
                           <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">

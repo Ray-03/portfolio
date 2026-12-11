@@ -163,8 +163,16 @@ export const portfolio: Dictionary["portfolio"] = {
       caption: "在 Chromium 中截取的桌面场景，接近滚动驱动旋转的尾段。",
     },
     weddingHero: {
-      alt: "婚礼邀请首页，带有蓝色字母徽标和 Open Invitation 按钮。",
-      caption: "婚礼邀请演示版的首页。",
+      alt: "The Couple 部分展示标注为 John Doe 和 Jane Doe 的人物照片。",
+      caption: "婚礼邀请演示版中的新人介绍。",
+    },
+    weddingStory: {
+      alt: "Our Love Story 中的 The Promise 章节，配有婚戒照片。",
+      caption: "按章节讲述新人的故事。",
+    },
+    weddingCalendar: {
+      alt: "The Celebration 部分显示婚礼日期，以及按天、小时、分钟和秒计算的倒计时。",
+      caption: "婚礼日期与倒计时。",
     },
   },
   selectedWork: "精选作品",

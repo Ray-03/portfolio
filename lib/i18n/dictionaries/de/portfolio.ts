@@ -166,8 +166,16 @@ export const portfolio: Dictionary["portfolio"] = {
         "Desktop-Ansicht in Chromium gegen Ende der scrollgesteuerten Drehung.",
     },
     weddingHero: {
-      alt: "Startseite der Einladung mit blauem Monogramm und der Schaltfläche Open Invitation.",
-      caption: "Startseite der Demo-Einladung.",
+      alt: "Der Abschnitt The Couple mit Porträts von John Doe und Jane Doe.",
+      caption: "Vorstellung des Paares in der Demo-Einladung.",
+    },
+    weddingStory: {
+      alt: "Das Kapitel The Promise aus Our Love Story mit einem Foto der Eheringe.",
+      caption: "Die Geschichte des Paares, erzählt in Kapiteln.",
+    },
+    weddingCalendar: {
+      alt: "Der Abschnitt The Celebration zeigt das Hochzeitsdatum und einen Countdown in Tagen, Stunden, Minuten und Sekunden.",
+      caption: "Hochzeitsdatum und Countdown.",
     },
   },
   selectedWork: "Ausgewählte Projekte",

@@ -120,6 +120,11 @@ const workStories = {
 };
 
 const weddingCover = "/work-media/wedding-rsvp/overview/wedding-hero.webp";
+const weddingArticleImages = [
+  weddingCover,
+  "/work-media/wedding-rsvp/overview/wedding-story.webp",
+  "/work-media/wedding-rsvp/overview/wedding-calendar.webp",
+];
 const weddingInvitationScale = {
   en: "about 1,000 invitations",
   id: "sekitar 1.000 undangan",
@@ -190,7 +195,7 @@ for (const [locale, htmlLang, starLabels, contributionLabels] of [
           contributions[0][2].matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g),
           ([, src]) => src,
         );
-        assert.deepEqual(images, [weddingCover], path);
+        assert.deepEqual(images, weddingArticleImages, path);
       }
       assert.equal(
         html.includes("data-work-gallery"),
@@ -251,9 +256,9 @@ test("publishes sitemap alternates for all 24 localized pages", async () => {
   }
 });
 
-test("serves the active Wedding RSVP cover and retires unused assets", async () => {
+test("serves the active Wedding RSVP screenshots and retires unused assets", async () => {
   for (const [path, status] of [
-    [weddingCover, 200],
+    ...weddingArticleImages.map((image) => [image, 200]),
     ["/work-media/wedding-rsvp/gallery/wedding-hero.webp", 404],
     ["/work-media/wedding-rsvp/gallery/wedding-gallery-1.webp", 404],
     ["/tech-stack/zustand.svg", 404],

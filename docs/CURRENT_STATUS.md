@@ -1,5 +1,10 @@
 # Current status — 2026-12-11
 
+## Add Wedding Story and Calendar screenshots
+
+- Registered the supplied Story and Calendar screenshots and updated the metadata for the 1904 × 912 The Couple screenshot. The shared Work Detail gallery displays The Couple across the top, followed by Story and Calendar side by side from 1024 px and stacked at narrower widths. All three screenshots have localized captions and alt text.
+- Targeted ESLint, the production build, and all nine smoke tests passed. Chrome verified the gallery in all four locales at 390, 1023, 1024, and 1440 px, including image loads, layout, and the calendar screenshot’s keyboard dialog. The update is ready for visual review.
+
 ## Refocus the Wedding Invitation & RSVP case study
 
 - Updated the four `portfolio.ts` dictionaries to lead with about 1,000 wedding invitations and describe the original design, the two-week development and testing period, personal links for the two sessions, and how the Cloud Firestore RSVP list informed the headcount.

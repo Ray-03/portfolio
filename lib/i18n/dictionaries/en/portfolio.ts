@@ -163,8 +163,16 @@ export const portfolio = {
         "Desktop showcase captured in Chromium near the end of the scroll-driven turn.",
     },
     weddingHero: {
-      alt: "Invitation cover with a blue monogram and an Open Invitation button.",
-      caption: "Opening screen of the invitation demo.",
+      alt: "The Couple section with portraits labeled John Doe and Jane Doe.",
+      caption: "Meet the couple in the invitation demo.",
+    },
+    weddingStory: {
+      alt: "The Promise chapter of Our Love Story, with a photo of wedding rings.",
+      caption: "The couple’s story, told in chapters.",
+    },
+    weddingCalendar: {
+      alt: "The Celebration section with the wedding date and a countdown in days, hours, minutes, and seconds.",
+      caption: "Wedding date and countdown.",
     },
   },
   selectedWork: "Selected work",

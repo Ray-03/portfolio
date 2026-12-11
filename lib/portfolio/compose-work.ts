@@ -100,7 +100,9 @@ export function composeWork(
         id,
         heading: label,
         blocks: sections.map(({ id, label, body }) => ({ id, label, paragraphs: [body] })),
-        gallery: images.length > 0 ? { images } : undefined,
+        gallery: images.length > 0
+          ? { images, featuredFirst: slug === "wedding-rsvp" }
+          : undefined,
       };
     }),
   };

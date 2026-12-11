@@ -166,8 +166,16 @@ export const portfolio: Dictionary["portfolio"] = {
         "Adegan desktop direkam di Chromium menjelang akhir rotasi yang mengikuti scroll.",
     },
     weddingHero: {
-      alt: "Halaman pembuka undangan dengan monogram biru dan tombol Open Invitation.",
-      caption: "Halaman pembuka versi demo undangan.",
+      alt: "Bagian The Couple dengan potret berlabel John Doe dan Jane Doe.",
+      caption: "Perkenalan pasangan di versi demo undangan.",
+    },
+    weddingStory: {
+      alt: "Bab The Promise di bagian Our Love Story, dengan foto cincin pernikahan.",
+      caption: "Kisah pasangan yang diceritakan dalam beberapa bab.",
+    },
+    weddingCalendar: {
+      alt: "Bagian The Celebration menampilkan tanggal pernikahan dan hitung mundur dalam hari, jam, menit, dan detik.",
+      caption: "Tanggal pernikahan dan hitung mundur menuju acara.",
     },
   },
   selectedWork: "Karya pilihan",

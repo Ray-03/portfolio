@@ -41,6 +41,7 @@ type WorkContribution = {
   gallery?: {
     images: WorkMedia[];
     twoColumns?: boolean;
+    featuredFirst?: boolean;
     note?: string;
   };
 };
