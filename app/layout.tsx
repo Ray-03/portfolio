@@ -9,6 +9,7 @@ import {
 import type { ReactNode } from "react";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AnimusBackdrop } from "@/components/portfolio/animus-backdrop";
+import { PhoneSceneHost } from "@/components/portfolio/phone-scene-host";
 import { getPathLocale, localeHtmlLang } from "@/lib/i18n/config";
 import "./globals.css";
 
@@ -52,6 +53,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <div className="relative min-h-full">
             <AnimusBackdrop />
             {children}
+            <PhoneSceneHost />
           </div>
         </ThemeProvider>
         <Analytics />

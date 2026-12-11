@@ -1,20 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Component, type ReactNode, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { attachPhoneScene, hasPhoneScene, type PhoneSceneStatus } from "./phone-scene-host";
 import type { HomeContent } from "@/lib/portfolio/types";
 
-const PhoneCanvas = dynamic(
-  () =>
-    import("@/components/portfolio/phone-canvas").then((m) => m.PhoneCanvas),
-  { ssr: false, loading: PhonePlaceholder },
-);
-const TURN_START_OFFSET = 96;
-const TURN_END_OFFSET = 32;
 // Match Tailwind's md breakpoint so the hidden scene never mounts on mobile.
 const DESKTOP_QUERY = "(min-width: 48rem)";
-type SceneStatus = "idle" | "loading" | "ready" | "unavailable";
 
 function subscribeToDesktop(notify: () => void) {
   const query = window.matchMedia(DESKTOP_QUERY);
@@ -30,28 +21,9 @@ function PhonePlaceholder() {
   return (
     <div
       aria-hidden
-      className="aspect-[9/19] h-[42%] rotate-[-32deg] rounded-2xl border border-primary/40 bg-muted"
+      className="absolute aspect-[9/19] h-[42%] rotate-[-32deg] rounded-2xl border border-primary/40 bg-muted"
     />
   );
-}
-
-class PhoneSceneBoundary extends Component<
-  { children: ReactNode; onUnavailable: () => void },
-  { unavailable: boolean }
-> {
-  state = { unavailable: false };
-
-  static getDerivedStateFromError() {
-    return { unavailable: true };
-  }
-
-  componentDidCatch() {
-    this.props.onUnavailable();
-  }
-
-  render() {
-    return this.state.unavailable ? <PhonePlaceholder /> : this.props.children;
-  }
 }
 
 export function PhoneScroll({
@@ -68,38 +40,58 @@ export function PhoneScroll({
   techStack: ReactNode;
 }) {
   const introRef = useRef<HTMLDivElement>(null);
+  const parallaxRef = useRef<HTMLDivElement>(null);
   const skillsRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const slotRef = useRef<HTMLDivElement>(null);
   const desktop = useSyncExternalStore(subscribeToDesktop, isDesktop, () => false);
-  const [sceneStatus, setSceneStatus] = useState<SceneStatus>("idle");
-  const sceneActive = desktop && (sceneStatus === "loading" || sceneStatus === "ready");
+  const [sceneStatus, setSceneStatus] = useState<PhoneSceneStatus>("idle");
   const showSceneTrack = sceneStatus !== "unavailable";
 
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: [`start ${TURN_START_OFFSET}px`, `end ${TURN_END_OFFSET}px`],
-  });
-  const introOffset = useTransform(scrollYProgress, [0, 1], [0, -38]);
-  const enableSequence = useCallback(() => setSceneStatus("ready"), []);
-  const handleSceneUnavailable = useCallback(() => setSceneStatus("unavailable"), []);
-
   useEffect(() => {
-    if (!desktop || sceneStatus !== "idle") return;
+    if (!desktop) return;
     const scene = sceneRef.current;
-    if (!scene) return;
+    const slot = slotRef.current;
+    if (!scene || !slot) return;
+
+    let paintFrame = 0;
+    let cancelIdle: (() => void) | undefined;
+    let detach: (() => void) | undefined;
+    const start = () => {
+      detach = attachPhoneScene({ slot, intro: parallaxRef, track: trackRef, onStatus: setSceneStatus });
+    };
+    if (hasPhoneScene()) {
+      start();
+      return () => detach?.();
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         observer.disconnect();
-        setSceneStatus("loading");
+        // Let the opening text paint before importing the canvas and WebGL libraries.
+        paintFrame = requestAnimationFrame(() => {
+          paintFrame = requestAnimationFrame(() => {
+            if (typeof window.requestIdleCallback === "function") {
+              const idle = window.requestIdleCallback(start, { timeout: 1000 });
+              cancelIdle = () => window.cancelIdleCallback(idle);
+            } else {
+              start();
+            }
+          });
+        });
       },
       { rootMargin: "200px 0px" },
     );
     observer.observe(scene);
-    return () => observer.disconnect();
-  }, [desktop, sceneStatus]);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(paintFrame);
+      cancelIdle?.();
+      detach?.();
+    };
+  }, [desktop]);
 
   useEffect(() => {
     if (!desktop || !showSceneTrack) return;
@@ -126,10 +118,10 @@ export function PhoneScroll({
       <div className="relative">
         <div className="grid items-start gap-y-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-x-8 lg:gap-x-16">
           <div ref={introRef} className="min-w-0">
-            <motion.div
+            <div
+              ref={parallaxRef}
               data-phone-parallax="intro"
               className="relative motion-reduce:transform-none!"
-              style={{ y: sceneActive ? introOffset : 0 }}
             >
               {intro}
               {selectedWork}
@@ -139,7 +131,7 @@ export function PhoneScroll({
                   {children}
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
           <div
             ref={sceneRef}
@@ -162,13 +154,8 @@ export function PhoneScroll({
                 aria-label={desktop && sceneStatus === "ready" ? labels.animation : undefined}
                 className="relative flex h-full items-center justify-center"
               >
-                {sceneActive ? (
-                  <PhoneSceneBoundary onUnavailable={handleSceneUnavailable}>
-                    <PhoneCanvas progress={scrollYProgress} onSceneReady={enableSequence} />
-                  </PhoneSceneBoundary>
-                ) : (
-                  <PhonePlaceholder />
-                )}
+                {sceneStatus !== "ready" && <PhonePlaceholder />}
+                <div ref={slotRef} className="absolute inset-0" />
                 <span role="status" hidden={!desktop} className="absolute bottom-0 text-center text-sm text-muted-foreground">
                   {sceneStatus === "loading" ? labels.loading : null}
                   {sceneStatus === "unavailable" ? labels.unavailable : null}
