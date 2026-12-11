@@ -1,29 +1,40 @@
-import type { Locale } from "@/lib/i18n/config";
+import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
-import type { Certification, HomeContent } from "@/lib/portfolio/types";
+import type { Certification, CertificationGroup, HomeContent } from "@/lib/portfolio/types";
 import { getWorkPreview } from "@/lib/portfolio/work-media";
 import {
   portfolioBuildSlug,
   selectedWorkSlugs,
-  type WorkSlug,
+  workPath,
 } from "@/lib/portfolio/work-slugs";
 import { workProjects } from "@/lib/portfolio/work-projects";
 import { siteConfig } from "@/lib/site";
 
-export function workPath(locale: Locale, slug: WorkSlug) {
-  return `/${locale}/work/${slug}`;
+function groupCertifications(certifications: Certification[]): CertificationGroup[] {
+  const groups = new Map<string, CertificationGroup>();
+  for (const certification of certifications) {
+    const { issuer } = certification;
+    const key = issuer.trim().toLocaleLowerCase();
+    const group = groups.get(key);
+    if (group) {
+      group.certifications.push(certification);
+    } else {
+      groups.set(key, { key, issuer, certifications: [certification] });
+    }
+  }
+  return [...groups.values()];
 }
 
 export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
-  const portfolioBuild = {
-    href: workPath(locale, portfolioBuildSlug),
-    label: dict.portfolio.projects[portfolioBuildSlug].name,
-  };
-
   return {
     name: siteConfig.name,
     role: dict.about.role,
     lead: dict.about.lead,
+    phoneLabels: {
+      animation: dict.a11y.phoneAnimation,
+      loading: dict.phonePreview.loadingScene,
+      unavailable: dict.phonePreview.unavailable,
+    },
     links: [
       {
         key: "contact-linkedin",
@@ -48,11 +59,14 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
       },
     ],
     selectedWorkTitle: dict.portfolio.selectedWork,
-    portfolioBuild,
+    portfolioBuild: {
+      href: localePath(locale, workPath(portfolioBuildSlug)),
+      ...dict.about.portfolioBuild,
+    },
     works: selectedWorkSlugs.map((slug) => {
       const project = dict.portfolio.projects[slug];
       return {
-        href: workPath(locale, slug),
+        href: localePath(locale, workPath(slug)),
         name: project.name,
         company: project.company,
         description: project.description,
@@ -63,11 +77,10 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
     }),
     techStackLabel: dict.about.techStackLabel,
     techStackGroups: dict.about.techStackGroups,
-    skillsLabel: dict.about.skillsLabel,
-    skills: Object.entries(dict.about.skills).map(([id, copy]) => ({
+    expertiseLabel: dict.about.expertiseLabel,
+    expertise: Object.entries(dict.about.expertise).map(([id, copy]) => ({
       id,
       ...copy,
-      workLink: id === "ai" ? portfolioBuild : undefined,
     })),
     educationLabel: dict.about.educationLabel,
     education: dict.about.education,
@@ -78,15 +91,7 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
       value: item.value,
     })),
     certificationLabels: dict.about.certificationLabels,
-    certifications: (dict.about.certifications as Certification[]).map((item) => ({
-      name: item.name,
-      issuer: item.issuer,
-      date: item.date,
-      credentialId: item.credentialId,
-      skills: item.skills,
-      url: item.url,
-      expires: item.expires,
-    })),
+    certificationGroups: groupCertifications(dict.about.certifications),
     testimonials: {
       ...dict.about.testimonials,
       recommendations: dict.about.recommendations,

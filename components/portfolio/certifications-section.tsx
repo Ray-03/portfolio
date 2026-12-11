@@ -1,48 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import type { Certification } from "@/lib/portfolio/types";
-
-const masonryStyle: React.CSSProperties = {
-  columnGap: "1rem",
-};
-
-const masonryItemStyle: React.CSSProperties = {
-  breakInside: "avoid",
-  marginBottom: "1rem",
-};
-
-type CertificationGroup = {
-  key: string;
-  issuer: string;
-  certifications: Certification[];
-};
-
-function getIssuerKey(issuer: string) {
-  return issuer.trim().toLocaleLowerCase();
-}
-
-function groupByIssuer(certifications: Certification[]): CertificationGroup[] {
-  const groups = new Map<string, CertificationGroup>();
-  for (const certification of certifications) {
-    const key = getIssuerKey(certification.issuer);
-    const group = groups.get(key);
-    if (group) {
-      group.certifications.push(certification);
-    } else {
-      groups.set(key, {
-        key,
-        issuer: certification.issuer,
-        certifications: [certification],
-      });
-    }
-  }
-  return Array.from(groups.values());
-}
+import type { CertificationGroup } from "@/lib/portfolio/types";
 
 function renderCertCard(group: CertificationGroup) {
   return (
-    <div key={group.key} style={masonryItemStyle}>
+    <div key={group.key} className="mb-4 break-inside-avoid">
       <article className="rounded-md border border-border bg-card p-4">
         <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
           {group.issuer}
@@ -53,7 +16,7 @@ function renderCertCard(group: CertificationGroup) {
               key={`${cert.name}-${cert.date}-${cert.credentialId ?? ""}-${index}`}
               className={index > 0 ? "border-t border-border pt-3" : ""}
             >
-              <p className="font-medium text-foreground">
+              <p className="text-base leading-[1.6] font-medium wrap-anywhere text-foreground">
                 {cert.url ? (
                   <a
                     href={cert.url}
@@ -73,7 +36,7 @@ function renderCertCard(group: CertificationGroup) {
                 </p>
               )}
               {!!cert.skills?.length && (
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   {cert.skills.join(" · ")}
                 </p>
               )}
@@ -87,50 +50,36 @@ function renderCertCard(group: CertificationGroup) {
 
 export function CertificationsSection({
   title,
-  certifications,
+  groups,
   moreLabel,
   lessLabel,
 }: {
   title: string;
-  certifications: Certification[];
+  groups: CertificationGroup[];
   moreLabel: string;
   lessLabel: string;
 }) {
   const [showAllGroups, setShowAllGroups] = useState(false);
 
-  if (certifications.length === 0) return null;
+  if (groups.length === 0) return null;
 
-  const groups = groupByIssuer(certifications);
   const initialGroupCount = 3;
   const visibleGroups = showAllGroups
     ? groups
     : groups.slice(0, initialGroupCount);
 
   return (
-    <div className="mt-4">
-      <style>{`
-        .cert-masonry {
-          column-count: 3;
-          column-gap: 1rem;
-        }
-        @media (max-width: 1024px) {
-          .cert-masonry {
-            column-count: 2;
-          }
-        }
-        @media (max-width: 640px) {
-          .cert-masonry {
-            column-count: 1;
-          }
-        }
-      `}</style>
+    <div className="mt-4 @container/certifications">
       <h3
         id="certifications-heading"
-        className="mb-4 text-sm font-medium text-foreground"
+        className="mb-4 font-sans text-base font-semibold tracking-normal text-foreground"
       >
         {title}
       </h3>
-      <div id="certification-list" className="cert-masonry" style={masonryStyle}>
+      <div
+        id="certification-list"
+        className="columns-1 gap-4 @[34rem]/certifications:columns-2 @[54rem]/certifications:columns-3"
+      >
         {visibleGroups.map(renderCertCard)}
       </div>
       {groups.length > initialGroupCount && (
@@ -139,7 +88,7 @@ export function CertificationsSection({
           aria-expanded={showAllGroups}
           aria-controls="certification-list"
           onClick={() => setShowAllGroups((expanded) => !expanded)}
-          className="mt-4 w-fit cursor-pointer rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          className="mt-4 min-h-11 w-fit cursor-pointer rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
           {showAllGroups ? lessLabel : moreLabel}
         </button>

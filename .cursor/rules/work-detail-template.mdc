@@ -1,0 +1,8 @@
+---
+description: Apply the shared Trainge article template to every portfolio Work Detail page
+alwaysApply: true
+---
+
+# Work Detail template
+
+Follow the Work Detail section of `AGENTS.md` for all existing and new project detail pages. Render every localized project with `WorkArticle` and supply its content through `composeWork`.

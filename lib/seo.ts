@@ -1,4 +1,5 @@
-import { defaultLocale, localeHtmlLang, type Locale } from "@/lib/i18n/config";
+import { defaultLocale, localeHtmlLang, localePath, locales, type Locale } from "@/lib/i18n/config";
+import { workPath, type WorkSlug } from "@/lib/portfolio/work-slugs";
 import { siteConfig } from "@/lib/site";
 
 export const ogLocale: Record<Locale, string> = {
@@ -20,32 +21,21 @@ export function getSiteUrl() {
   return "http://localhost:3000";
 }
 
-export function getLocaleUrl(locale: Locale, siteUrl = getSiteUrl()) {
-  return `${siteUrl}/${locale}`;
+export function getLocaleUrl(locale: Locale, siteUrl = getSiteUrl(), path = "") {
+  return `${siteUrl}${localePath(locale, path)}`;
 }
 
-export function getLanguageAlternates(siteUrl = getSiteUrl()) {
+export function getLanguageAlternates(siteUrl = getSiteUrl(), path = "") {
   return {
-    en: getLocaleUrl("en", siteUrl),
-    id: getLocaleUrl("id", siteUrl),
-    "zh-CN": getLocaleUrl("zh", siteUrl),
-    de: getLocaleUrl("de", siteUrl),
-    "x-default": getLocaleUrl("en", siteUrl),
+    ...Object.fromEntries(
+      locales.map((locale) => [localeHtmlLang[locale], getLocaleUrl(locale, siteUrl, path)]),
+    ),
+    "x-default": getLocaleUrl(defaultLocale, siteUrl, path),
   };
 }
 
-export function getWorkUrl(locale: Locale, slug: string, siteUrl = getSiteUrl()) {
-  return `${getLocaleUrl(locale, siteUrl)}/work/${slug}`;
-}
-
-export function getWorkLanguageAlternates(slug: string, siteUrl = getSiteUrl()) {
-  return {
-    en: getWorkUrl("en", slug, siteUrl),
-    id: getWorkUrl("id", slug, siteUrl),
-    "zh-CN": getWorkUrl("zh", slug, siteUrl),
-    de: getWorkUrl("de", slug, siteUrl),
-    "x-default": getWorkUrl("en", slug, siteUrl),
-  };
+export function getWorkUrl(locale: Locale, slug: WorkSlug, siteUrl = getSiteUrl()) {
+  return getLocaleUrl(locale, siteUrl, workPath(slug));
 }
 
 export function buildPersonJsonLd(locale: Locale, description: string) {
@@ -106,7 +96,7 @@ export function buildPersonJsonLd(locale: Locale, description: string) {
 
 export function buildWorkJsonLd(input: {
   locale: Locale;
-  slug: string;
+  slug: WorkSlug;
   name: string;
   description: string;
 }) {

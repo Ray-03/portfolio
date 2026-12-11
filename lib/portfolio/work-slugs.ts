@@ -21,3 +21,7 @@ export const selectedWorkSlugs = [
 export function isWorkSlug(value: string): value is WorkSlug {
   return (workSlugs as readonly string[]).includes(value);
 }
+
+export function workPath(slug: WorkSlug) {
+  return `/work/${slug}`;
+}

@@ -8,7 +8,7 @@ import {
   Vector3,
 } from "three";
 import type { GLTFLoader } from "three-stdlib";
-import type { PhoneSceneBackdrop } from "./phone-oob";
+import type { PhoneSceneBackdrop } from "./phone-screen-pass";
 
 const BACKDROP_URL = "/models/empire_state_building-opt-balanced.glb?v=6ddfa39e717e";
 const JOIN_OVERLAP = 0.035;

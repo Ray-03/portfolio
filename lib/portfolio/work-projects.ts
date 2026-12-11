@@ -13,7 +13,7 @@ export const workProjects: Record<WorkSlug, WorkProjectMetadata> = {
   },
   trainge: {
     logo: "/work-logos/trainge.jpg",
-    productUrl: "https://trainge.com/en/calendar",
+    productUrl: "https://trainge.com/tw/home",
     productLinkKey: "trainge",
   },
   "shopee-scale-and-seo": {

@@ -30,7 +30,7 @@ export function SelectedWork({ title, works, portfolioBuild }: {
                 <div className="min-w-0">
                   <p className="text-xs text-muted-foreground">{work.company}</p>
                   <h3 className="mt-0.5 font-heading text-xl leading-tight font-semibold text-foreground group-hover:text-primary">{work.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{work.description}</p>
+                  <p className="mt-2 text-base leading-[1.6] text-foreground">{work.description}</p>
                   <div className="mt-3 flex items-end justify-between gap-3">
                     {work.result && (
                       <dl className="min-w-0">
@@ -58,7 +58,7 @@ export function SelectedWork({ title, works, portfolioBuild }: {
                     sizes="(min-width: 1024px) min(25vw, 48rem), (min-width: 768px) 56vw, (min-width: 640px) min(90vw, 36rem), calc(100vw - 2.5rem)"
                     className="mx-auto h-auto w-full max-w-xl rounded-sm border border-border shadow-sm lg:max-w-3xl"
                   />
-                  <figcaption className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-muted-foreground lg:max-w-3xl">
+                  <figcaption className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground lg:max-w-3xl">
                     {work.preview.caption}
                   </figcaption>
                 </figure>

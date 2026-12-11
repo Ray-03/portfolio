@@ -1,121 +1,62 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { useTheme } from "next-themes";
-import Particles, { ParticlesProvider } from "@tsparticles/react";
-import { loadSlim } from "@tsparticles/slim";
-import type { Container, ISourceOptions } from "@tsparticles/engine";
+import { useEffect, useState, useSyncExternalStore, type ComponentType } from "react";
 
-const compactNetwork = "(max-width: 767px)";
-const SCROLL_IDLE_MS = 220;
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
-function subscribeToWidth(notify: () => void) {
-  const query = window.matchMedia(compactNetwork);
+function subscribeToMotion(notify: () => void) {
+  const query = window.matchMedia(REDUCED_MOTION);
   query.addEventListener("change", notify);
   return () => query.removeEventListener("change", notify);
 }
 
-function networkOptions(light: boolean, compact: boolean): ISourceOptions {
-  const ink = light ? "#243D58" : "#D3E9FF";
-  const line = light ? "#537A9F" : "#8ABFED";
-
-  return {
-    fullScreen: { enable: false },
-    fpsLimit: 30,
-    detectRetina: false,
-    pauseOnBlur: true,
-    motion: {
-      disable: false,
-      reduce: { factor: 1, value: false },
-    },
-    interactivity: {
-      detectsOn: "window",
-      events: {
-        onHover: { enable: true, mode: "grab" },
-      },
-      modes: {
-        grab: {
-          distance: 200,
-          links: { opacity: 0.34, color: line },
-        },
-      },
-    },
-    particles: {
-      number: {
-        value: compact ? 50 : 150,
-      },
-      color: { value: ink },
-      opacity: { value: light ? 0.2 : 0.18 },
-      size: { value: { min: 1, max: 1.6 } },
-      links: {
-        enable: true,
-        distance: 190,
-        color: line,
-        opacity: light ? 0.26 : 0.22,
-        width: 1,
-      },
-      move: {
-        enable: true,
-        speed: 0.15,
-        direction: "none",
-        outModes: { default: "bounce" },
-      },
-    },
-  };
-}
-
-function ArchiveNetwork() {
-  const { resolvedTheme } = useTheme();
-  const light = resolvedTheme === "light";
-  const compact = useSyncExternalStore(
-    subscribeToWidth,
-    () => window.matchMedia(compactNetwork).matches,
-    () => false,
-  );
-  const options = useMemo(() => networkOptions(light, compact), [light, compact]);
-  const [network, setNetwork] = useState<Container>();
-  const onNetworkLoaded = useCallback((container?: Container) => {
-    setNetwork(container);
-  }, []);
-
-  useEffect(() => {
-    if (!network) return;
-
-    let resumeTimer: number | undefined;
-    const onScroll = () => {
-      network.pause();
-      window.clearTimeout(resumeTimer);
-      resumeTimer = window.setTimeout(() => {
-        if (document.visibilityState === "visible") network.play();
-      }, SCROLL_IDLE_MS);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.clearTimeout(resumeTimer);
-    };
-  }, [network]);
-
-  return (
-    <Particles
-      id="archive-network"
-      className="fixed inset-0"
-      options={options}
-      particlesLoaded={onNetworkLoaded}
-    />
-  );
+function prefersReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION).matches;
 }
 
 export function AnimusBackdrop() {
+  const reducedMotion = useSyncExternalStore(subscribeToMotion, prefersReducedMotion, () => true);
+  const [Network, setNetwork] = useState<ComponentType<{ reducedMotion: boolean }>>();
+
+  useEffect(() => {
+    if (Network) return;
+
+    let cancelled = false;
+    let cancelIdle: (() => void) | undefined;
+    const loadNetwork = () => {
+      void import("./archive-network").then(({ ArchiveNetworkProvider }) => {
+        if (!cancelled) setNetwork(() => ArchiveNetworkProvider);
+      }, () => {
+        // The static backdrop is already visible if the animation cannot load.
+      });
+    };
+    const schedule = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        const idle = window.requestIdleCallback(loadNetwork, { timeout: 1500 });
+        cancelIdle = () => window.cancelIdleCallback(idle);
+      } else {
+        const timer = window.setTimeout(loadNetwork);
+        cancelIdle = () => window.clearTimeout(timer);
+      }
+    };
+
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+
+    return () => {
+      cancelled = true;
+      cancelIdle?.();
+      window.removeEventListener("load", schedule);
+    };
+  }, [Network]);
+
   return (
     <>
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
         <div className="animus-vignette absolute inset-0" />
-        <ParticlesProvider init={loadSlim}>
-          <ArchiveNetwork />
-        </ParticlesProvider>
+        {Network && <Network reducedMotion={reducedMotion} />}
       </div>
-      <div aria-hidden className="pointer-events-none fixed inset-0 z-30">
+      <div aria-hidden className="animus-texture pointer-events-none fixed inset-0 z-30">
         <div className="animus-grain absolute inset-0" />
         <div className="animus-scanlines absolute inset-0" />
       </div>

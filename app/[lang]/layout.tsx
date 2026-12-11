@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { I18nProvider } from "@/components/i18n/i18n-provider";
-import { LocaleFontScope } from "@/components/i18n/locale-font-scope";
-import { SiteHeader } from "@/components/portfolio/site-header";
+import { DocumentLanguage } from "@/components/i18n/document-language";
+import { SiteFrame } from "@/components/portfolio/site-frame";
 import {
   hasLocale,
-  localeHtmlLang,
   locales,
 } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -79,31 +77,15 @@ export default async function LangLayout({
 
   const dict = await getDictionary(lang);
 
-  const content = (
-    <div
-      lang={localeHtmlLang[lang]}
-      className="relative flex min-h-svh flex-col font-sans [--site-gutter:1.25rem] sm:[--site-gutter:2rem] xl:[--site-gutter:3rem] 2xl:[--site-gutter:4rem]"
-    >
-      <SiteHeader locale={lang} />
-      <div
-        id="main-content"
-        tabIndex={-1}
-        className="flex flex-1 flex-col outline-none"
-      >
-        {children}
-      </div>
-    </div>
-  );
-
   return (
-    <I18nProvider key={lang} locale={lang} dict={dict}>
+    <DocumentLanguage key={lang} locale={lang}>
       <a
         href="#main-content"
         className="absolute left-4 top-4 z-100 -translate-y-16 bg-primary px-4 py-2 text-sm text-primary-foreground transition focus:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {dict.a11y.skipToContent}
       </a>
-      <LocaleFontScope locale={lang}>{content}</LocaleFontScope>
-    </I18nProvider>
+      <SiteFrame locale={lang} labels={dict.a11y} localized>{children}</SiteFrame>
+    </DocumentLanguage>
   );
 }

@@ -24,31 +24,26 @@ export type WorkMedia = {
   alt: string;
   caption: string;
   label?: string;
-  section?: "problem" | "solution" | "room-calendar" | "proof";
+  section?: "problem" | "solution" | "result" | "room-calendar" | "proof" | "self-training-action";
 };
 
-export type WorkShowcaseSection =
-  | "problem"
-  | "role"
-  | "solution"
-  | "result"
-  | "proof"
-  | "venue-booking"
-  | "room-calendar"
-  | "body-composition"
-  | "technical-seo";
-
-export type WorkSection = {
-  id: string;
-  label: string;
-  body: string;
-  feature?: true;
+export type ScreenshotLabels = {
+  originalImageLabel: string;
+  closeScreenshotLabel: string;
 };
 
-export type WorkSectionGroup = {
+type WorkContribution = {
   id: string;
-  label: string;
-  sections: WorkSection[];
+  heading: string;
+  navLabel?: string;
+  blocks: { id?: string; label: string; paragraphs: string[] }[];
+  productLink?: { href: string; label: string };
+  gallery?: {
+    images: WorkMedia[];
+    twoColumns?: boolean;
+    featuredFirst?: boolean;
+    note?: string;
+  };
 };
 
 export type Certification = {
@@ -59,6 +54,12 @@ export type Certification = {
   skills?: string[];
   url?: string;
   expires?: string;
+};
+
+export type CertificationGroup = {
+  key: string;
+  issuer: string;
+  certifications: Certification[];
 };
 
 export type Recommendation = {
@@ -81,8 +82,13 @@ export type HomeContent = {
   role: string;
   lead: string;
   links: TextLink[];
+  phoneLabels: {
+    animation: string;
+    loading: string;
+    unavailable: string;
+  };
   selectedWorkTitle: string;
-  portfolioBuild: { href: string; label: string };
+  portfolioBuild: { href: string; label: string; description: string };
   works: WorkSummary[];
   techStackLabel: string;
   techStackGroups: {
@@ -97,12 +103,11 @@ export type HomeContent = {
     gameDevelopment: string;
     ai: string;
   };
-  skillsLabel: string;
-  skills: {
+  expertiseLabel: string;
+  expertise: {
     id: string;
     label: string;
     detail: string;
-    workLink?: { href: string; label: string };
   }[];
   educationLabel: string;
   education: string;
@@ -115,7 +120,7 @@ export type HomeContent = {
     more: string;
     less: string;
   };
-  certifications: Certification[];
+  certificationGroups: CertificationGroup[];
   testimonials: {
     title: string;
     description: string;
@@ -137,28 +142,10 @@ export type WorkContent = {
   name: string;
   company: string;
   productLink?: { href: string; label: string; note: string };
-  media: WorkMedia[];
-  showcase?: WorkMedia;
-  sectionShowcases?: Partial<Record<WorkShowcaseSection, WorkMedia>>;
-  showcaseStack?: {
-    before: WorkMedia;
-    after: WorkMedia;
-    calendar: WorkMedia;
-    agenda: WorkMedia;
-  };
   description: string;
   stackLabel: string;
   stack: string;
-  metrics?: Metric[];
-  sections: (WorkSection | WorkSectionGroup)[];
-};
-
-export type MissingContent = {
-  kicker: string;
-  title: string;
-  lead: string;
-  homeHref: string;
-  homeLabel: string;
-  pathLabel: string;
-  pathname: string;
+  contentsLabel: string;
+  details: Metric[];
+  contributions: WorkContribution[];
 };

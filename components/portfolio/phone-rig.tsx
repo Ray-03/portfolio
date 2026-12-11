@@ -2,7 +2,7 @@
 
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import type { MotionValue } from "framer-motion";
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { type Group, MathUtils, type Mesh, type PerspectiveCamera } from "three";
 import {
   createPhoneFraming,
@@ -15,10 +15,11 @@ import {
   type PhoneViewport,
 } from "./phone-framing";
 import { usePhoneModelLoader } from "./phone-model-loader";
-import { PHONE_LIGHT_LAYERS } from "./phone-oob";
-import { PhoneCharacter } from "./phone-oob-character";
+import { PHONE_LIGHT_LAYERS } from "./phone-screen-materials";
 
 const PHONE_URL = "/models/phone.glb?v=b28669a71576";
+const DETAIL_LOAD_PROGRESS = 0.1;
+const PhoneCharacter = lazy(() => import("./phone-oob-character"));
 
 export type PhoneSequenceProps = {
   progress: MotionValue<number>;
@@ -39,6 +40,7 @@ export function PhoneRig(props: PhoneRigProps) {
     return { cloned, screen };
   }, [scene]);
   const progress = "progress" in props ? props.progress : undefined;
+  const [detailsRequested, setDetailsRequested] = useState(false);
   const sceneReady = useRef(false);
   const subjectFrameRef = useRef<PhoneSubjectFrame[]>([]);
   const emergence = useRef(progress ? 0 : 1);
@@ -48,13 +50,22 @@ export function PhoneRig(props: PhoneRigProps) {
   useEffect(() => {
     if (!progress) return;
 
-    let previousTurn = getPhoneTurnProgress(progress.get());
-    return progress.on("change", (value) => {
+    let previousTurn = -1;
+    const update = (value: number) => {
       const turn = getPhoneTurnProgress(value);
       if (turn === previousTurn) return;
+      if (previousTurn < DETAIL_LOAD_PROGRESS && turn >= DETAIL_LOAD_PROGRESS) {
+        setDetailsRequested(true);
+      }
       previousTurn = turn;
       invalidate();
-    });
+    };
+    const initialFrame = requestAnimationFrame(() => update(progress.get()));
+    const unsubscribe = progress.on("change", update);
+    return () => {
+      cancelAnimationFrame(initialFrame);
+      unsubscribe();
+    };
   }, [progress, invalidate]);
 
   useFrame(({ camera }) => {
@@ -75,7 +86,7 @@ export function PhoneRig(props: PhoneRigProps) {
       getPhoneTurnProgress(props.progress.get()),
       subjectFrameRef.current,
     );
-    if (!sceneReady.current && subjectFrameRef.current.length > 0) {
+    if (!sceneReady.current) {
       sceneReady.current = true;
       props.onSceneReady();
     }
@@ -89,7 +100,7 @@ export function PhoneRig(props: PhoneRigProps) {
     >
       <group position={[0, PHONE_Y_CENTER, 0]}>
         <primitive object={cloned} />
-        {screen?.isMesh && (
+        {screen?.isMesh && (!progress || detailsRequested) && (
           <Suspense fallback={null}>
             <PhoneCharacter phone={cloned} screen={screen} emergence={emergence} subjectFrameRef={subjectFrameRef} />
           </Suspense>

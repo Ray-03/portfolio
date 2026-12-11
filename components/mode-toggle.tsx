@@ -3,7 +3,6 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
-import { useI18n } from "@/components/i18n/i18n-provider";
 
 const subscribe = () => () => {};
 
@@ -31,8 +30,7 @@ export function ThemeToggleButton({
   );
 }
 
-export function ModeToggle() {
-  const { dict } = useI18n();
+export function ModeToggle({ lightLabel, darkLabel }: { lightLabel: string; darkLabel: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(subscribe, () => true, () => false);
   const isDark = mounted && resolvedTheme === "dark";
@@ -41,8 +39,8 @@ export function ModeToggle() {
     <ThemeToggleButton
       isDark={isDark}
       onToggle={() => setTheme(isDark ? "light" : "dark")}
-      lightLabel={dict.a11y.switchToLight}
-      darkLabel={dict.a11y.switchToDark}
+      lightLabel={lightLabel}
+      darkLabel={darkLabel}
     />
   );
 }

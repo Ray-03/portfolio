@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
-import type { WorkMedia, WorkShowcaseSection } from "@/lib/portfolio/types";
+import type { WorkMedia } from "@/lib/portfolio/types";
 
 export type WorkMediaAsset = Pick<
   WorkMedia,
@@ -11,11 +11,4 @@ export type WorkMediaAsset = Pick<
 export type WorkMediaConfig = {
   preview?: WorkMediaAsset;
   article: WorkMediaAsset[];
-  sectionShowcases?: Partial<Record<WorkShowcaseSection, WorkMediaAsset>>;
-  showcaseStack?: {
-    before: WorkMediaAsset;
-    after: WorkMediaAsset;
-    calendar: WorkMediaAsset;
-    agenda: WorkMediaAsset;
-  };
 };

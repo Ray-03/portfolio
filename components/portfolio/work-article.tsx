@@ -1,201 +1,129 @@
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { WorkArticleContents } from "@/components/portfolio/work-article-contents";
+import { WorkBackLink, WorkProductLink } from "@/components/portfolio/work-article-links";
 import { WorkArticleMedia } from "@/components/portfolio/work-article-media";
-import { WorkArticleScrollStack } from "@/components/portfolio/work-article-scroll-stack";
-import { WorkArticleShowcase } from "@/components/portfolio/work-article-showcase";
-import type { WorkContent, WorkMedia, WorkSection } from "@/lib/portfolio/types";
+import type { ScreenshotLabels, WorkContent } from "@/lib/portfolio/types";
 
-function WorkDetail({
-  section,
-  media,
-  nested = false,
-  hideMediaOnDesktop = false,
-}: {
-  section: WorkSection;
-  media: WorkMedia[];
-  nested?: boolean;
-  hideMediaOnDesktop?: boolean;
-}) {
-  const Heading = nested ? "h3" : "h2";
-  const headingId = `${section.id}-heading`;
-  const sectionMedia = media.filter((image) => image.section === section.id);
+const prose = "max-w-[68ch] text-base leading-[1.7] text-foreground";
+const productLinkClass = "focus-visible:outline-offset-4";
+
+function ContributionText({ id, label, paragraphs }: { id?: string; label: string; paragraphs: string[] }) {
   return (
-    <section
-      id={section.id}
-      aria-labelledby={headingId}
-      className="w-full min-w-0 scroll-mt-8"
-    >
-      <Heading
-        id={headingId}
-        className={
-          section.feature
-            ? "font-heading text-3xl font-medium text-foreground"
-            : "font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase"
-        }
-      >
-        {section.label}
-      </Heading>
-      <WorkArticleMedia
-        images={sectionMedia}
-        className={hideMediaOnDesktop ? "mt-4 lg:hidden" : "mt-4"}
-      />
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/85">
-        {section.body}
-      </p>
-    </section>
+    <div id={id} className={id ? "scroll-mt-6" : undefined}>
+      <h3 id={id ? `${id}-heading` : undefined} className="text-sm font-semibold text-foreground">{label}</h3>
+      {paragraphs.map((paragraph) => (
+        <p key={paragraph} className={`mt-2 ${prose}`}>{paragraph}</p>
+      ))}
+    </div>
   );
 }
 
-export function WorkArticle({ content }: { content: WorkContent }) {
-  const features = content.sections.filter((section) => "sections" in section || section.feature);
-  const isShowcaseStackSection = (section: WorkSection) =>
-    Boolean(
-      content.showcaseStack &&
-      Object.values(content.showcaseStack).some((image) => image.section === section.id),
-    );
-  const inlineShowcase = content.media.find(
-    (image) => image.src === content.showcase?.src && !image.section,
-  );
-
+export function WorkArticle({
+  content,
+  screenshotLabels,
+}: {
+  content: WorkContent;
+  screenshotLabels: ScreenshotLabels;
+}) {
+  const { details, contributions, productLink } = content;
   return (
-    <article
-      className={
-        content.showcase
-          ? "grid w-full min-w-0 gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)] lg:gap-16"
-          : "w-full min-w-0"
-      }
-    >
-      <div className="min-w-0">
-        <Link
-          href={content.backHref}
-          className="font-mono text-[11px] tracking-[0.16em] text-primary uppercase"
-        >
-          {content.backLabel}
-        </Link>
-        <p className="mt-6 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-          {content.company}
-        </p>
-        <h1 className="mt-2 font-heading text-4xl font-medium leading-[1.05] tracking-[0.03em] text-foreground sm:text-5xl">
-          {content.name}
-        </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/85">
-          {content.description}
-        </p>
-        {content.productLink && (
-          <div className="mt-6 max-w-xl border-t border-border pt-4">
-            <a
-              href={content.productLink.href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              {content.productLink.label}
-              <ArrowUpRight aria-hidden className="size-4" />
-            </a>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {content.productLink.note}
-            </p>
-          </div>
-        )}
-        {inlineShowcase ? (
-          <div className="lg:hidden">
-            <WorkArticleMedia images={[inlineShowcase]} />
-          </div>
-        ) : (
-          <WorkArticleMedia images={content.media.filter((image) => !image.section)} />
-        )}
-        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          <span className="font-semibold text-foreground">{content.stackLabel}</span>{" "}
-          {content.stack}
-        </p>
-        {features.length > 0 && (
-          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-primary">
-            {features.map((feature) => (
-              <li key={feature.id}>
-                <a
-                  href={`#${feature.id}`}
-                  className="underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
-                >
-                  {feature.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-        {content.metrics && content.metrics.length > 0 && (
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {content.metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-lg border border-border bg-card p-4"
-              >
-                <p className="text-[11px] tracking-[0.14em] uppercase text-muted-foreground">
-                  {metric.label}
-                </p>
-                <p className="mt-1 text-xl font-medium text-foreground">
-                  {metric.value}
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
-        <div className="mt-14 grid min-w-0 gap-10">
-          {content.sections.map((section) => "sections" in section ? (
-            <section
-              key={section.id}
-              id={section.id}
-              aria-labelledby={`${section.id}-heading`}
-              className="min-w-0 scroll-mt-8"
-            >
-              <h2
-                id={`${section.id}-heading`}
-                className="font-heading text-3xl font-medium text-foreground"
-              >
-                {section.label}
-              </h2>
-              <div className="mt-5 grid min-w-0 gap-8">
-                {section.sections.map((detail) => (
-                  <WorkDetail
-                    key={detail.id}
-                    section={detail}
-                    media={content.media}
-                    nested
-                    hideMediaOnDesktop={isShowcaseStackSection(detail)}
-                  />
-                ))}
-              </div>
-            </section>
-          ) : (
-            <WorkDetail
-              key={section.id}
-              section={section}
-              media={content.media}
-              hideMediaOnDesktop={isShowcaseStackSection(section)}
-            />
-          ))}
-        </div>
-      </div>
-      {content.showcase && (
-        <aside aria-label={`${content.name} preview`} className="hidden min-w-0 lg:block">
-          {content.showcaseStack ? (
-            <WorkArticleScrollStack
-              before={content.showcaseStack.before}
-              after={content.showcaseStack.after}
-              calendar={content.showcaseStack.calendar}
-              agenda={content.showcaseStack.agenda}
-            />
-          ) : (
-            <div className="sticky top-28 pt-8">
-              {content.sectionShowcases ? (
-                <WorkArticleShowcase
-                  fallback={content.showcase}
-                  sectionShowcases={content.sectionShowcases}
-                />
-              ) : (
-                <WorkArticleMedia images={[content.showcase]} className="mt-0" />
-              )}
+    <article data-work-article className="mx-auto w-full max-w-[88rem]">
+      <header className="grid gap-7 border-b border-border pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,21rem)] lg:gap-12 lg:pb-12">
+        <div className="min-w-0">
+          <WorkBackLink
+            href={content.backHref}
+            label={content.backLabel}
+            className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          />
+          <p className="mt-6 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+            {content.company}
+          </p>
+          <h1 className="mt-2 max-w-[24ch] font-heading text-4xl leading-[1.08] font-medium wrap-anywhere text-foreground sm:text-[2.75rem] xl:text-5xl">
+            {content.name}
+          </h1>
+          <p className={`mt-5 ${prose}`}>{content.description}</p>
+          {productLink && (
+            <div className="mt-3 max-w-[68ch]">
+              <WorkProductLink href={productLink.href} label={productLink.label} className={productLinkClass} />
+              <p className="text-sm leading-relaxed text-muted-foreground">{productLink.note}</p>
             </div>
           )}
-        </aside>
-      )}
+        </div>
+        <dl className="grid min-w-0 content-start gap-3 border-t border-border pt-5 text-sm leading-relaxed lg:mt-8 lg:self-start lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
+          {details.map(({ label, value }) => (
+            <div key={label} className="grid grid-cols-[minmax(5rem,0.45fr)_minmax(0,1fr)] gap-3">
+              <dt className="font-semibold wrap-anywhere text-foreground">{label}</dt>
+              <dd className="wrap-anywhere text-muted-foreground">{value}</dd>
+            </div>
+          ))}
+          <div className={details.length > 0 ? "mt-2 border-t border-border pt-3" : undefined}>
+            <dt className="font-semibold text-foreground">{content.stackLabel}</dt>
+            <dd className="mt-1 text-muted-foreground">{content.stack}</dd>
+          </div>
+        </dl>
+      </header>
+
+      <div className="mt-8 grid min-w-0 gap-x-12 xl:grid-cols-[minmax(11rem,13rem)_minmax(0,1fr)]">
+        <WorkArticleContents
+          label={content.contentsLabel}
+          items={contributions.map(({ id, heading, navLabel }) => ({ id, label: navLabel ?? heading }))}
+        />
+        <div className="min-w-0">
+          {contributions.map(({ id, heading, blocks, gallery, productLink }, index) => {
+            return (
+              <section
+                key={id}
+                id={id}
+                data-work-contribution
+                aria-labelledby={`${id}-heading`}
+                tabIndex={-1}
+                className="min-w-0 scroll-mt-6 border-b border-border py-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:py-10 xl:first:pt-0"
+              >
+                <div className={gallery ? "min-w-0" : "min-w-0 max-w-[68ch]"}>
+                  <div className="flex items-baseline gap-3 sm:gap-4">
+                    <span aria-hidden="true" className="font-mono text-xs tabular-nums text-muted-foreground">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h2 id={`${id}-heading`} className="min-w-0 font-heading text-[1.75rem] leading-tight font-medium wrap-anywhere text-foreground sm:text-[2rem]">
+                      {heading}
+                    </h2>
+                  </div>
+                  {productLink && (
+                    <div className="mt-1">
+                      <WorkProductLink {...productLink} className={productLinkClass} />
+                    </div>
+                  )}
+                  <div className={gallery
+                    ? "mt-5 grid min-w-0 gap-x-10 gap-y-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+                    : "mt-5"}>
+                    <div className="grid min-w-0 content-start gap-5">
+                      {blocks.map((block) => (
+                        <ContributionText key={block.id ?? block.label} {...block} />
+                      ))}
+                    </div>
+                    {gallery && (
+                      <div data-work-gallery className="min-w-0">
+                        <WorkArticleMedia
+                          images={gallery.images}
+                          labels={screenshotLabels}
+                          className={gallery.featuredFirst
+                            ? "lg:grid-cols-2 [&>figure:first-child]:col-span-full"
+                            : gallery.twoColumns ? "max-w-[34rem] sm:grid-cols-2" : ""}
+                        />
+                        {gallery.note && (
+                          <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
+                            {gallery.note}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </section>
+            );
+          })}
+          <div id="work-contributions-end" aria-hidden="true" className="h-px" />
+        </div>
+      </div>
     </article>
   );
 }

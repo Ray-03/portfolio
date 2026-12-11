@@ -10,6 +10,6 @@ const plbMarketView = {
 export const propertylimbrothersMarketViewMedia = {
   preview: plbMarketView,
   article: [
-    plbMarketView,
+    { ...plbMarketView, section: "proof" },
   ],
 } satisfies WorkMediaConfig;

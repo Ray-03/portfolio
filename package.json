@@ -7,11 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node tests/run-unit.mjs",
+    "test:smoke": "npm run build && node --test tests/portfolio-smoke.test.mjs",
+    "test": "npm run test:unit && npm run test:smoke",
+    "verify": "npm run lint && npm test",
+    "prepare": "node .husky/install.mjs"
   },
   "dependencies": {
-    "@ai-sdk/google": "^3.0.122",
-    "@ai-sdk/react": "^3.0.286",
     "@formatjs/intl-localematcher": "^0.9.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
@@ -19,7 +22,6 @@
     "@tsparticles/react": "^4.5.4",
     "@tsparticles/slim": "^4.5.4",
     "@vercel/analytics": "^2.0.1",
-    "ai": "^6.0.283",
     "framer-motion": "^13.3.0",
     "lucide-react": "^1.46.0",
     "negotiator": "^1.1.0",
@@ -27,7 +29,6 @@
     "next-themes": "^0.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "react-markdown": "^10.1.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
@@ -39,8 +40,10 @@
     "@types/three": "^0.187.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "husky": "9.1.7",
     "shadcn": "^4.21.0",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

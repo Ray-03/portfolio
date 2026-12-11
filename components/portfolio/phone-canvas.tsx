@@ -1,19 +1,63 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
+import { useMotionValue, useScroll, type MotionValue } from "framer-motion";
 import { useTheme } from "next-themes";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useLayoutEffect, useRef, useState } from "react";
 import { PHONE_CAMERA_FOV, PHONE_MIN_CAMERA_DISTANCE, type PhoneViewport } from "./phone-framing";
 import { PhoneLights, PhoneRig, type PhoneSequenceProps } from "./phone-rig";
+import type { PhoneSceneTargets } from "./phone-scene-host";
 
-export function PhoneCanvas(sequence: PhoneSequenceProps) {
+const TURN_START = 96;
+const TURN_END = 32;
+
+export function PhoneSequence({ targets, onSceneReady }: {
+  targets?: PhoneSceneTargets;
+  onSceneReady: () => void;
+}) {
+  const progress = useMotionValue(0);
+
+  return (
+    <>
+      {targets && <PhoneScrollProgress {...targets} progress={progress} />}
+      <PhoneCanvas progress={progress} targets={targets} onSceneReady={onSceneReady} />
+    </>
+  );
+}
+
+function PhoneScrollProgress({ intro, track, progress }: PhoneSceneTargets & { progress: MotionValue<number> }) {
+  const { scrollYProgress } = useScroll({
+    target: track,
+    offset: [`start ${TURN_START}px`, `end ${TURN_END}px`],
+  });
+
+  useLayoutEffect(() => {
+    const element = intro.current;
+    const bounds = track.current?.getBoundingClientRect();
+    if (!element || !bounds) return;
+    const update = (value: number) => {
+      progress.set(value);
+      element.style.setProperty("transform", `translateY(${-38 * value}px)`);
+    };
+    update(Math.max(0, Math.min(1, (TURN_START - bounds.top) / (bounds.height + TURN_START - TURN_END))));
+    const unsubscribe = scrollYProgress.on("change", update);
+    return () => {
+      unsubscribe();
+      element.style.removeProperty("transform");
+    };
+  }, [intro, track, progress, scrollYProgress]);
+
+  return null;
+}
+
+function PhoneCanvas({ targets, ...sequence }: PhoneSequenceProps & { targets?: PhoneSceneTargets }) {
   const { resolvedTheme } = useTheme();
   const anchor = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState<PhoneViewport>();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = anchor.current;
-    if (!element) return;
+    if (!element || !targets) return;
     const measure = () => {
       const rect = element.getBoundingClientRect();
       const width = document.documentElement.clientWidth;
@@ -37,7 +81,7 @@ export function PhoneCanvas(sequence: PhoneSequenceProps) {
       resize.disconnect();
       window.removeEventListener("resize", measure);
     };
-  }, []);
+  }, [targets]);
 
   return (
     <div
@@ -54,7 +98,7 @@ export function PhoneCanvas(sequence: PhoneSequenceProps) {
           style={{ left: -viewport.left, width: viewport.width }}
         >
           <Canvas
-            frameloop="demand"
+            frameloop={targets ? "demand" : "never"}
             resize={{ scroll: false }}
             dpr={[1, 1.25]}
             gl={{

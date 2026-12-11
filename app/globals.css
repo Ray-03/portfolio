@@ -5,13 +5,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+[lang="zh-CN"] {
+  --font-cjk-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Droid Sans Fallback";
+  --font-cjk-serif: "Songti SC", SimSun, "Noto Serif CJK SC";
+}
+
 @theme inline {
-  --font-sans: var(--font-plex-sans), var(--font-noto-sc, ui-sans-serif),
+  --font-sans: var(--font-plex-sans), var(--font-cjk-sans, ui-sans-serif),
     system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --font-heading: var(--font-cormorant),
-    var(--font-noto-serif-sc, var(--font-noto-sc, ui-serif)),
-    var(--font-noto-sc, ui-sans-serif), ui-serif, serif;
+    var(--font-cjk-serif, ui-serif), var(--font-cjk-sans, ui-sans-serif), ui-serif, serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -162,16 +166,6 @@ html:active-view-transition-type(locale-switch)::view-transition-new(root) {
   animation: none;
 }
 
-html:active-view-transition-type(locale-phone)::view-transition-old(root) {
-  animation: hold-locale-frame 3500ms linear both;
-  mix-blend-mode: normal;
-  z-index: 1;
-}
-
-@keyframes hold-locale-frame {
-  from, to { opacity: 1; }
-}
-
 .dark .phone-ambient-glow {
   display: block;
   background: radial-gradient(
@@ -180,6 +174,20 @@ html:active-view-transition-type(locale-phone)::view-transition-old(root) {
     rgb(57 122 198 / 26%) 56%,
     transparent 100%
   );
+}
+
+html:has([data-work-screenshot-dialog][open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+body:has([data-work-article]) #archive-network {
+  opacity: 0.55;
+}
+
+body:has([data-work-article]) .animus-texture {
+  z-index: 0;
+  opacity: 0.5;
 }
 
 .animus-grain {
@@ -206,63 +214,6 @@ html:active-view-transition-type(locale-phone)::view-transition-old(root) {
 
 .dark .animus-scanlines {
   opacity: 0.22;
-}
-
-/* Ubuntu-style Ask AI terminal — charcoal shell, not site purple */
-.ask-terminal {
-  --term-bg: #0c0c0c;
-  --term-chrome: #1a1a1a;
-  --term-border: #2a2a2a;
-  --term-fg: #e6e6e6;
-  --term-muted: #8a8a8a;
-  --term-prompt: #33d17a;
-  --term-accent: #e5a50a;
-}
-
-.ask-terminal-cursor::after {
-  content: "█";
-  margin-left: 0.15em;
-  animation: term-blink 1s steps(1) infinite;
-}
-
-.ask-terminal-md p {
-  margin: 0 0 0.55em;
-}
-
-.ask-terminal-md p:last-child {
-  margin-bottom: 0;
-}
-
-.ask-terminal-md ul {
-  margin: 0.35em 0 0.55em;
-  padding-left: 1.1em;
-  list-style: disc;
-}
-
-.ask-terminal-md li {
-  margin: 0.15em 0;
-}
-
-.ask-terminal-md strong {
-  color: #fff;
-  font-weight: 600;
-}
-
-.ask-terminal-md code {
-  font-family: inherit;
-  color: var(--term-accent);
-}
-
-@keyframes term-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ask-terminal-cursor::after {
-    animation: none;
-  }
 }
 
 @keyframes grain-shift {

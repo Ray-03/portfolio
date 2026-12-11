@@ -1,8 +1,7 @@
 ﻿"use client";
 
-import { useInView } from "framer-motion";
 import { Pause, Play, Quote } from "lucide-react";
-import { useId, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import styles from "./infinite-moving-cards.module.css";
 
 const durations = { fast: "20s", normal: "40s", slow: "80s" };
@@ -33,10 +32,20 @@ export function InfiniteMovingCards({
 }) {
   const viewportId = useId();
   const viewport = useRef<HTMLDivElement>(null);
-  const inView = useInView(viewport);
+  const [inView, setInView] = useState(false);
   const [paused, setPaused] = useState(false);
   const Icon = paused ? Play : Pause;
   const canLoop = items.length > 1;
+
+  useEffect(() => {
+    const element = viewport.current;
+    if (!canLoop || !element) return;
+
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [canLoop]);
+
   const cards = items.map((item) => (
     <li key={item.name} className="flex w-[min(19rem,calc(100vw-4rem))] shrink-0 sm:w-[22rem]">
       <figure className="flex w-full flex-col rounded-lg border border-border bg-card p-5 text-card-foreground sm:p-6">

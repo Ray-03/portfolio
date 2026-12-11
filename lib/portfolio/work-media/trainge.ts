@@ -7,7 +7,7 @@ const traingeVenue = {
 };
 
 const traingeCourse = {
-  src: "/work-media/trainge/problem/trainge-course.webp",
+  src: "/work-media/trainge/course-booking/trainge-course.webp",
   width: 1230,
   height: 300,
   copy: "traingeCourse",
@@ -38,16 +38,24 @@ const traingeAgenda = {
 
 export const traingeMedia = {
   preview: { ...traingeVenue, copy: "traingeVenue" },
-  showcaseStack: {
-    before: traingeCourse,
-    after: traingeVenueAfter,
-    calendar: traingeRoomCalendar,
-    agenda: traingeAgenda,
-  },
   article: [
     traingeCourse,
     traingeVenueAfter,
     traingeRoomCalendar,
     traingeAgenda,
+    {
+      src: "/work-media/trainge/self-training/muscle-training-selection.webp",
+      width: 396,
+      height: 828,
+      copy: "traingeSelfTrainingSelection",
+      section: "self-training-action",
+    },
+    {
+      src: "/work-media/trainge/self-training/training-plan.webp",
+      width: 391,
+      height: 764,
+      copy: "traingeSelfTrainingPlan",
+      section: "self-training-action",
+    },
   ],
 } satisfies WorkMediaConfig;

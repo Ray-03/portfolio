@@ -1,4 +1,276 @@
-# Current status — 2026-12-09
+# Current status — 2026-12-11
+
+## Add automated portfolio verification
+
+- Added 31 unit tests for locale routing, SEO, localized portfolio data and media, and phone framing and screen materials. Expanded the production smoke suite to 11 tests, including localized Open Graph images, robots rules, and the development-only preview guard.
+- Added `npm run test:unit` for fast feedback and `npm run verify` for lint, unit tests, the production build, and smoke tests. The pre-push hook still runs `npm test`. Corrected the lint exclusion for the vendored Basis decoder. A clean Node 22 install passed lint, the build, and all tests.
+- Added the **Portfolio checks** GitHub Actions job for pushes and pull requests targeting `dev` and `main`. Required status checks still need to be configured on GitHub after the workflow reports a passing run.
+
+## Add Wedding Story and Calendar screenshots
+
+- Registered the supplied Story and Calendar screenshots and updated the metadata for the 1904 × 912 The Couple screenshot. The shared Work Detail gallery displays The Couple across the top, followed by Story and Calendar side by side from 1024 px and stacked at narrower widths. All three screenshots have localized captions and alt text.
+- Targeted ESLint, the production build, and all nine smoke tests passed. Chrome verified the gallery in all four locales at 390, 1023, 1024, and 1440 px, including image loads, layout, and the calendar screenshot’s keyboard dialog. The update is ready for visual review.
+
+## Refocus the Wedding Invitation & RSVP case study
+
+- Updated the four `portfolio.ts` dictionaries to lead with about 1,000 wedding invitations and describe the original design, the two-week development and testing period, personal links for the two sessions, and how the Cloud Firestore RSVP list informed the headcount.
+- Reduced the article to the opening screenshot in `lib/portfolio/work-media/wedding-rsvp.ts`. The preview uses example names, localized captions and alt text, and the measured 1920 × 912 dimensions. The public link sits above the article and explains that the full RSVP flow requires a personal link.
+- Targeted ESLint and `npm test` passed. The nine smoke tests include coverage for the localized opening copy, single screenshot, and public link. Chrome rendered all four locales at 390 and 1440 px without horizontal overflow and verified keyboard opening, dismissal, and focus restoration. The public URL returned HTTP 200 to a HEAD request. The case study is ready for visual review.
+- Deleted the ten unused Wedding RSVP WebP files and removed their captions and alt text from all four dictionaries. Targeted ESLint and all nine smoke tests passed after the cleanup. The tests confirm that the cover returns HTTP 200 and a retired gallery URL returns HTTP 404.
+
+## Preserve Animus cursor links
+
+- Restored the cursor grab interaction in `archive-network.tsx` for both motion preferences. Reduced Motion keeps ambient particle positions static and renders pointer links at 20 fps. Added the behavior and browser acceptance checks to `AGENTS.md`.
+- Chrome moved the pointer over page content at two positions on the homepage and Trainge Work Detail. Rendered links followed each position with Reduced Motion enabled and disabled. Targeted ESLint, the production build, and all nine smoke tests passed. The fix is ready for visual review.
+
+## Keep Animus and the phone across navigation
+
+- Restored the Animus network for Reduced Motion using a static particle layout with hover motion disabled. The normal animation still loads after the initial page load, and the shared backdrop stays mounted across routes.
+- Moved the desktop WebGL scene into the persistent root layout. Homepage visits attach the existing canvas to the current scroll track. Work Detail parks the same canvas and suspends its render loop. Locale switches with a visible phone skip the full-page snapshot that held the old page while the scene initialized.
+- Changed the root scene host, homepage scroll and canvas integration, locale transition, and Animus backdrop. Targeted ESLint and `npm test` passed, including the production build and all nine smoke tests.
+- Chrome reproduced the previous repeat loading state while requesting the phone model just once. The fix kept the same canvas from English to Indonesian, into Trainge, and back to the homepage. Each of the three models was requested once, and the loading state appeared only on the cold visit. Chrome also verified the phone reveal, the visible static network in Reduced Motion, and animated mobile particles with zero WebGL asset requests. Local checks are complete and the change is ready for visual review.
+
+## Defer nonessential homepage and Work Detail assets
+
+- The desktop phone loads automatically after the opening content paints. The character and building begin loading at 10% of the turn and can fail independently while the phone remains usable. Mobile keeps the static content layout without WebGL. The homepage hero renders on the server without a staggered entrance, and testimonials use the browser's intersection observer.
+- The shared backdrop starts its particle animation after page load and an idle callback. Narrow screens use 30 particles, shorter links, and 20 fps. Reduced Motion uses static textures. The Chinese locale uses system CJK fallback fonts while retaining the shared Latin fonts.
+- Changed the locale layout and styles, hero, backdrop, phone sequence and model loading, and testimonial carousel. Targeted ESLint and `npm test` passed, including the Turbopack production build and all nine smoke tests. A local HTTP fixture supplied the existing cached Google Fonts for the build.
+- Chrome verified model request timing, desktop autoplay, fast and reverse scroll, restored position after reload, both blocked detail models, zero mobile WebGL asset requests, deferred particles, Reduced Motion, Chinese glyph rendering, testimonial pause, and keyboard focus restoration in the Work Detail screenshot dialog.
+- Lighthouse 12.8.2 medians from three cold-cache runs per configuration on each local production build, with particle motion enabled.
+  - English home, mobile. Performance 70 → 80, LCP 5.40 → 3.62 s, TBT 417 → 413 ms, transfer 512 → 456 KiB.
+  - English home, desktop. Performance 63 → 72, LCP 1.79 → 0.80 s, TBT 1,195 → 742 ms, transfer 3,217 → 1,253 KiB. Two candidate runs used the same desktop particle settings before the mobile tuning.
+  - Trainge Work Detail, mobile. Performance 52 → 52, LCP 4.86 → 4.88 s, TBT 2,959 → 3,448 ms, transfer 444 → 430 KiB.
+  - Chinese home, mobile. Performance 26 → 59, LCP 21.27 → 3.63 s, TBT 4,243 → 5,414 ms, transfer 2,329 → 458 KiB.
+- Median CLS was 0 on every configuration. Mobile TBT remains the next performance task for Work Detail and the Chinese homepage. Production and physical-device metrics remain unverified.
+
+## Left-align text-only Work Detail sections
+
+- Aligned text-only sections with the left edge of the shared Work Detail content column, including Trainge’s Connected Health Data & Visualization section. Kept the existing prose width and recorded the alignment rule in `AGENTS.md`.
+- Targeted ESLint, the production build with cached fonts, and all nine smoke tests passed. Chrome verified the left edge on all five project pages at 390 and 1440 px. The change is ready for review.
+
+## Use the Trainge template for every Work Detail
+
+- All five case studies render through the same `WorkArticle` and localized content model. The shared template uses the Trainge introduction, metadata sidebar, sticky contribution index, continuous sections, and screenshot dialog. The four other case studies retain their STAR copy, metrics, links, section anchors, and screenshots. Shopee exposes both stories as direct chapter links.
+- Added a persistent Work Detail rule to `AGENTS.md` and an always-applied Cursor rule that points to it. Removed the standalone Trainge renderer and the former tab component.
+- Targeted ESLint, TypeScript, `git diff --check`, and all nine smoke tests passed. The Work assertions now check the shared contribution index and continuous sections across 20 localized detail routes. Production checks used Webpack and cached Google Fonts.
+- Headless Chrome checked the 20 detail routes at 390 and 1440 px, the index at 1279 and 1280 px, direct chapter links for Shopee and Trainge, and keyboard opening and focus restoration in the Wedding RSVP screenshot dialog. The template is ready for user review.
+
+## Refactor shared portfolio code and remove unused files
+
+- Used the working tree with the continuous Trainge article as the baseline. Shared the site frame and article links, consolidated localized URL and alternate generation, and moved footer and interests rendering to the server. Split the dictionaries by domain and verified that all four preserve the same values and ordering.
+- Passed only the labels required by interactive components. Grouped certifications and indexed article images on the server. The uncompressed React Server Components payload fell from 86,008 to 64,859 bytes on `/en` (24.6%) and from 70,994 to 46,478 bytes on `/en/work/trainge` (34.5%).
+- Split the homepage skills section, technology catalog, and phone display fit, materials, and render pass into focused modules. Removed the dictionary provider and the unused `public/tech-stack/zustand.svg` and `public/work-media/wedding-rsvp/gallery/wedding-hero.webp` assets. The current Wedding RSVP cover still returns HTTP 200, and the retired asset URLs return HTTP 404.
+- ESLint, TypeScript, `git diff --check`, and all nine smoke tests passed. TypeScript excludes ignored copies under `build/`. Production verification used Webpack and cached Google Fonts because the sandbox could not reach the font service. The smoke tests cover four homepages, 20 localized articles, canonical links, sitemap alternates, locale redirects, and 404 responses.
+- Headless Chrome matched baseline layout measurements in 14 route and viewport combinations, including 1279 and 1280 px. It verified 70 active asset URLs, loaded thumbnails, locale switching with a query and anchor, theme switching, certification expansion, Shopee tabs, and screenshot dialog keyboard focus. All five desktop phone frames matched the baseline, and reverse scroll, reload, Reduced Motion, a blocked-model fallback, and all seven development preview angles passed. Mobile requested zero GLB or Basis assets.
+- Physical-device performance and deployment remain unverified. The refactor is ready for user review.
+
+## Present Trainge as a continuous engineering case study
+
+- Centered the Trainge article within the shared site gutters. The former left-aligned article cap and text-only tab panels left the right side unused. The new article uses a desktop contribution index, wide galleries for screenshot sections, and centered prose for text-only sections.
+- Replaced Trainge's six tabs and STAR subsections with linked contributions and editorial copy in all four locales. Preserved the existing direct contribution anchors, links, screenshot files, captions, disclosure, and image dialog. The `zh-CN` route continues to use Simplified Chinese.
+- Updated the localized Work route, Trainge article and navigation, the shared Work composition where its Trainge branch was removed, the four dictionaries, and the smoke suite. The copy describes build failures reaching a shared branch as a risk because the documented evidence confirms the local safeguard without recording an incident. Organic traffic and ranking impact remain unverified.
+- Targeted ESLint, the production TypeScript check, and all six smoke tests passed. Build verification used an isolated copy with the cached site fonts.
+- Chrome passed 28 viewport, locale, and theme checks at 375, 768, 1024, 1440, and 1920 px. Verified article centering, image layout and lazy loading, text contrast, direct links, active-section highlighting, keyboard focus, the sticky sidebar boundary, and the screenshot dialog. Reviewed desktop and mobile captures. Implementation is ready for user review.
+- The public Trainge homepage was reachable. The Calendar and Self-Training URLs and new-tab targets were verified on the portfolio, and their external pages were unavailable to the browsing tool.
+
+## Apply Trainge's Work template and rewrite the case studies in STAR
+
+- All five Work pages use the shared Trainge article and tab layout. Trainge has six tabs, Shopee has two for Lending & Escrow and Treasure Chest, and each other project has one. Desktop galleries use the current tab's screenshots. Mobile screenshots follow the related text and open in the shared dialog.
+- Rewrote the four locale dictionaries and the homepage summaries. Kept reported metrics tied to their respective systems and included the evidence available for each project.
+- Updated Work article composition, media registration, the four locale dictionaries, and the smoke suite. The suite now checks all 20 localized detail routes, their tab counts, and the four STAR headings in each panel. Targeted ESLint and `git diff --check` passed.
+- The production build, TypeScript check, and all six smoke tests passed in an isolated copy using the cached site fonts. The direct build could not download Google Fonts in this environment.
+- Chrome checked the four homepages and 20 detail routes at 320 and 1440 px, plus the Trainge and Wedding RSVP gallery switch at 1279 and 1280 px. It verified tab keyboard navigation, screenshot dialogs, and project link destinations. A long German heading found during the mobile check now wraps. Implementation is ready for user review.
+
+## Document formatting and validation for AI agents
+
+- Added shared guidance to `AGENTS.md` on keeping formatting changes focused, fixing test failures, running targeted lint and smoke tests, and pushing with Husky active.
+- Checked the commands against `package.json` and `.husky/pre-push`. `git diff --check` passed. No implementation blockers or follow-up tasks remain.
+
+## Run smoke tests before pushing
+
+- Installed Husky and activated the `pre-push` hook in the active checkout. The hook runs `npm test`, including the production build. `npm ci` installs the hook for other contributors through `prepare`.
+- A push to a local test repository ran the build and all six smoke tests successfully. The same hook rejected a deliberate test failure in a disposable fixture before creating the destination ref. No implementation blockers remain.
+
+## Run portfolio smoke tests in the active checkout
+
+- Added `npm test` and its automatic production build to `package.json`, and brought the six HTTP smoke tests into `tests/portfolio-smoke.test.mjs`.
+- Verified with Node.js 22 in the active checkout. The build and all six smoke tests passed, covering locale negotiation, the homepage and Trainge in four languages, and an unknown project returning 404. The build warned that canonical URLs fall back to localhost when `NEXT_PUBLIC_SITE_URL` is unset.
+- No test implementation blockers remain. The separate tooling branch holds the combined Prettier, lint, and GitHub Actions checks.
+
+## Explain the code review impact of Trainge's developer workflow
+
+- Updated the Developer Experience STAR story in all four locale dictionaries. It now gives an example of AI-assisted edits introducing incidental quote changes, records the initiative to standardize checks, and explains how consistent formatting helped reviewers focus on substantive changes.
+- TypeScript, targeted ESLint, and `git diff --check` passed. No implementation blockers or follow-up tasks remain.
+
+## Document Trainge developer experience in STAR format
+
+- Added a localized Trainge story about configuring Prettier and linting, then adding a Husky pre-push hook that ran the build locally and stopped the push if it failed. The result describes how teammates could fix build errors before changes reached a shared branch.
+- Changed the four locale dictionaries and Work composition. Chrome verified the tab and all four STAR sections in each locale at 320 and 1440 px, including keyboard navigation in English. TypeScript, targeted ESLint, and `git diff --check` passed. No implementation blockers or follow-up tasks remain.
+
+## Present Trainge Self-Training in STAR format
+
+- Rewrote the Self-Training tab as Situation, Task & Role, Actions, and Results in all four locales. The story records the confirmed frontend ownership and describes the delivered workout flows. Both screenshots are attached to Actions.
+- Chrome verified section order, the new-tab feature link, the desktop gallery, and mobile placement at 320, 390, 1280, and 1440 px across all locales. The screenshot popup passed. TypeScript, targeted ESLint, and `git diff --check` passed.
+- Changed the locale dictionaries, Work composition and media types, and the Trainge media configuration. No implementation tasks remain.
+
+## Link the Trainge Calendar feature
+
+- Added the user-confirmed Calendar URL to the Calendar & Schedule Management tab, with labels in all four locales. Chrome verified that the link opens a new tab and keeps the article open in each locale. The external page could not be loaded by the browsing tool.
+- Changed `lib/portfolio/compose-work.ts` and the four locale dictionaries. TypeScript, targeted ESLint, and `git diff --check` passed. No implementation tasks remain.
+
+## Add the Trainge Self-Training story
+
+- Added a localized Self-Training tab covering the body-map muscle filter, the muscles shown for each exercise, and logging sets, weight, and reps. Added the two supplied WebPs from `public/work-media/trainge/self-training/` and a new-tab feature link to `https://trainge.com/en/self-training`.
+- Chrome verified the fifth tab, text, link, and both images in all four locales at 320, 390, 1280, and 1440 px. Reviewed the stacked mobile images and paired desktop gallery, and verified the screenshot popup. TypeScript, targeted ESLint, and `git diff --check` passed.
+- Changed the Work article and tabs, localized dictionaries, Work content types and composition, and Trainge media registration. The public destination could not be loaded by the browsing tool. The portfolio link was verified locally. No implementation tasks remain.
+
+## Group Trainge screenshots by feature
+
+- Moved the legacy Course Booking screenshot from `problem/` to `course-booking/` alongside the separate `venue-booking/` and `room-calendar/` groups. Updated its media reference and added a permanent redirect from the old public asset URL.
+- Verified the unchanged WebP hash, the 308 redirect, and the new asset URL on all four localized articles. Chrome loaded both booking screenshots and both calendar views. TypeScript, targeted ESLint, and `git diff --check` passed. Changed `public/work-media/trainge/`, `lib/portfolio/work-media/trainge.ts`, `next.config.ts`, and this status file. No implementation blockers remain.
+
+## Link the Trainge case study to its official homepage
+
+- Replaced the calendar destination with the public Trainge Taiwan homepage at `https://trainge.com/tw/home`. Updated the label and Traditional Chinese language note in all four dictionaries.
+- Verified the official homepage and checked all four local Trainge pages for the new link, new-tab target, and four case-study tabs. TypeScript, targeted ESLint, and `git diff --check` passed. Changed `lib/portfolio/work-projects.ts`, the four locale dictionaries, and this status file. No implementation blockers remain.
+
+## Open Work project links in a new tab
+
+- Updated the shared project anchor in `components/portfolio/work-article.tsx`. Chrome confirmed that Trainge and Wedding RSVP each open a new tab and keep the case study open. Targeted ESLint and `git diff --check` passed. No implementation blockers or follow-up tasks remain.
+
+## Restore Animus network opacity on Work
+
+- Restored the network opacity to 0.55 in `app/globals.css`. Chrome verified Trainge and Wedding RSVP at 390 and 1920 px. No implementation blockers or follow-up tasks remain.
+
+## Refine the Work layout on wide screens
+
+- From 1280 px, the shared Work layout uses a 96 rem article cap and a 38 rem prose cap. Project details line up with the galleries. The original link has a subtle underline and the stack label sits above technology names that wrap as units. Smaller screens keep the single-column reading order.
+- Lowered the animated network opacity to 0.35 on Work pages.
+- Chrome checked all five case studies in four locales at 320, 390, 1279, 1280, 1440, and 1920 px. Verified column placement, text fit, existing link destinations, and Trainge tab and screenshot keyboard controls. Reviewed desktop and mobile screenshots in light and dark themes. TypeScript, targeted ESLint, and `git diff --check` passed.
+- Changed `components/portfolio/work-article.tsx`, `app/globals.css`, and this status file. User visual review remains open. No implementation blockers remain.
+
+## Move Work project details beside the introduction
+
+- The shared Work header puts the tech stack and available original project link in the right column from 1280 px. Below that width, the link, preview, and stack follow the existing single-column order. Long headings can wrap on narrow screens.
+- Chrome checked all five Work routes in four locales at 320, 390, 1279, 1280, and 1920 px. Verified the column switch, the existing Trainge and Wedding RSVP URLs, and text bounds. Reviewed desktop and mobile screenshots. TypeScript, targeted ESLint, and `git diff --check` passed.
+- Changed `components/portfolio/work-article.tsx` and this status file. No implementation blockers or follow-up tasks remain.
+
+## Update Engineering Expertise
+
+- Replaced Engineering Skills with six localized expertise areas led by frontend architecture and full-stack development. The grid uses two columns at 1024 px and above and one column on smaller screens.
+- Moved the portfolio case-study link below the grid and added a localized description. Both homepage links use the localized Behind the Build label and open the original article, which documents the AI-assisted workflow.
+- Chrome verified all four locales at seven widths from 320 to 1920 px, including the grid transition, text fit, and keyboard navigation to each localized article. Reviewed light and dark renders with the desktop 3D scene active and the stacked mobile layout. TypeScript, targeted ESLint, and `git diff --check` passed.
+- Changed `components/portfolio/home-view.tsx`, `lib/portfolio/compose-home.ts`, `lib/portfolio/types.ts`, the four locale dictionaries, and this status file. User visual review remains open. No implementation blockers or follow-up tasks remain.
+
+## Open Work screenshots in an in-page popup
+
+- Changed the shared screenshot trigger to open a native modal on the current page. Escape, the localized close button, and backdrop clicks dismiss it. Closing restores focus to the screenshot trigger and releases the scroll lock.
+- Chrome verified desktop click and Enter, mobile tap, Escape and backdrop dismissal, unchanged URL and history, restored scroll and focus, and the selected Trainge tab. The Wedding RSVP showcase opened the image active at the current scroll position.
+- TypeScript, targeted ESLint, and `git diff --check` passed. Changed the shared screenshot preview and article renderers, localized labels, Work content wiring, global styles, and this status file.
+
+## Keep Animus animated with Reduced Motion
+
+- Removed the Reduced Motion override from the Animus backdrop. Particle movement, cursor links, and animated grain run on the homepage and Work regardless of the system setting. Other portfolio features still honor it.
+- Chrome verified moving particles, animated grain, and cursor links at three pointer positions on the homepage and Trainge with Reduced Motion enabled. TypeScript, targeted ESLint, and `git diff --check` passed.
+- Changed `components/portfolio/animus-backdrop.tsx`, `app/globals.css`, and this status file. No follow-up tasks remain.
+
+## Align Work with the homepage and make screenshots clickable
+
+- Aligned Work articles with the shared site gutter while preserving their reading width and 40 px desktop gap. Restored the Animus network and texture behind Work content at lower intensity. Reduced Motion keeps the motif visible without particle movement or hover effects.
+- Made Work screenshots native links to their original files, with a shared zoom affordance and localized accessibility labels. Kept captions independent of the links and applied the same interaction to scroll-driven showcases.
+- Chrome verified alignment at 390, 1024, 1280, and 1920 px, all four visible Trainge tabs, desktop click, mobile tap, browser Back, and keyboard activation of the current Wedding RSVP image. Verified moving and static network frames and sampled body-text contrast above 11:1 in both themes with Reduced Motion.
+- TypeScript, targeted ESLint, and `git diff --check` passed. Changed the backdrop and global styles, Work article and screenshot components, Work content and locale copy, and this status file.
+- No remaining implementation blockers. Visual review remains open.
+
+## Improve homepage typography
+
+- Increased the hero role, Selected Work descriptions, and Skills text to 16 px. The hero description reaches 17 px on wide screens, and Selected Work captions now use 14 px.
+- Improved certification text hierarchy and made the issuer groups use one, two, or three columns based on the space in their container. The expand and collapse button has a 44 px minimum height.
+- Chrome verified all four locales at 320 px, English layout from 390 to 1920 px, certification expansion and collapse, and no horizontal clipping in the updated text. Desktop Chrome with software WebGL rendered the phone at the top of the page and while scrolling. Mobile kept the scene unloaded.
+- TypeScript, targeted ESLint, and `git diff --check` passed. Changed `hero-decree.tsx`, `selected-work.tsx`, `home-view.tsx`, `certifications-section.tsx`, and this status file.
+- No remaining implementation tasks for the typography plan.
+
+## Improve case study layout and readability
+
+- Centered the shared article layout and switched to paired text and media at 1280 px. Increased story text to 16 px on smaller screens and 17 px on desktop, promoted STAR headings to 14 px semibold, and kept the static vignette behind work articles.
+- Replaced Trainge's horizontally scrolling tab strip with a wrapping layout. Moved screenshots after their related paragraphs on smaller screens and aligned the desktop gallery with the start of each story. Added localized links to the original screenshots and exposed existing Wedding RSVP and Portfolio 3D covers on smaller screens.
+- Chrome verified Trainge at 320, 390, 768, 1024, 1280, 1440, and 1920 px, with a 40 px desktop gap, four visible tabs, keyboard navigation, and no duplicate visible story images. Checked all four locales, an emulated 200% reading viewport, and sampled light and dark body-text contrast above 11:1. All four full-size links returned WebP images.
+- Smoke-checked the homepage and all case study routes on mobile and desktop. TypeScript, targeted ESLint, and `git diff --check` passed.
+- Changed `app/globals.css`, the work article, tabs, and media components, the work content composer and type, the four locale dictionaries, and this status file.
+- Remaining acceptance: user visual review of the case study layout. Next approved stage after that review is homepage typography.
+
+## Clarify the order of the Trainge introduction
+
+- Opened with technical SEO as the primary focus and grouped scheduling ownership and body composition charts in the product paragraph. The first paragraph also supplies the Trainge card and page metadata.
+- Verified the new paragraph order in the local route for all four locales. Targeted ESLint and `git diff --check` passed.
+- Changed the four dictionaries in `lib/i18n/dictionaries/` and this status file. No remaining blockers or follow-up tasks.
+
+## Rewrite the Trainge introduction for recruiters
+
+- Updated the four localized introductions to lead with front-end ownership and the customer-facing scheduling and tracking features, then describe the technical SEO work for service searches in Taiwan.
+- Verified that both paragraphs render in the local Trainge route in all four languages. Targeted ESLint and `git diff --check` passed.
+- Changed the four dictionaries in `lib/i18n/dictionaries/` and this status file. The first paragraph also supplies the Trainge card and page metadata.
+- No remaining blockers or follow-up tasks.
+
+## Clarify the Trainge role and feature tasks
+
+- Added a localized Front End Engineer role summary below the Trainge case-study introduction. It covers body composition history, front-end performance, and the technical SEO priority.
+- Focused the booking task on front-end availability, MVP iteration, and API coordination. Kept booking validation focused on screenshots and Cypress, with JSON-LD and sitemap checks in the SEO story.
+- TypeScript, targeted ESLint, and `git diff --check` passed. The local route rendered the localized summary and panel copy in all four languages. Chrome confirmed the English summary appears above the tabs and the booking task appears in its panel.
+- Changed `components/portfolio/work-article.tsx`, `lib/portfolio/compose-work.ts`, `lib/portfolio/types.ts`, all four dictionaries, and this status file.
+- No remaining blockers or follow-up tasks.
+
+## Refine the Trainge feature tabs
+
+- Added the pointer cursor to all four feature tabs. Removed the duplicated Taiwan search context from Availability Before Checkout in all four locales. The Technical SEO & Localization Situation already covers discovery through searches such as yoga classes.
+- Chrome rendered the four English tab buttons with the generated pointer style and confirmed that the Taiwan search context appears in the SEO panel. Targeted ESLint passed for the tab component and all four dictionaries.
+- Changed `components/portfolio/work-article-tabs.tsx`, the four dictionaries in `lib/i18n/dictionaries/`, and this status file.
+- No remaining blockers or follow-up tasks.
+
+## Hide Trainge images outside their feature story
+
+- Tied the desktop scroll-stack images to the booking and calendar article sections. The active image changes within each story, previous feature images fade out at section boundaries, and the stack stays hidden through Body Composition and Technical SEO.
+- Browser verification at 1280×900 confirmed the booking and calendar images switch with their story sections and no images remain through the later stories. At 375 px, inline booking/calendar images remain visible and the page has no horizontal overflow.
+- TypeScript, targeted ESLint, and `git diff --check` passed.
+- Changed `components/portfolio/work-article-scroll-stack.tsx` and this status file.
+- Remaining blockers: none. Next: none.
+
+## Add STAR stories for every Trainge feature
+
+- Replaced the one-paragraph descriptions for Calendar & Schedule Management, Body Composition Tracking, and Technical SEO & Localization with separate Situation, Task & Role, Actions, and Results sections in all four locales. Results describe the delivered feature or technical foundation without inventing adoption, ranking, or traffic metrics.
+- Kept the calendar screenshots attached to its Actions section; desktop continues to use the scroll stack, and mobile displays both images inline.
+- TypeScript, targeted ESLint, and `git diff --check` passed. Browser checks returned HTTP 200 for all four locales, confirmed four STAR headings in each feature story, and verified the calendar images remain visible at 375 px with no horizontal overflow.
+- Changed `components/portfolio/work-article.tsx`, `lib/portfolio/compose-work.ts`, `lib/portfolio/types.ts`, the localized Trainge copy in `lib/i18n/dictionaries/`, and this status file.
+- Remaining evidence gap: no retained analytics for feature adoption, ranking, or traffic. Next: none unless new evidence becomes available.
+
+## Remove the unverified current Lighthouse score
+
+- Removed the prominent 60 → 90 Lighthouse callout and score from all four Trainge locales after the user raised concern that readers could interpret it as the live score. Kept the concrete SEO work and the qualitative booking result without claiming search, conversion, or adoption gains.
+- TypeScript, targeted ESLint, and `git diff --check` passed. Browser checks returned HTTP 200 for all four locales and confirmed that none renders the old score.
+- Changed the localized Trainge project result in `lib/i18n/dictionaries/` and this status file.
+- Remaining blockers: none. Next: none.
+
+## Restructure the Trainge story around STAR
+
+- After feedback that the page still felt too similar, reordered the booking case study into Situation, Task & Role, Actions, Results, and Validation. The story now separates the old checkout failure from the front-end ownership, shows the availability changes, and moves calendar capacity/overlap details into their own feature section.
+- Promoted the reported Lighthouse SEO audit change (60 → 90) to a metric callout and kept it distinct from search ranking, conversion, adoption, and site-speed outcomes, which are not supported by retained data.
+- Updated the Indonesian, English, Chinese, and German STAR labels and copy. TypeScript, targeted ESLint, and `git diff --check` passed. Browser snapshots confirmed all four locales; the metric and STAR headings render, and a 375 px viewport has no horizontal overflow.
+- Changed `lib/portfolio/compose-work.ts`, the localized Trainge copy in `lib/i18n/dictionaries/`, and this status file.
+- Remaining evidence gap: no retained before/after performance metrics or post-launch analytics. Next: add verified performance details if available.
+
+## Expand the Trainge case study
+
+- Reframed booking as classes, personal trainers, and venues, with venue booking clearly presented as an example. Expanded the STAR narrative with schedule capacity/overlap rules, body-composition history, technical SEO work, collaboration/API constraints, Cypress and staging checks, and the reported Lighthouse SEO audit change from 60 to 90. Avoided unverified search-ranking, conversion, and Merchant Center claims.
+- Updated Indonesian, English, Chinese, and German content and the before/after booking captions. TypeScript, targeted ESLint, and `git diff --check` passed. Browser snapshots confirmed the updated content in all four locales; a 375 px viewport had no horizontal overflow.
+- Changed the localized Trainge case-study copy in `lib/i18n/dictionaries/` and this status file.
+- Remaining blockers: none. Next: none.
+
+## Remove Ask AI and BotID
+
+- Removed the Ask AI terminal, `POST /api/chat`, chat-specific data and helpers, BotID, and unused AI SDK and Markdown dependencies. Removed the localized chat copy, terminal CSS, sample chat environment settings, and the unused local Google AI key. No API route is present in the production build.
+- TypeScript, targeted ESLint, the production build, and `git diff --check` passed. Full `npm run lint` still fails on existing lint errors in the vendored `public/basis/v1/basis_transcoder.js`.
+- Changed `app/api/chat/route.ts`, the Ask AI and terminal components, `data/chatbot-prompt.ts`, `data/richard-data.ts`, `lib/chat/`, `components/portfolio/home-view.tsx`, `components/portfolio/phone-scroll.tsx`, `app/globals.css`, all locale dictionaries, `.env.example`, `package.json`, and `package-lock.json`.
+- Remaining blocker: remove `GOOGLE_GENERATIVE_AI_API_KEY` from Vercel project environment variables if configured, then deploy to remove the endpoint from production. Next: deploy when ready.
 
 ## Move project links to the top of work articles
 
