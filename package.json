@@ -8,8 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "pretest": "npm run build",
-    "test": "node --test tests/portfolio-smoke.test.mjs",
+    "test:unit": "node tests/run-unit.mjs",
+    "test:smoke": "npm run build && node --test tests/portfolio-smoke.test.mjs",
+    "test": "npm run test:unit && npm run test:smoke",
+    "verify": "npm run lint && npm test",
     "prepare": "node .husky/install.mjs"
   },
   "dependencies": {
@@ -41,6 +43,7 @@
     "husky": "9.1.7",
     "shadcn": "^4.21.0",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

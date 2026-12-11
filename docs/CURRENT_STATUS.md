@@ -1,5 +1,11 @@
 # Current status — 2026-12-11
 
+## Add automated portfolio verification
+
+- Added 31 unit tests for locale routing, SEO, localized portfolio data and media, and phone framing and screen materials. Expanded the production smoke suite to 11 tests, including localized Open Graph images, robots rules, and the development-only preview guard.
+- Added `npm run test:unit` for fast feedback and `npm run verify` for lint, unit tests, the production build, and smoke tests. The pre-push hook still runs `npm test`. Corrected the lint exclusion for the vendored Basis decoder. A clean Node 22 install passed lint, the build, and all tests.
+- Added the **Portfolio checks** GitHub Actions job for pushes and pull requests targeting `dev` and `main`. Required status checks still need to be configured on GitHub after the workflow reports a passing run.
+
 ## Add Wedding Story and Calendar screenshots
 
 - Registered the supplied Story and Calendar screenshots and updated the metadata for the 1904 × 912 The Couple screenshot. The shared Work Detail gallery displays The Couple across the top, followed by Story and Calendar side by side from 1024 px and stacked at narrower widths. All three screenshots have localized captions and alt text.

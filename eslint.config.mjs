@@ -13,7 +13,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "model-backups/**",
-    "public/basis/basis_transcoder.js",
+    "public/basis/v1/basis_transcoder.js",
   ]),
 ]);
 

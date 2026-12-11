@@ -216,6 +216,34 @@ test("returns 404 for an unknown work slug", async () => {
   assert.equal(response.status, 404);
 });
 
+test("serves localized Open Graph images and limits the phone preview to development", async () => {
+  for (const locale of new Set(Object.values(alternateLocales))) {
+    const ogPath = `/${locale}/opengraph-image`;
+    const image = await request(ogPath);
+    await image.body?.cancel();
+    assert.equal(image.status, 200, ogPath);
+    assert.match(image.headers.get("content-type") ?? "", /^image\/png\b/, ogPath);
+
+    const previewPath = `/${locale}/phone-oob`;
+    const preview = await request(previewPath);
+    await preview.body?.cancel();
+    assert.equal(preview.status, 404, previewPath);
+  }
+});
+
+test("publishes robots rules and the sitemap URL", async () => {
+  const response = await request("/robots.txt");
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/plain\b/);
+  const rules = await response.text();
+  assert.match(rules, /^User-Agent: \*\r?$/im);
+  assert.match(rules, /^Allow: \/\r?$/m);
+  assert.match(rules, /^Disallow: \/api\/\r?$/m);
+  const sitemap = rules.match(/^Sitemap: (\S+)\r?$/m)?.[1];
+  assert.ok(sitemap);
+  assert.equal(new URL(sitemap).pathname, "/sitemap.xml");
+});
+
 test("keeps the locale cookie and legacy project redirect", async () => {
   const home = await request("/", {
     headers: { "accept-language": "id-ID", cookie: "NEXT_LOCALE=zh" },
