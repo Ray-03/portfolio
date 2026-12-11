@@ -28,38 +28,37 @@ export const about: Dictionary["about"] = {
     frontend: {
       label: "Arsitektur & Performa Frontend",
       detail:
-        "Membangun antarmuka web yang cepat, interaktif, dan mampu menangani data dalam jumlah besar, dengan fokus pada efisiensi rendering, kemudahan pemeliharaan, dan pengalaman pengguna.",
+        "Arsitektur berbasis komponen, antarmuka interaktif yang kompleks, visualisasi data, dan virtualisasi rendering.",
     },
     fullstack: {
-      label: "Pengembangan Full-Stack",
+      label: "Pengembangan Produk Full-Stack",
       detail:
-        "Mengembangkan fitur produk secara menyeluruh dengan menghubungkan aplikasi frontend ke layanan backend, REST API, dan alur kerja bisnis yang kompleks.",
+        "Pengembangan fitur dari awal hingga siap digunakan, integrasi API backend, dan implementasi alur bisnis yang kompleks.",
     },
     seo: {
       label: "SEO Teknis & Internasionalisasi",
       detail:
-        "Menerapkan data terstruktur, routing multibahasa, URL kanonis, dan strategi SEO teknis agar situs lebih mudah ditemukan melalui mesin pencari.",
+        "Data terstruktur, routing multibahasa, URL kanonis, hreflang, dan optimasi teknis untuk pencarian.",
     },
     systems: {
-      label: "Sistem Basis Data & Pencarian",
+      label: "Sistem Data & Pencarian",
       detail:
-        "Menggunakan basis data relasional, mesin pencari, dan penyimpanan terdistribusi untuk mendukung aplikasi yang mengolah data dalam jumlah besar.",
+        "Basis data relasional, pengindeksan pencarian, penyimpanan terdistribusi, dan aplikasi dengan intensitas data tinggi.",
     },
     cloud: {
       label: "Cloud & Deployment Aplikasi",
       detail:
-        "Men-deploy aplikasi ke lingkungan cloud dan mengintegrasikan layanan komputasi, penyimpanan, dan basis data terkelola.",
+        "Deployment aplikasi, layanan komputasi terkelola, penyimpanan cloud, serta layanan basis data.",
     },
     cicd: {
-      label: "CI/CD & Alur Kerja Pengembangan",
-      detail:
-        "Menggunakan pipeline build, pengujian, dan deployment otomatis agar rilis perangkat lunak andal dan prosesnya mudah dipelihara.",
+      label: "CI/CD & Kualitas Perangkat Lunak",
+      detail: "Pengujian otomatis, validasi build, pipeline deployment, dan standar alur kerja pengembangan.",
     },
   },
   portfolioBuild: {
     label: "Di Balik Pembuatan Portofolio",
     description:
-      "Saya membuat adegan 3D yang bergerak saat halaman digulir. Aset model desktop berukuran total 2,73 MB, dan browser tidak meminta model tersebut dalam pengujian mobile.",
+      "Lihat interaksi 3D, animasi berbasis scroll, optimasi aset, dan keputusan teknis di balik portfolio ini.",
   },
   credentials: [
     {
@@ -68,7 +67,7 @@ export const about: Dictionary["about"] = {
     },
   ],
   certificationLabels: {
-    title: "Sertifikasi",
+    title: "Sertifikasi & Pengembangan Profesional",
     validUntil: "Berlaku hingga",
     more: "Sertifikasi lainnya",
     less: "Tampilkan lebih sedikit",
@@ -80,6 +79,13 @@ export const about: Dictionary["about"] = {
       url: "https://www.credly.com/badges/bbff43c5-d698-4980-901c-ec5977ae2f00/linked_in_profile",
       date: "Feb 2026",
       expires: "Feb 2029",
+      skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
+    },
+    {
+      name: "AWS re/Start Graduate",
+      issuer: "Amazon Web Services (AWS)",
+      url: "https://www.credly.com/badges/68d62ea9-3581-45cd-8b05-39446223d76f/linked_in_profile",
+      date: "Jan 2026",
       skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
     },
     {
@@ -112,13 +118,6 @@ export const about: Dictionary["about"] = {
       date: "Aug 2025",
       credentialId: "FBF478C84AAC",
       skills: [],
-    },
-    {
-      name: "AWS re/Start Graduate",
-      issuer: "Amazon Web Services (AWS)",
-      url: "https://www.credly.com/badges/68d62ea9-3581-45cd-8b05-39446223d76f/linked_in_profile",
-      date: "Jan 2026",
-      skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
     },
     {
       name: "Python",
