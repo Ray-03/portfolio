@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { statSync } from "node:fs";
+import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { test } from "node:test";
 import { locales, type Locale } from "@/lib/i18n/config";
@@ -33,6 +34,25 @@ test("certifications group by issuer despite capitalization and whitespace", () 
 
   assert.deepEqual(home.certificationGroups.map((group) => group.issuer), [first.issuer, other.issuer]);
   assert.deepEqual(home.certificationGroups[0].certifications, [first, second]);
+});
+
+test("registered work media dimensions match the actual files", async () => {
+  const requireFromNext = createRequire(require.resolve("next/package.json"));
+  const sharp = requireFromNext("sharp") as typeof import("sharp").default;
+
+  for (const slug of workSlugs) {
+    const articleMedia = getWorkArticleMedia(en, slug);
+    const preview = getWorkPreview(en, slug);
+
+    for (const image of preview ? [preview, ...articleMedia] : articleMedia) {
+      const { width, height } = await sharp(resolve("public", `.${image.src}`)).metadata();
+      assert.deepEqual(
+        { width: image.width, height: image.height },
+        { width, height },
+        `${image.src}: registered ${image.width}x${image.height}, actual ${width}x${height}`,
+      );
+    }
+  }
 });
 
 for (const locale of locales) {
