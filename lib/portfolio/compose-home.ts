@@ -96,10 +96,5 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
       ...dict.about.testimonials,
       recommendations: dict.about.recommendations,
     },
-    interests: dict.about.interests.map((item) => ({
-      label: item.label,
-      summary: item.summary,
-      icon: item.icon,
-    })),
   };
 }

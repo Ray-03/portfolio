@@ -276,30 +276,4 @@ export const about = {
       relationship: "David Sugiarto worked with Richard on the same team",
     },
   ],
-  interests: [
-    {
-      label: "Landscape Photography",
-      summary:
-        "Shoots landscapes with manual camera settings and RAW capture, favoring wide, quiet framing.",
-      icon: "camera",
-    },
-    {
-      label: "Music",
-      summary:
-        "Listens mostly to instrumental and cinematic arrangements while working.",
-      icon: "music",
-    },
-    {
-      label: "Travel & History",
-      summary:
-        "Has traveled through Europe (France, Switzerland) and Asia (South Korea, Japan, Italy), with an interest in the history behind the places visited.",
-      icon: "map-pin",
-    },
-    {
-      label: "Fitness & Custom Tech",
-      summary:
-        "Builds custom desktop PCs (Lian Li cases, be quiet! cooling) and follows a Push-Pull-Legs (PPL) training routine.",
-      icon: "dumbbell",
-    },
-  ],
 };

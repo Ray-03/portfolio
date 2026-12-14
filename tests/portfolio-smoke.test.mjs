@@ -200,6 +200,7 @@ for (const [locale, htmlLang, labels] of [
     const home = await request(`/${locale}`);
     assert.equal(home.status, 200);
     const homeHtml = await home.text();
+    assert.doesNotMatch(homeHtml, /id="interests-heading"/);
     assert.ok(homeHtml.includes(`<html lang="${htmlLang}"`));
     checkLocalizedMetadata(homeHtml, locale);
     const title = localizedHomeTitles[locale];

@@ -1,5 +1,4 @@
 import { HeroDecree } from "@/components/portfolio/hero-decree";
-import { InterestsSection } from "@/components/portfolio/interests-section";
 import { PhoneScroll } from "@/components/portfolio/phone-scroll";
 import { SelectedWork } from "@/components/portfolio/selected-work";
 import { SkillsSection } from "@/components/portfolio/skills-section";
@@ -27,7 +26,6 @@ export function HomeView({ content }: { content: HomeContent }) {
         <SkillsSection content={content} />
       </PhoneScroll>
       <TestimonialsSection {...content.testimonials} />
-      <InterestsSection interests={content.interests} />
     </div>
   );
 }

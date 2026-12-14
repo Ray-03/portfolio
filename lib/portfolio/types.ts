@@ -78,12 +78,6 @@ export type Recommendation = {
   relationship: string;
 };
 
-export type Interest = {
-  label: string;
-  summary: string;
-  icon?: string;
-};
-
 export type HomeContent = {
   name: string;
   role: string;
@@ -135,7 +129,6 @@ export type HomeContent = {
     playLabel: string;
     recommendations: Recommendation[];
   };
-  interests: Interest[];
 };
 
 export type Metric = {

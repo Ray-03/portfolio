@@ -1,5 +1,10 @@
 # Current status — 2026-12-11
 
+## Remove homepage Interests
+
+- Removed the Interests section, its dedicated component, and its data and types across all four locale dictionaries. Testimonials now form the final homepage section.
+- Targeted ESLint and `npm test` passed, including the production build with cached fonts and a smoke assertion for all four homepages. Chromium confirmed that Interests is absent and Testimonials remains visible at 390 and 1440 px. Two Playwright scenarios passed on the first run. The phone fallback scenario passed on an isolated retry after a timeout. Deployment remains unverified.
+
 ## Align localized SEO metadata
 
 - `lib/seo.ts` now emits `zh-Hant` for the five Traditional Chinese Work Detail pages in HTML and sitemap hreflang and in Article JSON-LD. The Chinese homepage keeps `zh-CN`. The Indonesian and German dictionaries supply localized homepage titles for HTML, Open Graph, and Twitter Cards.
