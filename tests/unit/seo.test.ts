@@ -32,13 +32,20 @@ test("local verification can resolve canonical URLs without deployment settings"
   assert.equal(getSiteUrl(), "http://localhost:3000");
 });
 
-test("project canonicals and hreflang alternates preserve the project slug", () => {
+test("homepage and project alternates use the script of their respective Chinese content", () => {
   assert.equal(getWorkUrl("id", "wedding-rsvp", siteUrl), `${siteUrl}/id/work/wedding-rsvp`);
+  assert.deepEqual(getLanguageAlternates(siteUrl), {
+    en: `${siteUrl}/en`,
+    id: `${siteUrl}/id`,
+    de: `${siteUrl}/de`,
+    "zh-CN": `${siteUrl}/zh`,
+    "x-default": `${siteUrl}/en`,
+  });
   assert.deepEqual(getLanguageAlternates(siteUrl, "/work/wedding-rsvp"), {
     en: `${siteUrl}/en/work/wedding-rsvp`,
     id: `${siteUrl}/id/work/wedding-rsvp`,
     de: `${siteUrl}/de/work/wedding-rsvp`,
-    "zh-CN": `${siteUrl}/zh/work/wedding-rsvp`,
+    "zh-Hant": `${siteUrl}/zh/work/wedding-rsvp`,
     "x-default": `${siteUrl}/en/work/wedding-rsvp`,
   });
 });
@@ -62,6 +69,6 @@ test("structured data links the localized profile and case study to the same aut
   assert.equal(article["@type"], "Article");
   assert.equal(article.url, `${siteUrl}/zh/work/trainge`);
   assert.equal(article.mainEntityOfPage, article.url);
-  assert.equal(article.inLanguage, "zh-CN");
+  assert.equal(article.inLanguage, "zh-Hant");
   assert.equal(article.author["@id"], person["@id"]);
 });

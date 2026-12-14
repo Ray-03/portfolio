@@ -1,5 +1,10 @@
 # Current status — 2026-12-11
 
+## Align localized SEO metadata
+
+- `lib/seo.ts` now emits `zh-Hant` for the five Traditional Chinese Work Detail pages in HTML and sitemap hreflang and in Article JSON-LD. The Chinese homepage keeps `zh-CN`. The Indonesian and German dictionaries supply localized homepage titles for HTML, Open Graph, and Twitter Cards.
+- Updated `tests/unit/seo.test.ts` and `tests/portfolio-smoke.test.mjs` to cover both Chinese language tags, the social titles, and the canonical and alternate URLs. Targeted ESLint and `npm test` passed with 34 unit tests and 11 smoke tests covering all 24 localized pages on the local production build with cached fonts. Live verification remains pending deployment.
+
 ## Refine the engineering case studies and homepage copy
 
 - Unified overview metadata and engineering subsections in `work-article.tsx`, `compose-work.ts`, and the Trainge composer. Kept the contribution index, section and subsection fragments, and gallery layouts. The Work route marks the Traditional Chinese article copy with `zh-Hant` and retains the established `/zh` locale and alternates.
