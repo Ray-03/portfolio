@@ -47,6 +47,17 @@ export function hasPhoneScene() {
   return Boolean(state.container);
 }
 
+export function afterPhoneSceneSettles(callback: () => void) {
+  const notify = () => {
+    if (state.status !== "ready" && state.status !== "unavailable") return;
+    unsubscribe();
+    callback();
+  };
+  const unsubscribe = subscribe(notify);
+  notify();
+  return unsubscribe;
+}
+
 export function attachPhoneScene(attachment: Attachment) {
   const container = state.container ?? document.createElement("div");
   container.className = "relative flex h-full w-full items-center justify-center";

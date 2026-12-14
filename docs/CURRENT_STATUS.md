@@ -5,6 +5,13 @@
 - `lib/seo.ts` now emits `zh-Hant` for the five Traditional Chinese Work Detail pages in HTML and sitemap hreflang and in Article JSON-LD. The Chinese homepage keeps `zh-CN`. The Indonesian and German dictionaries supply localized homepage titles for HTML, Open Graph, and Twitter Cards.
 - Updated `tests/unit/seo.test.ts` and `tests/portfolio-smoke.test.mjs` to cover both Chinese language tags, the social titles, and the canonical and alternate URLs. Targeted ESLint and `npm test` passed with 34 unit tests and 11 smoke tests covering all 24 localized pages on the local production build with cached fonts. Live verification remains pending deployment.
 
+## Reduce desktop homepage startup contention
+
+- The production screenshot reported 550 ms TBT, with FCP and LCP at 0.3 s and CLS at 0. Local Lighthouse attributed one long task to a tsParticles chunk and flagged the Animus grain's background-position animation. The local forced-reflow audit did not identify an actionable source.
+- `animus-backdrop.tsx` now waits for the desktop homepage phone scene to settle before scheduling particle startup, with a 1.5 s fallback from page load. `phone-scene-host.tsx` exposes scene settlement through the existing store. `app/globals.css` translates the clipped, oversized grain layer while keeping its original texture and timing.
+- Targeted ESLint, `npm test` with the cached font fixture, and all three Playwright scenarios passed. Chrome verified visible cursor links on the English homepage and Trainge Work Detail with both motion preferences, static particles in Reduced Motion, canvas reuse across locale and Work navigation, desktop phone reveal and reverse scroll, and zero WebGL asset requests on English and Chinese mobile homepages.
+- Three cold-cache local desktop runs per build with Lighthouse 12.8.2 and software WebGL gave median TBT 5,456 → 4,526 ms (17%), performance score 60 → 62, FCP 301 → 290 ms, LCP 876 → 801 ms, and CLS 0 → 0. All three candidate reports cleared the grain animation finding. TBT varied widely and missed the 25% reduction target. Production metrics and paired early-scroll and input traces remain unverified. The next performance task is to profile the remaining long tasks under controlled desktop conditions.
+
 ## Refine the engineering case studies and homepage copy
 
 - Unified overview metadata and engineering subsections in `work-article.tsx`, `compose-work.ts`, and the Trainge composer. Kept the contribution index, section and subsection fragments, and gallery layouts. The Work route marks the Traditional Chinese article copy with `zh-Hant` and retains the established `/zh` locale and alternates.
