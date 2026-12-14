@@ -5,55 +5,33 @@
   scrollbar-color: var(--border) transparent;
 }
 
-.track,
-.cards,
-.duplicate {
+.cards {
   display: flex;
-  width: max-content;
-}
-
-.cards,
-.duplicate {
-  flex: none;
+  align-items: flex-start;
   gap: 1rem;
 }
 
-.cards > li {
+.column {
+  display: contents;
+}
+
+.column > li {
+  flex: 0 0 100%;
   scroll-snap-align: start;
 }
 
-.duplicate {
-  display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .viewport[data-loop="true"]:not(:focus-visible) {
-    overflow-x: clip;
-    mask-image: linear-gradient(to right, transparent, black 0.75rem, black calc(100% - 0.75rem), transparent);
-  }
-
-  .viewport[data-loop="true"]:not(:focus-visible) .track {
-    animation: move-cards var(--animation-duration) linear infinite var(--animation-direction) paused;
-  }
-
-  .viewport[data-loop="true"][data-playing="true"]:not(:focus-visible) .track {
-    animation-play-state: running;
-  }
-
-  .viewport[data-loop="true"]:not(:focus-visible) :is(.cards, .duplicate) {
+@media (min-width: 40rem) {
+  .column {
     display: flex;
-    padding-inline-end: 1rem;
+    flex: 0 0 calc((100% - 1rem) / 2);
+    flex-direction: column;
+    min-width: 0;
+    gap: 1rem;
+    scroll-snap-align: start;
   }
-}
 
-@media (hover: hover) {
-  .viewport[data-loop="true"][data-pause-on-hover="true"]:hover .track {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes move-cards {
-  to {
-    transform: translateX(-50%);
+  .column > li {
+    flex: none;
+    scroll-snap-align: none;
   }
 }

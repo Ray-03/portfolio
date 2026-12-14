@@ -85,8 +85,6 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
     })),
     educationLabel: dict.about.educationLabel,
     education: dict.about.education,
-    educationGpa: dict.about.educationGpa,
-    educationActivities: dict.about.educationActivities,
     credentials: dict.about.credentials.map((item) => ({
       label: item.label,
       value: item.value,

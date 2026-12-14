@@ -3,9 +3,9 @@ import { portfolio } from "./en/portfolio";
 
 export const en = {
   meta: {
-    title: "Richard Rinaldy | Full-Stack Engineer · React & Next.js",
+    title: "Richard Rinaldy | Full-Stack Product Engineer",
     description:
-      "Full-stack engineer in Tangerang, Indonesia focused on React/Next.js products, API integrations, and data-rich workflows. Explore work in scheduling, lending tools, property analytics, and more.",
+      "Richard Rinaldy builds software for booking, lending, and property analytics, with a focus on frontend architecture and data-intensive workflows. Explore the case studies.",
   },
   apps: {
     github: "GitHub",

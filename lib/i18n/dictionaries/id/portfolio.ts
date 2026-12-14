@@ -32,7 +32,7 @@ export const portfolio: Dictionary['portfolio'] = {
   traingeWork: {
     name: 'Pengembangan Produk & SEO Teknis di Trainge',
     description:
-      'Mengembangkan fitur pelanggan untuk platform kebugaran dan kesehatan, termasuk booking berdasarkan ketersediaan, penjadwalan fasilitas, integrasi data kesehatan, dan pencatatan latihan. Saya juga memperbaiki SEO teknis untuk pencarian multibahasa dan memperkenalkan standar pengembangan bersama.',
+      'Saya bertanggung jawab atas frontend pemesanan berdasarkan ketersediaan dan membangun kalender yang mengikuti aturan pemesanan serta kapasitas tiap jenis fasilitas. Pekerjaan saya juga mencakup data kesehatan dari perangkat yang terhubung, pencatatan latihan, SEO multibahasa, dan standar pengembangan tim.',
     details: {
       role: 'Frontend Engineer',
       industry: 'Kebugaran & Kesehatan',
@@ -226,8 +226,8 @@ export const portfolio: Dictionary['portfolio'] = {
         problem:
           'Analis properti membutuhkan satu tampilan untuk membandingkan harga, permintaan, dan tren pasar historis di berbagai wilayah Singapura.',
         approach: [
-          'Saya bertanggung jawab atas pengembangan frontend untuk tampilan ini, termasuk grafik tren interaktif dan heatmap. Saya mengintegrasikan REST API yang sudah ada dan berkontribusi pada pengembangan backend sesuai kebutuhan.',
-          'Saya menyimpan status filter dalam parameter URL Next.js agar analis bisa membagikan dan membuka kembali tampilan yang sama. Saya menerapkan virtualisasi tabel untuk merender baris di sekitar area yang terlihat saat pengguna menggulir.',
+          'Saya membangun frontend tampilan pasar, termasuk grafik tren historis dan heatmap, menggunakan data dari REST API yang sudah tersedia.',
+          'Saya menyimpan filter di URL agar analis dapat berbagi tampilan dan membukanya kembali dengan pilihan yang sama. Saya menerapkan virtualisasi pada tabel hasil agar browser hanya merender baris di sekitar area yang terlihat saat analis menggulir.',
         ],
         outcome: [
           'Analis dapat membandingkan kondisi pasar dalam satu antarmuka dan membuka kembali tampilan riset melalui tautan. Angka transaksi mengacu pada total dataset platform.',
@@ -248,7 +248,7 @@ export const portfolio: Dictionary['portfolio'] = {
       name: 'Operasional Lending & Pengalaman Interaktif di Shopee',
       company: 'Shopee · Indonesia',
       description:
-        'Berkontribusi pada aplikasi internal lending dan escrow serta mengembangkan pengalaman kampanye interaktif di aplikasi Shopee. Peran saya berkembang dari Junior Engineer menjadi Game Engineer, lalu Full-Stack Engineer.',
+        'Saya membangun alur frontend untuk alat internal pinjaman dan escrow Shopee serta mengembangkan game kampanye Treasure Chest dengan Cocos Creator.',
       stack: 'JavaScript, TypeScript, Cocos Creator, MySQL, NestJS',
       featuredMetric: {
         label: 'Cakupan operasional',
@@ -265,9 +265,9 @@ export const portfolio: Dictionary['portfolio'] = {
         heading: 'Operasional Lending & Escrow',
         navLabel: 'Lending & Escrow',
         context:
-          'Tim operasional Shopee mengandalkan aplikasi internal untuk mengelola pinjaman pembeli, pinjaman penjual, dan escrow.',
+          'Tim operasional Shopee memakai aplikasi internal untuk mengelola pinjaman pembeli, pinjaman penjual, dan escrow. Saya bergabung sebagai Junior Engineer, lalu menjadi Game Engineer, dan kemudian bekerja sebagai Full-Stack Engineer pada alat pinjaman dan escrow.',
         approach: [
-          'Saya mengembangkan dan memelihara fitur frontend yang digunakan tim untuk menjalankan proses lending dan escrow, serta berkontribusi pada pekerjaan backend sesuai kebutuhan.',
+          'Saya membangun dan memelihara fitur frontend yang dipakai tim operasional untuk pinjaman pembeli, pinjaman penjual, dan escrow.',
         ],
         outcome: [
           'Aplikasi ini mendukung pekerjaan harian tim. Volume yang dilaporkan untuk sistem lending secara keseluruhan sekitar 14.000 operasi per hari.',
@@ -291,7 +291,7 @@ export const portfolio: Dictionary['portfolio'] = {
       name: 'Platform Undangan Pernikahan Personal & RSVP',
       company: 'Proyek pribadi',
       description:
-        'Merancang dan mengembangkan aplikasi undangan pernikahan dan RSVP dengan tautan khusus untuk tiap tamu, detail acara sesuai sesi, dan pengelolaan respons kehadiran dalam satu tempat.',
+        'Saya merancang dan merilis aplikasi undangan dan RSVP personal. Tautan tiap tamu menampilkan sesi yang sesuai, dan semua respons dihimpun untuk merencanakan jumlah tamu.',
       stack:
         'React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel',
       details: {
@@ -307,14 +307,14 @@ export const portfolio: Dictionary['portfolio'] = {
         problem:
           'Kelompok tamu yang berbeda diundang ke sesi pagi dan malam. Saya perlu menampilkan detail acara yang sesuai untuk tiap tamu serta mengelola semua respons kehadiran dalam satu tempat.',
         approach: [
-          'Saya merancang sampul undangan dengan monogram dan satu tombol menuju detail acara. Tautan khusus yang diterima setiap tamu membuka undangan untuk sesi mereka.',
-          'Saya menggunakan Cloud Firestore untuk mengelola data tamu dan respons RSVP secara terpusat. AI membantu penulisan kode selama dua minggu pengembangan dan pengujian.',
+          'Saya merancang alur dari sampul undangan hingga detail acara dan RSVP. Tautan personal setiap tamu membuka undangan untuk sesi mereka.',
+          'Saya memakai Cloud Firestore untuk menyimpan data tamu dan respons RSVP, sehingga saya bisa memeriksa konfirmasi kehadiran dan merencanakan jumlah tamu dari satu tempat.',
         ],
         outcome: [
           'Aplikasi ini mendukung sekitar 1.000 undangan. Saya menggunakan daftar respons untuk merencanakan jumlah tamu yang akan hadir.',
         ],
         testing:
-          'Saya menguji alurnya dari awal hingga akhir, mulai dari membuka tautan undangan personal sampai menyimpan respons RSVP.',
+          'Saya menguji alur dari pembukaan tautan personal hingga penyimpanan RSVP. Saya memakai AI untuk membantu penulisan kode selama dua minggu pengembangan dan pengujian.',
         demo: 'Demo publik menggunakan identitas contoh. Data dan respons RSVP tamu asli bersifat privat.',
       },
     },
@@ -336,14 +336,14 @@ export const portfolio: Dictionary['portfolio'] = {
         context:
           'Saya ingin ponsel berputar saat halaman digulir agar kedalaman adegan terlihat. Sebuah video memberi saya ide untuk membuat karakter muncul melewati bidang layar.',
         approach: [
-          'Saya menentukan arah visual dan menggunakan AI untuk membantu implementasi, review kode, dan debugging di React Three Fiber dan Three.js. Saya menyesuaikan posisi ponsel, karakter, dan framing kamera sampai karakter bisa muncul dari layar saat ponsel berputar.',
-          'Saya memilih model GLB agar perspektif berubah mengikuti putaran ponsel. Geometri Meshopt dan tekstur KTX2 menghasilkan GLB gedung berukuran 993.612 byte. Adegan 3D hanya dimuat di desktop agar komposisinya punya ruang yang cukup dan perangkat mobile tidak perlu mengunduh model.',
+          'Saya menentukan arah visual dan memakai AI untuk membantu implementasi dan debugging di React Three Fiber dan Three.js. Progres scroll menentukan posisi dan rotasi ponsel, dan canvas merender sesuai kebutuhan. Kamera terpisah merender adegan di dalam layar ponsel agar perspektifnya mengikuti putaran ponsel.',
+          'Saya memilih model GLB untuk mempertahankan perspektif saat ponsel berputar. Adegan desktop dimuat setelah konten pembuka tampil, kemudian model karakter dan gedung diunduh saat ponsel mulai berputar. Geometri Meshopt dan tekstur KTX2 menjaga ukuran GLB gedung di 993.612 byte.',
         ],
         outcome: [
           'Tiga GLB desktop berukuran total 2.727.672 byte. Pengunjung yang membuka portfolio di perangkat mobile dapat membaca konten tanpa mengunduh model 3D.',
         ],
         testing:
-          'Chromium mencatat tiga permintaan GLB pada lebar 1440 px dan nol pada 390 px. Saya memeriksa interaksi scroll serta framing di browser, mengecek performa dan SEO dengan Lighthouse, dan menggunakan AI untuk membantu menulis dan menjalankan tes regresi.',
+          'Chromium mencatat tiga request GLB pada 1440 px dan nol pada 390 px. Saya memeriksa perilaku scroll dan framing di browser. Tes regresi memeriksa akses tautan proyek saat model ponsel gagal dimuat serta URL kanonis, hreflang, dan entri sitemap pada build produksi. Saya memakai AI untuk membantu menulis dan menjalankan tes serta menjalankan Lighthouse untuk performa dan SEO.',
       },
     },
   },

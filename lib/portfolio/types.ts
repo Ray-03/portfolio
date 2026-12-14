@@ -96,14 +96,10 @@ export type HomeContent = {
   techStackGroups: {
     frontend: string;
     seo: string;
-    mobile: string;
-    backend: string;
-    data: string;
     cloud: string;
     cicd: string;
     testing: string;
     gameDevelopment: string;
-    ai: string;
   };
   expertiseLabel: string;
   expertise: {
@@ -113,8 +109,6 @@ export type HomeContent = {
   }[];
   educationLabel: string;
   education: string;
-  educationGpa?: string;
-  educationActivities?: string;
   credentials: { label: string; value: string }[];
   certificationLabels: {
     title: string;
