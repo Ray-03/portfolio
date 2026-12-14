@@ -32,7 +32,7 @@ export const portfolio: Dictionary['portfolio'] = {
   traingeWork: {
     name: 'Produktentwicklung & technisches SEO bei Trainge',
     description:
-      'Ich entwickelte Funktionen für eine Fitness- und Wellnessplattform, darunter Buchungen mit Verfügbarkeitsprüfung, Ressourcenplanung, die Anbindung von Gesundheitsdaten und Trainingsprotokolle. Außerdem verbesserte ich das technische SEO für die mehrsprachige Suche und führte gemeinsame Entwicklungsstandards ein.',
+      'Ich verantwortete das Frontend für verfügbarkeitsabhängige Buchungen und entwickelte Kalender für unterschiedliche Buchungs- und Kapazitätsregeln. Außerdem arbeitete ich an Daten vernetzter Gesundheitsgeräte, Trainingsprotokollen, mehrsprachigem SEO und gemeinsamen Entwicklungsstandards.',
     details: {
       role: 'Frontend Engineer',
       industry: 'Fitness & Wellness',
@@ -225,8 +225,8 @@ export const portfolio: Dictionary['portfolio'] = {
         problem:
           'Immobilienanalysten brauchten eine zentrale Ansicht, um Preise, Nachfrage und historische Markttrends in Singapurs Stadtbezirken zu vergleichen.',
         approach: [
-          'Ich verantwortete die Frontend-Entwicklung dieser Ansicht, einschließlich interaktiver Trenddiagramme und Heatmaps. Ich band bestehende REST-APIs an und arbeitete bei Bedarf am Backend mit.',
-          'Den Filterzustand speicherte ich in Next.js-URL-Parametern, damit Analysten Ansichten teilen und wieder öffnen konnten. Durch Tabellenvirtualisierung wurden beim Scrollen nur Zeilen im sichtbaren Bereich und seiner Umgebung gerendert.',
+          'Ich entwickelte das Frontend der Marktansicht mit historischen Trenddiagrammen und Heatmaps. Die Daten kamen aus bestehenden REST-APIs.',
+          'Ich speicherte die Filter in der URL, damit Analysten Ansichten teilen und mit denselben Einstellungen wieder öffnen konnten. Ich virtualisierte die Ergebnistabelle, sodass der Browser beim Scrollen nur die Zeilen um den sichtbaren Bereich renderte.',
         ],
         outcome: [
           'Analysten konnten die Marktlage in einer Oberfläche vergleichen und konkrete Rechercheansichten per Link wieder öffnen. Die Transaktionszahl bezieht sich auf den gesamten Plattformdatensatz.',
@@ -247,7 +247,7 @@ export const portfolio: Dictionary['portfolio'] = {
       name: 'Kreditabwicklung & interaktive Kampagnen bei Shopee',
       company: 'Shopee · Indonesien',
       description:
-        'Ich arbeitete an internen Anwendungen für Kredit- und Treuhandvorgänge und entwickelte interaktive Kampagnen für die Shopee-App. Dabei wechselte ich vom Junior Engineer zum Game Engineer und anschließend zum Full-Stack Engineer.',
+        'Ich entwickelte Frontend-Abläufe für Shopees interne Kredit- und Treuhandwerkzeuge und das Kampagnenspiel Treasure Chest mit Cocos Creator.',
       stack: 'JavaScript, TypeScript, Cocos Creator, MySQL, NestJS',
       featuredMetric: {
         label: 'Einsatzbereich',
@@ -264,9 +264,9 @@ export const portfolio: Dictionary['portfolio'] = {
         heading: 'Kredit- & Treuhandvorgänge',
         navLabel: 'Kredite & Treuhand',
         context:
-          'Die operativen Teams von Shopee nutzten interne Anwendungen für Käuferkredite, Verkäuferkredite und Treuhandvorgänge.',
+          'Shopees operative Teams nutzten interne Anwendungen für Käuferkredite, Verkäuferkredite und Treuhandprozesse. Ich begann als Junior Engineer, wurde Game Engineer und arbeitete später als Full-Stack Engineer an den Kredit- und Treuhandwerkzeugen.',
         approach: [
-          'Ich entwickelte und pflegte Frontend-Funktionen für die Kredit- und Treuhandprozesse der Teams und arbeitete bei Bedarf am Backend mit.',
+          'Ich entwickelte und pflegte die Frontend-Funktionen, mit denen interne Teams Käuferkredite, Verkäuferkredite und Treuhandprozesse bearbeiteten.',
         ],
         outcome: [
           'Die Anwendungen unterstützten das Tagesgeschäft. Für das gesamte Kreditsystem wurde ein Volumen von rund 14.000 Vorgängen am Tag angegeben.',
@@ -291,7 +291,7 @@ export const portfolio: Dictionary['portfolio'] = {
       name: 'Plattform für personalisierte Hochzeitseinladungen & Rückmeldungen',
       company: 'Persönliches Projekt',
       description:
-        'Ich entwarf und entwickelte eine Hochzeitsanwendung mit individuellen Gästelinks, Veranstaltungsdetails für den jeweiligen Termin und einer zentralen Übersicht über Zu- und Absagen.',
+        'Ich konzipierte und veröffentlichte eine personalisierte Einladungs- und RSVP-Anwendung. Die Gästelinks zeigten den passenden Veranstaltungstermin, und die Rückmeldungen wurden für die Planung der Gästezahl zentral gespeichert.',
       stack:
         'React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel',
       details: {
@@ -307,14 +307,14 @@ export const portfolio: Dictionary['portfolio'] = {
         problem:
           'Verschiedene Gästegruppen waren zum Vormittags- oder Abendtermin eingeladen. Jede Gruppe brauchte die passenden Veranstaltungsdetails, und ich wollte alle Rückmeldungen zentral verwalten.',
         approach: [
-          'Ich gestaltete das Titelmotiv mit einem Monogramm und einer Schaltfläche zu den Veranstaltungsdetails. Der individuelle Link führte jeden Gast zur Einladung für den jeweiligen Termin.',
-          'Ich verwaltete Gästedaten und Rückmeldungen gemeinsam in Cloud Firestore. Während der zweiwöchigen Entwicklungs- und Testphase nutzte ich KI als Unterstützung beim Schreiben des Codes.',
+          'Ich entwarf den Ablauf vom Einladungscover über die Veranstaltungsdetails bis zur Rückmeldung. Der persönliche Link jedes Gastes öffnete die Einladung für seinen Veranstaltungstermin.',
+          'Ich speicherte Gästedaten und RSVP-Rückmeldungen in Cloud Firestore, um Zusagen zu prüfen und die Gästezahl zentral zu planen.',
         ],
         outcome: [
           'Die Anwendung unterstützte rund 1.000 Einladungen. Anhand der zentral erfassten Rückmeldungen plante ich die Zahl der Gäste.',
         ],
         testing:
-          'Ich testete den vollständigen Ablauf vom Öffnen einer personalisierten Einladung bis zum Speichern der Rückmeldung.',
+          'Ich testete den Ablauf vom Öffnen eines persönlichen Links bis zum Speichern der RSVP-Rückmeldung. Während der zwei Wochen für Entwicklung und Tests nutzte ich KI als Unterstützung beim Programmieren.',
         demo: 'Die öffentliche Demo nutzt Beispieldaten. Die tatsächlichen Gästedaten und Rückmeldungen bleiben privat.',
       },
     },
@@ -336,14 +336,14 @@ export const portfolio: Dictionary['portfolio'] = {
         context:
           'Beim Scrollen sollte sich das Smartphone drehen und die räumliche Tiefe der Szene sichtbar machen. Ein Video inspirierte mich dazu, die Figur aus dem Display hervortreten zu lassen.',
         approach: [
-          'Ich legte die visuelle Richtung fest und nutzte KI zur Unterstützung bei Implementierung, Code-Review und Fehlersuche mit React Three Fiber und Three.js. Ich passte die Position von Smartphone, Figur und Kamera an, damit die Figur während der Drehung hervortritt.',
-          'Ich wählte GLB-Modelle, damit sich die Perspektive beim Drehen ändert. Meshopt-Geometrie und KTX2-Texturen hielten die GLB-Datei des Gebäudes bei 993.612 Byte. Die 3D-Szene läuft auf dem Desktop, wo mehr Platz ist und die Modelle nicht auf Mobilgeräten geladen werden müssen.',
+          'Ich legte die visuelle Richtung fest und nutzte KI zur Unterstützung bei Implementierung und Fehlersuche in React Three Fiber und Three.js. Der Scrollfortschritt steuert die Pose des Smartphones, und die Canvas rendert bei Bedarf. Eine eigene Kamera rendert die Szene im Display, damit deren Perspektive der Drehung des Smartphones folgt.',
+          'Ich wählte GLB-Modelle, damit die Perspektive während der Drehung erhalten bleibt. Auf dem Desktop wird die Szene nach der ersten Darstellung des Inhalts geladen. Die Figur und das Gebäude werden erst beim Beginn der Drehung angefordert. Dank Meshopt-Geometrie und KTX2-Texturen ist die GLB-Datei des Gebäudes 993.612 Byte groß.',
         ],
         outcome: [
           'Die drei Desktop-GLBs umfassen zusammen 2.727.672 Byte. Auf Mobilgeräten ist das Portfolio ohne Download der 3D-Modelle verfügbar.',
         ],
         testing:
-          'Chromium verzeichnete bei 1440 px drei GLB-Anfragen und bei 390 px keine. Ich prüfte das Scrollverhalten und den Bildausschnitt im Browser, testete Performance und SEO mit Lighthouse und nutzte KI beim Schreiben und Ausführen von Regressionstests.',
+          'Chromium zeichnete bei 1440 px drei GLB-Anfragen und bei 390 px keine auf. Ich prüfte Scrollverhalten und Bildausschnitt im Browser. Regressionstests prüfen die Projektlinks bei einem Ladefehler des Smartphone-Modells sowie kanonische URLs, hreflang und Sitemap-Einträge im Produktionsbuild. KI unterstützte mich beim Schreiben und Ausführen von Tests. Für Performance und SEO nutzte ich Lighthouse.',
       },
     },
   },

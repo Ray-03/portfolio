@@ -30,7 +30,7 @@ export const portfolio = {
   traingeWork: {
     name: 'Product Engineering & Technical SEO at Trainge',
     description:
-      'Developed customer-facing features for a fitness and wellness platform, including availability-aware booking, resource scheduling, connected health data, and workout tracking. Improved technical SEO for multilingual search and introduced shared development standards.',
+      'I owned the frontend for availability-aware booking and built resource calendars that account for different booking and capacity rules. My work also covered connected health data, workout tracking, multilingual SEO, and shared development standards.',
     details: {
       role: 'Frontend Engineer',
       industry: 'Fitness & Wellness',
@@ -223,8 +223,8 @@ export const portfolio = {
         problem:
           'Property analysts needed one place to compare prices, demand, and historical market trends across Singapore districts.',
         approach: [
-          'I was responsible for the frontend of this view, including interactive trend charts and heatmaps. I integrated existing REST APIs and contributed to backend development where needed.',
-          'I stored filter state in Next.js URL query parameters so analysts could share and restore a view. I virtualized the results table so the browser mounted rows around the visible area as analysts scrolled.',
+          'I built the frontend for the market view, including historical trend charts and heatmaps, using data from existing REST APIs.',
+          'I kept filters in the URL so analysts could share a view and reopen it with the same selections. I virtualized the results table so the browser mounted only the rows near the visible area as analysts scrolled.',
         ],
         outcome: [
           'Analysts could compare districts in one interface and reopen specific research views from shared URLs. The dataset figure describes the platform’s total records.',
@@ -245,7 +245,7 @@ export const portfolio = {
       name: 'Lending Operations & Interactive Experiences at Shopee',
       company: 'Shopee · Indonesia',
       description:
-        'Contributed to internal lending and escrow applications and developed interactive campaign experiences within the Shopee app, progressing from Junior Engineer to Game Engineer and Full-Stack Engineer.',
+        'Built frontend workflows for Shopee’s internal lending and escrow tools and developed the Treasure Chest campaign game in Cocos Creator.',
       stack: 'JavaScript, TypeScript, Cocos Creator, MySQL, NestJS',
       featuredMetric: {
         label: 'Operational scope',
@@ -262,9 +262,9 @@ export const portfolio = {
         heading: 'Lending & Escrow Operations',
         navLabel: 'Lending & Escrow',
         context:
-          'Shopee’s operations teams relied on internal applications to manage buyer lending, seller lending, and escrow workflows.',
+          'Shopee’s operations teams used internal applications to manage buyer lending, seller lending, and escrow. I joined as a Junior Engineer, became a Game Engineer, and later worked as a Full-Stack Engineer on lending and escrow tools.',
         approach: [
-          'I developed and maintained frontend features for the teams’ lending and escrow workflows and contributed to backend work where needed.',
+          'I built and maintained the frontend features that internal operations teams used for buyer lending, seller lending, and escrow.',
         ],
         outcome: [
           'The applications supported daily work within a lending system with a reported volume of about 14,000 operations per day.',
@@ -289,7 +289,7 @@ export const portfolio = {
       name: 'Personalized Wedding Invitation & RSVP Platform',
       company: 'Personal project',
       description:
-        'Designed and developed a wedding invitation and RSVP application with personalized guest links, session-specific event details, and centralized attendance response management.',
+        'I designed and deployed a personalized invitation and RSVP application. Guest links showed the right event session, and responses were stored together for headcount planning.',
       stack:
         'React, Tailwind CSS, Firebase Authentication, Cloud Firestore, Vercel',
       details: {
@@ -305,14 +305,14 @@ export const portfolio = {
         problem:
           'Different guest groups were invited to morning and evening sessions. Each group needed the right event details, and I needed one place to manage attendance responses.',
         approach: [
-          'I designed an invitation cover with a monogram and a single button leading to the event details. Each guest’s link opened the invitation for their session.',
-          'I used Cloud Firestore to manage guest details and RSVP responses together. AI assisted with coding during the two-week development and testing period.',
+          'I designed the flow from the invitation cover to the event details and RSVP. Each guest’s personalized link opened the invitation for their session.',
+          'I used Cloud Firestore to keep guest details and RSVP responses together, giving me one place to check attendance and plan the headcount.',
         ],
         outcome: [
           'The application supported approximately 1,000 invitations. I used the centralized response list to plan the headcount.',
         ],
         testing:
-          'I tested the flow end to end, from opening a personalized invitation to saving an RSVP.',
+          'I tested the flow from opening a guest’s personal link to saving their RSVP. I used AI to assist with coding during the two-week development and testing period.',
         demo: 'The public demo uses sample identities. Actual guest information and RSVP responses remain private.',
       },
     },
@@ -334,14 +334,14 @@ export const portfolio = {
         context:
           'I wanted the phone to turn as visitors scrolled and reveal depth as it moved. A video reference inspired the moment when the character extends past the display.',
         approach: [
-          'I set the visual direction and used AI to help implement, review, and debug the scene in React Three Fiber and Three.js. I iterated on the phone, character, and camera framing so the character could emerge during the turn.',
-          'I chose GLB models to preserve perspective as the phone rotated. Meshopt geometry and KTX2 textures kept the building GLB to 993,612 bytes. I reserved live 3D for desktop, where the scene had more room and mobile visitors could skip loading the model files.',
+          'I set the visual direction and used AI to help implement and debug the scene in React Three Fiber and Three.js. Scroll progress controls the phone’s pose, and the canvas renders on demand. A separate camera renders the scene inside the phone display so its perspective follows the phone’s turn.',
+          'I chose GLB models to preserve perspective as the phone rotated. The desktop scene loads after the opening content paints, then fetches the character and building as the turn begins. Meshopt geometry and KTX2 textures kept the building GLB to 993,612 bytes.',
         ],
         outcome: [
           'The three desktop GLBs total 2,727,672 bytes. Mobile visitors get the portfolio content without downloading the 3D models.',
         ],
         testing:
-          'Chromium recorded three GLB requests at 1440 px and zero at 390 px. I checked scroll behavior and framing in the browser, ran Lighthouse checks for performance and SEO, and used AI to help write and run regression tests.',
+          'Chromium recorded three GLB requests at 1440 px and zero at 390 px. I checked scroll behavior and framing in the browser. Regression checks cover the project links when the phone model fails and verify canonical URLs, hreflang, and sitemap entries in the production build. I used AI to help write and run tests and ran Lighthouse checks for performance and SEO.',
       },
     },
   },

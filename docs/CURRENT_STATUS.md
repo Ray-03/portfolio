@@ -1,5 +1,11 @@
 # Current status — 2026-12-11
 
+## Position the portfolio around full-stack product engineering
+
+- Updated the hero, homepage metadata, Engineering Expertise, and all five case studies in four locales. Shopee now leads with the lending and escrow work and connects it to the role progression. PropertyLimBrothers explains shareable filters and table virtualization. Trainge leads with booking and scheduling ownership. Wedding RSVP and Behind the Build explain implementation and validation in the existing article structure.
+- Curated the homepage Tech Stack and kept the AWS group visible by default, with all 21 records available through the existing expansion control. The homepage education summary keeps the degree and hackathon award. Specific professional backend changes, performance benchmarks, and business metrics still require confirmation.
+- Targeted ESLint, `npm test` with cached fonts, and Chromium checks passed. All four homepages fit at 390 and 1440 px, retained access to the five projects and 21 credentials, and made no mobile GLB requests. Desktop scrolling on the English homepage loaded all three scene models. The browser also verified all English Work pages and the localized Shopee pages. Deployment remains unverified.
+
 ## Keep recommendations horizontally scrollable
 
 - Kept the homepage carousel, localized playback controls, and full recommendations. On wider screens, the longest quote sits alone in the first column and subsequent cards stack in pairs at their natural heights. Mobile keeps one card per scroll stop. Automatic playback uses the same native scroll snapping and pauses on hover, focus, and Reduced Motion.

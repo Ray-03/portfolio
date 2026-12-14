@@ -91,8 +91,10 @@ const alternateLocales = {
 };
 
 const localizedHomeTitles = {
-  id: "Richard Rinaldy | Portofolio Full-Stack · React &amp; Next.js",
-  de: "Richard Rinaldy | Full-Stack-Entwickler · React &amp; Next.js",
+  en: "Richard Rinaldy | Full-Stack Product Engineer",
+  id: "Richard Rinaldy | Full-Stack Product Engineer · Portofolio",
+  de: "Richard Rinaldy | Full-Stack-Produktentwickler",
+  zh: "Richard Rinaldy | 全栈产品工程师",
 };
 
 function expectedAlternates(path, siteUrl) {

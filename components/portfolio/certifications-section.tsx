@@ -63,7 +63,7 @@ export function CertificationsSection({
 
   if (groups.length === 0) return null;
 
-  const initialGroupCount = 3;
+  const initialGroupCount = 1;
   const visibleGroups = showAllGroups
     ? groups
     : groups.slice(0, initialGroupCount);

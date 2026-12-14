@@ -4,9 +4,9 @@ import { portfolio } from "./id/portfolio";
 
 export const id: Dictionary = {
   meta: {
-    title: "Richard Rinaldy | Portofolio Full-Stack · React & Next.js",
+    title: "Richard Rinaldy | Full-Stack Product Engineer · Portofolio",
     description:
-      "Portofolio Richard Rinaldy, Full-Stack Engineer di Tangerang. Fokus pada produk React/Next.js, integrasi API, dan alur kerja berbasis data untuk penjadwalan, lending, serta analitik properti.",
+      "Richard Rinaldy membangun perangkat lunak untuk pemesanan, pinjaman, dan analitik properti dengan fokus pada arsitektur frontend dan alur kerja berbasis data.",
   },
   apps: {
     github: "GitHub",

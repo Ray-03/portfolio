@@ -4,7 +4,7 @@ import type { HomeContent } from "@/lib/portfolio/types";
 
 type SkillsContent = Pick<HomeContent,
   | "expertiseLabel" | "expertise" | "portfolioBuild" | "educationLabel" | "education"
-  | "educationGpa" | "educationActivities" | "credentials" | "certificationLabels"
+  | "credentials" | "certificationLabels"
   | "certificationGroups"
 >;
 
@@ -50,18 +50,6 @@ export function SkillsSection({ content }: { content: SkillsContent }) {
           <dt className="text-sm font-medium text-foreground">{content.educationLabel}</dt>
           <dd className="mt-1 text-sm text-muted-foreground">{content.education}</dd>
         </div>
-        {content.educationGpa && (
-          <div>
-            <dt className="text-sm font-medium text-foreground">GPA</dt>
-            <dd className="mt-1 text-sm text-muted-foreground">{content.educationGpa}</dd>
-          </div>
-        )}
-        {content.educationActivities && (
-          <div>
-            <dt className="text-sm font-medium text-foreground">Activities</dt>
-            <dd className="mt-1 text-sm text-muted-foreground">{content.educationActivities}</dd>
-          </div>
-        )}
         {content.credentials.map((item) => (
           <div key={item.label}>
             <dt className="text-sm font-medium text-foreground">{item.label}</dt>

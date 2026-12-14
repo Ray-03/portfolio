@@ -4,9 +4,9 @@ import { portfolio } from "./zh/portfolio";
 
 export const zh: Dictionary = {
   meta: {
-    title: "Richard Rinaldy | 全栈工程师 · React 与 Next.js",
+    title: "Richard Rinaldy | 全栈产品工程师",
     description:
-      "Richard Rinaldy 的全栈工程师作品集，专注 React/Next.js 产品、API 集成和数据驱动流程，案例涵盖预约、贷款运营与房地产分析。",
+      "Richard Rinaldy 开发用于预约、贷款运营和房地产分析的软件，专注前端架构与数据密集型工作流程。查看实际项目案例。",
   },
   apps: {
     github: "GitHub",
