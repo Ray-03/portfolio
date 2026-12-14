@@ -28,9 +28,6 @@ export function TestimonialsSection({
       <div className="mt-5 md:mt-2">
         <InfiniteMovingCards
           items={items}
-          direction="right"
-          speed="slow"
-          pauseOnHover={false}
           labelledBy="testimonials-heading"
           pauseLabel={pauseLabel}
           playLabel={playLabel}

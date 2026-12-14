@@ -1,5 +1,15 @@
 # Current status — 2026-12-11
 
+## Keep recommendations horizontally scrollable
+
+- Kept the homepage carousel, localized playback controls, and full recommendations. On wider screens, the longest quote sits alone in the first column and subsequent cards stack in pairs at their natural heights. Mobile keeps one card per scroll stop. Automatic playback uses the same native scroll snapping and pauses on hover, focus, and Reduced Motion.
+- Targeted ESLint, `npm test` with cached fonts, and Playwright passed. Chromium verified the uneven desktop columns, the single-row mobile layout, and access to the final recommendation without cropping in each locale at 390 and 1920 px. Deployment remains unverified.
+
+## Translate and align homepage recommendations
+
+- Translated all five full English recommendations, roles, dates, and relationships in the Indonesian, German, and Simplified Chinese About dictionaries. Matched author names and company names to the English entries, including Zeha Irawan, Edbert Lim, and Rezy Andrean R.
+- Targeted ESLint and `npm test` passed. Chromium verified all five quotes and bylines without clipping on the four localized homepages at 390 and 1440 px.
+
 ## Show feedback on slow Selected Work navigation
 
 - `work-card-navigation-icon.tsx` uses Next.js link status to replace the clicked card's arrow with a same-size loading indicator after 150 ms. The loading announcement is localized in all four dictionaries. Selected Work retains normal links and keeps prefetch disabled.

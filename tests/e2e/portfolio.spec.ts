@@ -89,3 +89,42 @@ test("Selected Work supports keyboard navigation", async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/work\/trainge$/);
   await expect(page.locator("article h1")).toBeVisible();
 });
+
+test("horizontal recommendations snap to full cards", async ({ page }) => {
+  test.setTimeout(60_000);
+  for (const width of [390, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const locale of ["en", "id", "de", "zh"]) {
+      await page.goto(`/${locale}`, { waitUntil: "domcontentloaded" });
+      const carousel = page.locator('[role="group"][aria-labelledby="testimonials-heading"]');
+      await expect(carousel.locator("figure")).toHaveCount(5);
+      const fits = await carousel.evaluate((element) => {
+        const cards = Array.from(element.querySelectorAll("figure"));
+        const fitsViewport = (card: HTMLElement) => {
+          const bounds = element.getBoundingClientRect();
+          const rect = card.getBoundingClientRect();
+          return rect.left >= bounds.left - 1 &&
+            rect.right <= bounds.right + 1 &&
+            card.scrollHeight <= card.clientHeight + 1;
+        };
+        const bounds = element.getBoundingClientRect();
+        const first = cards[0].getBoundingClientRect();
+        const second = cards[1].getBoundingClientRect();
+        const third = cards[2].getBoundingClientRect();
+        const layoutFits = window.innerWidth >= 640
+          ? Math.abs(second.left - third.left) <= 1 &&
+            third.top >= second.bottom &&
+            Math.abs(first.height - second.height) > 1
+          : second.left >= first.right && Math.abs(first.top - second.top) <= 1;
+        const firstPageFits = cards.filter((card) => {
+          const rect = card.getBoundingClientRect();
+          return rect.right > bounds.left + 1 && rect.left < bounds.right - 1;
+        }).every(fitsViewport);
+        element.scrollLeft = element.scrollWidth;
+        return layoutFits && firstPageFits && element.scrollLeft > 0 &&
+          fitsViewport(cards[cards.length - 1]);
+      });
+      expect(fits, `${locale} at ${width}px`).toBe(true);
+    }
+  }
+});

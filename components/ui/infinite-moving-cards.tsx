@@ -1,78 +1,57 @@
-﻿"use client";
+"use client";
 
 import { Pause, Play, Quote } from "lucide-react";
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import styles from "./infinite-moving-cards.module.css";
 
-const durations = { fast: "20s", normal: "40s", slow: "80s" };
+const ADVANCE_INTERVAL_MS = 16_000;
 
 export function InfiniteMovingCards({
   items,
-  direction = "left",
-  speed = "fast",
-  pauseOnHover = true,
-  className,
   labelledBy,
-  pauseLabel = "Pause",
-  playLabel = "Resume",
+  pauseLabel,
+  playLabel,
 }: {
-  items: {
-    quote: string;
-    name: string;
-    title: string;
-    date?: string;
-  }[];
-  direction?: "left" | "right";
-  speed?: "fast" | "normal" | "slow";
-  pauseOnHover?: boolean;
-  className?: string;
-  labelledBy?: string;
-  pauseLabel?: string;
-  playLabel?: string;
+  items: { quote: string; name: string; title: string }[];
+  labelledBy: string;
+  pauseLabel: string;
+  playLabel: string;
 }) {
   const viewportId = useId();
   const viewport = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
   const [paused, setPaused] = useState(false);
   const Icon = paused ? Play : Pause;
-  const canLoop = items.length > 1;
+  const columns = [items.slice(0, 1)];
+  for (let index = 1; index < items.length; index += 2) {
+    columns.push(items.slice(index, index + 2));
+  }
 
   useEffect(() => {
     const element = viewport.current;
-    if (!canLoop || !element) return;
+    if (paused || !element || items.length < 2) return;
 
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let interval: number | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      window.clearInterval(interval);
+      if (!entry.isIntersecting) return;
+
+      interval = window.setInterval(() => {
+        if (motion.matches || element.matches(":focus-within, :hover")) return;
+        const atEnd = element.scrollLeft + element.clientWidth >= element.scrollWidth - 1;
+        element.scrollTo({ left: atEnd ? 0 : element.scrollLeft + element.clientWidth });
+      }, ADVANCE_INTERVAL_MS);
+    });
     observer.observe(element);
-    return () => observer.disconnect();
-  }, [canLoop]);
-
-  const cards = items.map((item) => (
-    <li key={item.name} className="flex w-[min(19rem,calc(100vw-4rem))] shrink-0 sm:w-[22rem]">
-      <figure className="flex w-full flex-col rounded-lg border border-border bg-card p-5 text-card-foreground sm:p-6">
-        <Quote aria-hidden="true" className="mb-3 size-5 text-primary" />
-        <blockquote className="mb-5 text-sm leading-relaxed sm:text-base">
-          <p>“{item.quote}”</p>
-        </blockquote>
-        <figcaption className="mt-auto flex items-start gap-3 border-t border-border pt-4">
-          <span
-            aria-hidden="true"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary"
-          >
-            {item.name.split(" ").slice(0, 2).map((part) => part[0]).join("")}
-          </span>
-          <div className="min-w-0">
-            <p className="text-sm font-semibold">{item.name}</p>
-            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{item.title}</p>
-            {item.date && <p className="mt-1 text-xs text-muted-foreground">{item.date}</p>}
-          </div>
-        </figcaption>
-      </figure>
-    </li>
-  ));
+    return () => {
+      observer.disconnect();
+      window.clearInterval(interval);
+    };
+  }, [items.length, paused]);
 
   return (
-    <div className={className}>
-      {canLoop && (
+    <>
+      {items.length > 1 && (
         <div className="mb-3 hidden justify-end motion-safe:flex">
           <button
             type="button"
@@ -80,7 +59,7 @@ export function InfiniteMovingCards({
             onClick={() => setPaused((current) => !current)}
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border px-3 text-xs font-medium text-foreground hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <Icon aria-hidden="true" className="size-3.5 text-primary" />
+            <Icon aria-hidden="true" className="size-3.5" />
             {paused ? playLabel : pauseLabel}
           </button>
         </div>
@@ -91,20 +70,34 @@ export function InfiniteMovingCards({
         role="group"
         aria-labelledby={labelledBy}
         tabIndex={0}
-        data-loop={canLoop}
-        data-playing={inView && !paused}
-        data-pause-on-hover={pauseOnHover}
-        style={{
-          "--animation-duration": durations[speed],
-          "--animation-direction": direction === "right" ? "reverse" : "normal",
-        } as CSSProperties}
         className={`${styles.viewport} rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
       >
-        <div className={styles.track}>
-          <ul className={styles.cards}>{cards}</ul>
-          {canLoop && <ul className={styles.duplicate} aria-hidden="true" inert>{cards}</ul>}
+        <div className={styles.cards}>
+          {columns.map((column) => (
+            <ul key={column[0]?.name} className={styles.column}>
+              {column.map(({ name, quote, title }) => (
+                <li key={name} className="flex min-w-0">
+                  <figure className="flex w-full min-w-0 flex-col rounded-lg border border-border bg-card p-5 text-card-foreground sm:p-6">
+                    <Quote aria-hidden="true" className="mb-3 size-5 text-primary" />
+                    <blockquote className="mb-5 wrap-anywhere text-sm leading-relaxed sm:text-base">
+                      <p>“{quote}”</p>
+                    </blockquote>
+                    <figcaption className="mt-auto flex items-start gap-3 border-t border-border pt-4">
+                      <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+                        {name.split(" ").slice(0, 2).map((part) => part[0]).join("")}
+                      </span>
+                      <div className="min-w-0 wrap-anywhere">
+                        <p className="text-sm font-semibold">{name}</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{title}</p>
+                      </div>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
       </div>
-    </div>
+    </>
   );
 }
