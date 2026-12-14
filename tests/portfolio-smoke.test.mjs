@@ -82,25 +82,52 @@ test("redirects the homepage to the preferred locale", async () => {
   );
 });
 
+const locales = ["en", "id", "zh", "de"];
 const alternateLocales = {
   en: "en",
   id: "id",
-  "zh-CN": "zh",
   de: "de",
   "x-default": "en",
 };
+
+const localizedHomeTitles = {
+  id: "Richard Rinaldy | Portofolio Full-Stack · React &amp; Next.js",
+  de: "Richard Rinaldy | Full-Stack-Entwickler · React &amp; Next.js",
+};
+
+function expectedAlternates(path, siteUrl) {
+  const chineseLanguage = path.startsWith("/work/") ? "zh-Hant" : "zh-CN";
+  return Object.fromEntries(
+    Object.entries({ ...alternateLocales, [chineseLanguage]: "zh" }).map(
+      ([lang, locale]) => [lang, `${siteUrl}/${locale}${path}`],
+    ),
+  );
+}
 
 function checkLocalizedMetadata(html, locale, path = "") {
   const canonicalPath = `/${locale}${path}`;
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert.ok(canonical?.endsWith(canonicalPath), canonicalPath);
   const siteUrl = canonical.slice(0, -canonicalPath.length);
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    assert.equal(siteUrl, process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, ""));
+  }
   const alternates = Object.fromEntries(
     Array.from(html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi), ([, lang, href]) => [lang, href]),
   );
-  assert.deepEqual(alternates, Object.fromEntries(
-    Object.entries(alternateLocales).map(([lang, code]) => [lang, `${siteUrl}/${code}${path}`]),
-  ), canonicalPath);
+  assert.deepEqual(alternates, expectedAlternates(path, siteUrl), canonicalPath);
+  const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(jsonLd, canonicalPath);
+  const data = JSON.parse(jsonLd);
+  if (path) {
+    assert.equal(data["@type"], "Article", canonicalPath);
+    assert.equal(data.inLanguage, locale === "zh" ? "zh-Hant" : locale, canonicalPath);
+    assert.equal(data.url, canonical, canonicalPath);
+  } else {
+    const profile = data["@graph"].find((node) => node["@type"] === "ProfilePage");
+    assert.equal(profile?.inLanguage, locale === "zh" ? "zh-CN" : locale, canonicalPath);
+    assert.equal(profile.url, canonical, canonicalPath);
+  }
 }
 
 const contributionIds = [
@@ -173,8 +200,15 @@ for (const [locale, htmlLang, labels] of [
     const home = await request(`/${locale}`);
     assert.equal(home.status, 200);
     const homeHtml = await home.text();
+    assert.doesNotMatch(homeHtml, /id="interests-heading"/);
     assert.ok(homeHtml.includes(`<html lang="${htmlLang}"`));
     checkLocalizedMetadata(homeHtml, locale);
+    const title = localizedHomeTitles[locale];
+    if (title) {
+      assert.ok(homeHtml.includes(`<title>${title}</title>`));
+      assert.ok(homeHtml.includes(`<meta property="og:title" content="${title}"`));
+      assert.ok(homeHtml.includes(`<meta name="twitter:title" content="${title}"`));
+    }
     assert.ok(!homeHtml.includes(String.raw`\"traingeWork\":`), "Work copy is not serialized on the homepage");
 
     const traingePath = `/${locale}/work/trainge`;
@@ -238,7 +272,7 @@ test("returns 404 for an unknown work slug", async () => {
 });
 
 test("serves localized Open Graph images and limits the phone preview to development", async () => {
-  for (const locale of new Set(Object.values(alternateLocales))) {
+  for (const locale of locales) {
     const ogPath = `/${locale}/opengraph-image`;
     const image = await request(ogPath);
     await image.body?.cancel();
@@ -285,22 +319,24 @@ test("publishes sitemap alternates for all 24 localized pages", async () => {
   const sitemap = await response.text();
   const entries = new Map(Array.from(
     sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g),
-    ([, loc, links]) => [new URL(loc).pathname, links],
+    ([, loc, links]) => [new URL(loc).pathname, { loc: new URL(loc), links }],
   ));
   assert.equal(entries.size, 24);
 
   const paths = ["", "/work/trainge", ...Object.keys(workStories).map((slug) => `/work/${slug}`)];
   for (const path of paths) {
-    for (const locale of new Set(Object.values(alternateLocales))) {
-      const links = entries.get(`/${locale}${path}`);
-      assert.ok(links, `/${locale}${path}`);
+    for (const locale of locales) {
+      const entry = entries.get(`/${locale}${path}`);
+      assert.ok(entry, `/${locale}${path}`);
+      const { loc, links } = entry;
+      if (process.env.NEXT_PUBLIC_SITE_URL) {
+        assert.equal(loc.origin, process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, ""));
+      }
       const alternates = Object.fromEntries(Array.from(
         links.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g),
-        ([, lang, href]) => [lang, new URL(href).pathname],
+        ([, lang, href]) => [lang, href],
       ));
-      assert.deepEqual(alternates, Object.fromEntries(
-        Object.entries(alternateLocales).map(([lang, code]) => [lang, `/${code}${path}`]),
-      ));
+      assert.deepEqual(alternates, expectedAlternates(path, loc.origin));
     }
   }
 });

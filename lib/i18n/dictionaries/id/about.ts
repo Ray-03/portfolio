@@ -278,30 +278,4 @@ export const about: Dictionary["about"] = {
       relationship: "David Sugiarto worked with Richard on the same team",
     },
   ],
-  interests: [
-    {
-      label: "Fotografi Landskap",
-      summary:
-        "Mengambil foto landskap dengan pengaturan kamera manual dan capture RAW, menyukai bingkai yang lepi dan sunyi.",
-      icon: "camera",
-    },
-    {
-      label: "Musik",
-      summary:
-        "Suka mendengar musik instrumental dan cinematic saat bekerja.",
-      icon: "music",
-    },
-    {
-      label: "Travel & Sejarah",
-      summary:
-        "Telah bepergian ke Eropa (Perusia, Swiss) dan Asia (South Korea, Jepang, Italia), dengan minat pada sejarah di balik tempat yang dikunjungi.",
-      icon: "map-pin",
-    },
-    {
-      label: "Kebugaran & Tech Kustom",
-      summary:
-        "Membangun PC desktop kustom (Lian Li cases, be quiet! cooling) dan mengikuti rutinitas latihan Push-Pull-Legs (PPL).",
-      icon: "dumbbell",
-    },
-  ],
 };

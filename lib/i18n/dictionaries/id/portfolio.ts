@@ -192,6 +192,7 @@ export const portfolio: Dictionary['portfolio'] = {
     },
   },
   selectedWork: 'Karya pilihan',
+  workLoadingLabel: 'Memuat studi kasus…',
   stackLabel: 'Teknologi',
   sections: {
     problem: 'Masalah',

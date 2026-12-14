@@ -59,6 +59,7 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
       },
     ],
     selectedWorkTitle: dict.portfolio.selectedWork,
+    workLoadingLabel: dict.portfolio.workLoadingLabel,
     portfolioBuild: {
       href: localePath(locale, workPath(portfolioBuildSlug)),
       ...dict.about.portfolioBuild,
@@ -96,10 +97,5 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
       ...dict.about.testimonials,
       recommendations: dict.about.recommendations,
     },
-    interests: dict.about.interests.map((item) => ({
-      label: item.label,
-      summary: item.summary,
-      icon: item.icon,
-    })),
   };
 }

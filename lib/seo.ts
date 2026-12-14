@@ -25,10 +25,18 @@ export function getLocaleUrl(locale: Locale, siteUrl = getSiteUrl(), path = "") 
   return `${siteUrl}${localePath(locale, path)}`;
 }
 
+function getWorkLanguage(locale: Locale) {
+  return locale === "zh" ? "zh-Hant" : localeHtmlLang[locale];
+}
+
 export function getLanguageAlternates(siteUrl = getSiteUrl(), path = "") {
+  const isWorkPage = path.startsWith("/work/");
   return {
     ...Object.fromEntries(
-      locales.map((locale) => [localeHtmlLang[locale], getLocaleUrl(locale, siteUrl, path)]),
+      locales.map((locale) => [
+        isWorkPage ? getWorkLanguage(locale) : localeHtmlLang[locale],
+        getLocaleUrl(locale, siteUrl, path),
+      ]),
     ),
     "x-default": getLocaleUrl(defaultLocale, siteUrl, path),
   };
@@ -110,7 +118,7 @@ export function buildWorkJsonLd(input: {
     headline: input.name,
     description: input.description,
     url: pageUrl,
-    inLanguage: localeHtmlLang[input.locale],
+    inLanguage: getWorkLanguage(input.locale),
     mainEntityOfPage: pageUrl,
     author: {
       "@type": "Person",

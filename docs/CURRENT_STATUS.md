@@ -1,5 +1,28 @@
 # Current status — 2026-12-11
 
+## Show feedback on slow Selected Work navigation
+
+- `work-card-navigation-icon.tsx` uses Next.js link status to replace the clicked card's arrow with a same-size loading indicator after 150 ms. The loading announcement is localized in all four dictionaries. Selected Work retains normal links and keeps prefetch disabled.
+- Five desktop Chromium runs per route and build measured median click-to-heading times of 114 → 124 ms in development and 35 → 42 ms in local production for PropertyLimBrothers. Trainge measured 152 → 143 ms and 61 → 55 ms, respectively. No Work Detail requests fired while the homepage was idle. Both production baseline medians were already below the 100 ms improvement threshold for adding prefetch. The earlier multi-second delay observed with forced software WebGL did not reproduce in these default Chromium runs, and its cause remains unverified.
+- Targeted ESLint and `npm test` passed. Playwright verified loading feedback only on the tapped card with an artificial 1.5 s hold, clearing on navigation and Back, and keyboard activation. Four scenarios passed in the full run. The existing phone model fallback scenario timed out in that run and passed in isolation. Deployment remains unverified.
+
+## Remove homepage Interests
+
+- Removed the Interests section, its dedicated component, and its data and types across all four locale dictionaries. Testimonials now form the final homepage section.
+- Targeted ESLint and `npm test` passed, including the production build with cached fonts and a smoke assertion for all four homepages. Chromium confirmed that Interests is absent and Testimonials remains visible at 390 and 1440 px. Two Playwright scenarios passed on the first run. The phone fallback scenario passed on an isolated retry after a timeout. Deployment remains unverified.
+
+## Align localized SEO metadata
+
+- `lib/seo.ts` now emits `zh-Hant` for the five Traditional Chinese Work Detail pages in HTML and sitemap hreflang and in Article JSON-LD. The Chinese homepage keeps `zh-CN`. The Indonesian and German dictionaries supply localized homepage titles for HTML, Open Graph, and Twitter Cards.
+- Updated `tests/unit/seo.test.ts` and `tests/portfolio-smoke.test.mjs` to cover both Chinese language tags, the social titles, and the canonical and alternate URLs. Targeted ESLint and `npm test` passed with 34 unit tests and 11 smoke tests covering all 24 localized pages on the local production build with cached fonts. Live verification remains pending deployment.
+
+## Reduce desktop homepage startup contention
+
+- The production screenshot reported 550 ms TBT, with FCP and LCP at 0.3 s and CLS at 0. Local Lighthouse attributed one long task to a tsParticles chunk and flagged the Animus grain's background-position animation. The local forced-reflow audit did not identify an actionable source.
+- `animus-backdrop.tsx` now waits for the desktop homepage phone scene to settle before scheduling particle startup, with a 1.5 s fallback from page load. `phone-scene-host.tsx` exposes scene settlement through the existing store. `app/globals.css` translates the clipped, oversized grain layer while keeping its original texture and timing.
+- Targeted ESLint, `npm test` with the cached font fixture, and all three Playwright scenarios passed. Chrome verified visible cursor links on the English homepage and Trainge Work Detail with both motion preferences, static particles in Reduced Motion, canvas reuse across locale and Work navigation, desktop phone reveal and reverse scroll, and zero WebGL asset requests on English and Chinese mobile homepages.
+- Three cold-cache local desktop runs per build with Lighthouse 12.8.2 and software WebGL gave median TBT 5,456 → 4,526 ms (17%), performance score 60 → 62, FCP 301 → 290 ms, LCP 876 → 801 ms, and CLS 0 → 0. All three candidate reports cleared the grain animation finding. TBT varied widely and missed the 25% reduction target. Production metrics and paired early-scroll and input traces remain unverified. The next performance task is to profile the remaining long tasks under controlled desktop conditions.
+
 ## Refine the engineering case studies and homepage copy
 
 - Unified overview metadata and engineering subsections in `work-article.tsx`, `compose-work.ts`, and the Trainge composer. Kept the contribution index, section and subsection fragments, and gallery layouts. The Work route marks the Traditional Chinese article copy with `zh-Hant` and retains the established `/zh` locale and alternates.

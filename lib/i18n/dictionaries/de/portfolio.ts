@@ -191,6 +191,7 @@ export const portfolio: Dictionary['portfolio'] = {
     },
   },
   selectedWork: 'Ausgewählte Projekte',
+  workLoadingLabel: 'Fallstudie wird geladen…',
   stackLabel: 'Technologien',
   sections: {
     problem: 'Ausgangslage',
