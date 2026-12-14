@@ -189,6 +189,7 @@ export const portfolio = {
     },
   },
   selectedWork: 'Selected work',
+  workLoadingLabel: 'Loading case study…',
   stackLabel: 'Technology Stack',
   sections: {
     problem: 'The Problem',

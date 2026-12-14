@@ -50,3 +50,42 @@ test("Selected Work stays usable when the phone model fails to load", async ({ p
   await page.locator("#selected-work").getByRole("link", { name: /Trainge/ }).click();
   await expect(page).toHaveURL(/\/en\/work\/trainge$/);
 });
+
+test.describe("Selected Work on touch screens", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test("only the tapped card shows feedback while its detail is loading", async ({ page }) => {
+    const project = "/en/work/propertylimbrothers-market-view";
+    await page.route(
+      (url) => url.pathname === project && url.searchParams.has("_rsc"),
+      async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        await route.continue();
+      },
+    );
+
+    await page.goto("/en");
+    const work = page.locator("#selected-work");
+    const card = work.locator(`a[href="${project}"]`);
+    const loading = work.getByRole("status").filter({ hasText: "Loading case study…" });
+    await card.tap();
+    await expect(card.getByRole("status")).toHaveText("Loading case study…", { timeout: 500 });
+    await expect(loading).toHaveCount(1);
+    await expect(page.locator("article h1")).toBeVisible();
+    await expect(loading).toHaveCount(0);
+
+    await page.goBack();
+    await expect(card).toBeVisible();
+    await expect(card.getByRole("status")).toBeEmpty();
+  });
+});
+
+test("Selected Work supports keyboard navigation", async ({ page }) => {
+  await page.goto("/en");
+  const card = page.locator('#selected-work a[href="/en/work/trainge"]');
+  await card.focus();
+  await expect(card).toBeFocused();
+  await card.press("Enter");
+  await expect(page).toHaveURL(/\/en\/work\/trainge$/);
+  await expect(page.locator("article h1")).toBeVisible();
+});

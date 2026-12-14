@@ -1,5 +1,11 @@
 # Current status — 2026-12-11
 
+## Show feedback on slow Selected Work navigation
+
+- `work-card-navigation-icon.tsx` uses Next.js link status to replace the clicked card's arrow with a same-size loading indicator after 150 ms. The loading announcement is localized in all four dictionaries. Selected Work retains normal links and keeps prefetch disabled.
+- Five desktop Chromium runs per route and build measured median click-to-heading times of 114 → 124 ms in development and 35 → 42 ms in local production for PropertyLimBrothers. Trainge measured 152 → 143 ms and 61 → 55 ms, respectively. No Work Detail requests fired while the homepage was idle. Both production baseline medians were already below the 100 ms improvement threshold for adding prefetch. The earlier multi-second delay observed with forced software WebGL did not reproduce in these default Chromium runs, and its cause remains unverified.
+- Targeted ESLint and `npm test` passed. Playwright verified loading feedback only on the tapped card with an artificial 1.5 s hold, clearing on navigation and Back, and keyboard activation. Four scenarios passed in the full run. The existing phone model fallback scenario timed out in that run and passed in isolation. Deployment remains unverified.
+
 ## Remove homepage Interests
 
 - Removed the Interests section, its dedicated component, and its data and types across all four locale dictionaries. Testimonials now form the final homepage section.

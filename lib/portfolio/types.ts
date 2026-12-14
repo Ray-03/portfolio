@@ -89,6 +89,7 @@ export type HomeContent = {
     unavailable: string;
   };
   selectedWorkTitle: string;
+  workLoadingLabel: string;
   portfolioBuild: { href: string; label: string; description: string };
   works: WorkSummary[];
   techStackLabel: string;

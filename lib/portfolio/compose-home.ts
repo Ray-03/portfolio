@@ -59,6 +59,7 @@ export function composeHome(dict: Dictionary, locale: Locale): HomeContent {
       },
     ],
     selectedWorkTitle: dict.portfolio.selectedWork,
+    workLoadingLabel: dict.portfolio.workLoadingLabel,
     portfolioBuild: {
       href: localePath(locale, workPath(portfolioBuildSlug)),
       ...dict.about.portfolioBuild,

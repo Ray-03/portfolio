@@ -13,6 +13,7 @@ export function HomeView({ content }: { content: HomeContent }) {
         selectedWork={
           <SelectedWork
             title={content.selectedWorkTitle}
+            loadingLabel={content.workLoadingLabel}
             works={content.works}
             portfolioBuild={content.portfolioBuild}
           />

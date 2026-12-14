@@ -1,12 +1,14 @@
 import { ArrowRight, CalendarHeart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { WorkCardNavigationIcon } from "@/components/portfolio/work-card-navigation-icon";
 import type { WorkSummary } from "@/lib/portfolio/types";
 
-export function SelectedWork({ title, works, portfolioBuild }: {
+export function SelectedWork({ title, works, portfolioBuild, loadingLabel }: {
   title: string;
   works: WorkSummary[];
   portfolioBuild: { href: string; label: string };
+  loadingLabel: string;
 }) {
   return (
     <section id="selected-work" aria-labelledby="selected-work-heading" tabIndex={-1} className="mt-8 scroll-mt-8 @container">
@@ -38,12 +40,7 @@ export function SelectedWork({ title, works, portfolioBuild }: {
                         <dd className="font-semibold text-primary tabular-nums">{work.result.value}</dd>
                       </dl>
                     )}
-                    <span
-                      aria-hidden
-                      className="ml-auto inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-border text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
-                    >
-                      <ArrowRight className="size-4" />
-                    </span>
+                    <WorkCardNavigationIcon loadingLabel={loadingLabel} />
                   </div>
                 </div>
               </div>

@@ -178,6 +178,7 @@ export const portfolio: Dictionary['portfolio'] = {
     },
   },
   selectedWork: '精選作品',
+  workLoadingLabel: '正在載入案例…',
   stackLabel: '技術堆疊',
   sections: {
     problem: '問題',
